@@ -185,8 +185,12 @@ export async function createMemoji(element, options = {}) {
     if (Math.abs(shortestDelta(state.current, state.target, frameCount)) > SETTLED) wake();
   }
 
-  const onVisibility = () => { if (!document.hidden) wake(); };
-  const onResize = () => wake();
+  // Declarations, not consts: static mode and the load timeout both return
+  // before this point, and destroy() removes these unconditionally. A const
+  // would still be in its dead zone there and throw a ReferenceError instead.
+  // Removing a listener that was never added is a no-op, so this is safe.
+  function onVisibility() { if (!document.hidden) wake(); }
+  function onResize() { wake(); }
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('resize', onResize, { passive: true });
   window.addEventListener('scroll', onResize, { passive: true });

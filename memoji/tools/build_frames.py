@@ -49,7 +49,7 @@ from PIL import Image
 
 ALPHA_THRESHOLD = 16
 CROP_PADDING = 8  # px of breathing room around the union silhouette
-SMOOTH_WINDOW = 5  # frames of centroid smoothing; see resample_by_angle
+SMOOTH_WINDOW = 5  # frames of centroid smoothing; see head_path
 
 
 def smooth(values, window):

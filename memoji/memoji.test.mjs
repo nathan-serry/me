@@ -186,6 +186,18 @@ test('the dead zone stops the head chasing a cursor sitting on it', async () => 
   assert.equal(memoji.state.displayed, before, 'target should hold inside the dead zone');
 });
 
+test('destroy() works after the loader returned early', async () => {
+  // Static mode and the load timeout both return before the visibility and
+  // resize handlers are reached. When those were consts, destroy() hit their
+  // dead zone and threw.
+  stubBrowser({ staticMode: true });
+  const { createMemoji } = await import(`./memoji.js?destroy=${Date.now()}`);
+  const memoji = await createMemoji(fakeElement(), { basePath: './frames/' });
+
+  assert.equal(memoji.state.mode, 'static');
+  assert.doesNotThrow(() => memoji.destroy());
+});
+
 test('a stalled download falls back to the static portrait', async () => {
   stubBrowser({ stall: true });
   const { createMemoji } = await import(`./memoji.js?slow=${Date.now()}`);

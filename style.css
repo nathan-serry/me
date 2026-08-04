@@ -296,26 +296,29 @@ section + section { border-top: 1px solid var(--border); }
      Costs one shadow recompute per distinct frame; drop it if it ever shows. */
   filter: drop-shadow(6px 12px 24px rgba(0,0,0,0.26));
 }
-/* The head passes in front of these; see the z-index note above. The About
-   photo keeps the default, where the marks sit on top of the picture.
-
-   Placed against the resting pose, which fills only the middle 58% of the box
-   -- the rest is room for the head to move. So the marks sit just clear of the
-   head as it is now, and it grows past them as it turns. Being behind, that
-   reads as the head leaning out of the frame. Pinned in percentages so they
-   track the head at every viewport width. */
-.hero-memoji .hf-cm { z-index: 0; top: auto; right: auto; bottom: auto; left: auto; }
-.hero-memoji .hf-cm.tl { top: 4%;    left: 16%; }
-.hero-memoji .hf-cm.tr { top: 4%;    right: 16%; }
-.hero-memoji .hf-cm.bl { bottom: 18%; left: 16%; }
-.hero-memoji .hf-cm.br { bottom: 18%; right: 16%; }
-
-/* corner marks — shared by the hero frame and the about photo */
+/* corner marks — shared by the hero memoji and the about photo */
 .hf-cm { position: absolute; width: 13px; height: 13px; z-index: 2; }
 .hf-cm.tl { top:10px;    left:10px;  border-top:1.5px solid var(--amber); border-left:1.5px solid var(--amber); }
 .hf-cm.tr { top:10px;    right:10px; border-top:1.5px solid var(--amber); border-right:1.5px solid var(--amber); }
 .hf-cm.bl { bottom:10px; left:10px;  border-bottom:1.5px solid var(--amber); border-left:1.5px solid var(--amber); }
 .hf-cm.br { bottom:10px; right:10px; border-bottom:1.5px solid var(--amber); border-right:1.5px solid var(--amber); }
+
+/* The hero's marks, overriding the shared ones above -- they must come after
+   those or the offsets below tie on specificity and lose on source order.
+
+   z-index 0 puts them behind the head; see the note on .hero-memoji img. The
+   About photo keeps the default, where the marks sit on top of the picture.
+
+   Placed against the resting pose, which fills only the middle 58% of the box
+   -- the rest is room for the head to move. So the marks sit just clear of the
+   head as it rests, and it grows past them as it turns. Being behind, that
+   reads as the head leaning out of the frame. In percentages, so they track
+   the head at every viewport width. */
+.hero-memoji .hf-cm    { z-index: 0; }
+.hero-memoji .hf-cm.tl { top: 4%;     left: 16%; }
+.hero-memoji .hf-cm.tr { top: 4%;     right: 16%; }
+.hero-memoji .hf-cm.bl { bottom: 18%; left: 16%; }
+.hero-memoji .hf-cm.br { bottom: 18%; right: 16%; }
 
 /* Same slide-and-overshoot as before, minus the rotation -- a head that
    settles at -3deg reads as tilted, not as framed. */

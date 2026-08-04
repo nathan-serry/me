@@ -25,7 +25,7 @@
 <section class="stage" id="stage">
     <div class="stage-inner">
         <div class="memoji-holder" id="holder">
-            <img id="memoji" alt="Nathan Serry" width="398" height="400">
+            <img id="memoji" alt="Nathan Serry" width="348" height="352">
         </div>
         <p class="hint">Move the cursor anywhere on the page — the head follows.</p>
     </div>
@@ -73,15 +73,15 @@
         <h2>Tuning</h2>
 
         <label class="ctl">
-            <span class="ctl-label">Calibration offset <b id="v-offset">106.5°</b></span>
-            <input type="range" id="offset" min="0" max="360" step="0.5" value="106.5">
+            <span class="ctl-label">Calibration offset <b id="v-offset">18.5°</b></span>
+            <input type="range" id="offset" min="0" max="360" step="0.5" value="18.5">
             <span class="ctl-note">Which pointer angle frame 0 points at. Sweep this until the head
                 looks where the cursor is.</span>
         </label>
 
         <label class="ctl">
-            <span class="ctl-label">Smoothing <b id="v-ease">0.10</b></span>
-            <input type="range" id="ease" min="0.02" max="0.6" step="0.01" value="0.1">
+            <span class="ctl-label">Smoothing <b id="v-ease">0.15</b></span>
+            <input type="range" id="ease" min="0.02" max="0.6" step="0.01" value="0.15">
             <span class="ctl-note">Fraction of the gap closed per frame. Lower feels heavier.</span>
         </label>
 
@@ -163,24 +163,28 @@
     ].join('\n');
 
     // Controls -----------------------------------------------------------
-    const bind = (id, format, apply) => {
+    const bind = (id, format, apply, initial) => {
         const input = $(id);
+        if (input.type === 'checkbox') input.checked = initial;
+        else input.value = initial;
         const update = () => {
             const value = input.type === 'checkbox' ? input.checked : Number(input.value);
             $(`v-${id}`) && ($(`v-${id}`).textContent = format(value));
             memoji.set(apply(value));
         };
         input.addEventListener('input', update);
+        update();
         return update;
     };
 
-    bind('offset', (v) => `${v.toFixed(1)}°`, (v) => ({ offsetDegrees: v }));
-    bind('ease', (v) => v.toFixed(2), (v) => ({ ease: v }));
-    bind('deadzone', (v) => v.toFixed(2), (v) => ({ deadzone: v }));
-    bind('direction', () => '', (v) => ({ direction: v ? -1 : 1 }));
-
-    $('offset').value = DEFAULTS.offsetDegrees;
-    $('v-offset').textContent = `${DEFAULTS.offsetDegrees.toFixed(1)}°`;
+    // Every control is seeded from DEFAULTS, not from the value hardcoded in the
+    // markup above. Otherwise the lab quietly disagrees with what the site
+    // actually ships the moment a tuned constant changes -- which it did: the
+    // smoothing slider went on reading 0.10 after the shipped value became 0.15.
+    bind('offset', (v) => `${v.toFixed(1)}°`, (v) => ({ offsetDegrees: v }), DEFAULTS.offsetDegrees);
+    bind('ease', (v) => v.toFixed(2), (v) => ({ ease: v }), DEFAULTS.ease);
+    bind('deadzone', (v) => v.toFixed(2), (v) => ({ deadzone: v }), DEFAULTS.deadzone);
+    bind('direction', () => '', (v) => ({ direction: v ? -1 : 1 }), DEFAULTS.direction < 0);
 
     $('copy').addEventListener('click', async () => {
         const config = memoji.config;

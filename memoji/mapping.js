@@ -3,10 +3,10 @@
  *
  * Kept free of the DOM so it can be tested with `node --test mapping.test.mjs`.
  *
- * The shipped frames are resampled to be uniform in head angle (see
- * tools/build_frames.py), so frame index and angle are the same axis: one frame
- * is always 360/frameCount degrees of head rotation. That is what lets the
- * lookup be a single multiply and the smoothing run in frame space.
+ * The shipped frames are resampled to be evenly spaced along the head's motion
+ * (see tools/build_frames.py), so frame index and angle are treated as the same
+ * axis: one frame is 360/frameCount degrees of head rotation. That is what lets
+ * the lookup be a single multiply and the smoothing run in frame space.
  */
 
 const TAU = Math.PI * 2;
