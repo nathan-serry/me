@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-bg="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Memoji — dev lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="memoji.css">
+</head>
+<body>
+
+<header class="lab-head">
+    <div class="lab-title">
+        <span class="dot"></span>
+        Memoji <span class="muted">dev lab</span>
+    </div>
+    <div class="lab-status" id="status">loading…</div>
+</header>
+
+<!-- ═══ PREVIEW ═══ -->
+<section class="stage" id="stage">
+    <div class="stage-inner">
+        <div class="memoji-holder" id="holder">
+            <img id="memoji" alt="Nathan Serry" width="398" height="400">
+        </div>
+        <p class="hint">Move the cursor anywhere on the page — the head follows.</p>
+    </div>
+
+    <div class="bg-switch" role="group" aria-label="Preview background">
+        <button data-bg="dark" class="on">Dark</button>
+        <button data-bg="light">Light</button>
+        <button data-bg="checker">Checker</button>
+        <button data-bg="hero">Hero frame</button>
+    </div>
+</section>
+
+<!-- ═══ PANEL ═══ -->
+<section class="panel">
+
+    <div class="card">
+        <h2>Readout</h2>
+        <dl class="readout">
+            <div><dt>mode</dt><dd id="r-mode">—</dd></div>
+            <div><dt>frames loaded</dt><dd id="r-loaded">—</dd></div>
+            <div><dt>load time</dt><dd id="r-elapsed">—</dd></div>
+            <div><dt>payload</dt><dd id="r-bytes">—</dd></div>
+            <div><dt>pointer angle</dt><dd id="r-angle">—</dd></div>
+            <div><dt>pointer radius</dt><dd id="r-radius">—</dd></div>
+            <div><dt>target frame</dt><dd id="r-target">—</dd></div>
+            <div><dt>current frame</dt><dd id="r-current">—</dd></div>
+            <div><dt>on screen</dt><dd id="r-shown">—</dd></div>
+        </dl>
+
+        <svg class="dial" viewBox="-60 -60 120 120" aria-hidden="true">
+            <circle class="dial-ring" cx="0" cy="0" r="46"/>
+            <line class="dial-axis" x1="-52" y1="0" x2="52" y2="0"/>
+            <line class="dial-axis" x1="0" y1="-52" x2="0" y2="52"/>
+            <line class="dial-target" id="dial-target" x1="0" y1="0" x2="46" y2="0"/>
+            <line class="dial-head" id="dial-head" x1="0" y1="0" x2="38" y2="0"/>
+            <circle class="dial-hub" cx="0" cy="0" r="3.5"/>
+        </svg>
+        <p class="legend">
+            <span class="key key-target"></span> pointer
+            <span class="key key-head"></span> head (smoothed)
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Tuning</h2>
+
+        <label class="ctl">
+            <span class="ctl-label">Calibration offset <b id="v-offset">106.5°</b></span>
+            <input type="range" id="offset" min="0" max="360" step="0.5" value="106.5">
+            <span class="ctl-note">Which pointer angle frame 0 points at. Sweep this until the head
+                looks where the cursor is.</span>
+        </label>
+
+        <label class="ctl">
+            <span class="ctl-label">Smoothing <b id="v-ease">0.10</b></span>
+            <input type="range" id="ease" min="0.02" max="0.6" step="0.01" value="0.1">
+            <span class="ctl-note">Fraction of the gap closed per frame. Lower feels heavier.</span>
+        </label>
+
+        <label class="ctl">
+            <span class="ctl-label">Dead zone <b id="v-deadzone">0.05</b></span>
+            <input type="range" id="deadzone" min="0" max="0.4" step="0.01" value="0.05">
+            <span class="ctl-note">How close the cursor may get before the head stops chasing it.</span>
+        </label>
+
+        <label class="ctl ctl-row">
+            <input type="checkbox" id="direction">
+            <span>Reverse rotation</span>
+        </label>
+
+        <label class="ctl">
+            <span class="ctl-label">Preview size <b id="v-size">320px</b></span>
+            <input type="range" id="size" min="140" max="520" step="4" value="320">
+        </label>
+
+        <div class="actions">
+            <button id="copy" class="btn">Copy constants</button>
+            <span class="copied" id="copied" hidden>copied</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Build</h2>
+        <pre id="build" class="build">—</pre>
+        <p class="ctl-note">
+            Rebuild with <code>memoji/tools/build.sh</code>. See <code>memoji/README.md</code>.
+        </p>
+    </div>
+
+</section>
+
+<script type="module">
+    import { createMemoji, DEFAULTS } from './memoji.js';
+
+    const $ = (id) => document.getElementById(id);
+    const image = $('memoji');
+    const holder = $('holder');
+
+    // Preview background -------------------------------------------------
+    document.querySelectorAll('.bg-switch button').forEach((button) => {
+        button.addEventListener('click', () => {
+            document.documentElement.dataset.bg = button.dataset.bg;
+            document.querySelectorAll('.bg-switch button')
+                .forEach((b) => b.classList.toggle('on', b === button));
+        });
+    });
+
+    // Preview size -------------------------------------------------------
+    const size = $('size');
+    const applySize = () => {
+        holder.style.width = `${size.value}px`;
+        $('v-size').textContent = `${size.value}px`;
+    };
+    size.addEventListener('input', applySize);
+    applySize();
+
+    let memoji;
+    try {
+        memoji = await createMemoji(image, { basePath: './frames/' });
+    } catch (error) {
+        $('status').textContent = `failed: ${error.message}`;
+        $('status').classList.add('bad');
+        throw error;
+    }
+
+    const { manifest } = memoji;
+    $('status').textContent = `${manifest.frameCount} frames · ${manifest.degreesPerFrame}° each`;
+    $('build').textContent = [
+        `source frames   ${manifest.sourceRange[0]}–${manifest.sourceRange[1]}`,
+        `sweep           ${manifest.sweepDegrees}°`,
+        `frames shipped  ${manifest.frameCount} (${new Set(manifest.frames).size} files)`,
+        `crop            ${manifest.crop.w}×${manifest.crop.h} at ${manifest.crop.x},${manifest.crop.y}`,
+        `neutral frame   source ${manifest.centreSource}`,
+        `built           ${manifest.generated}`,
+    ].join('\n');
+
+    // Controls -----------------------------------------------------------
+    const bind = (id, format, apply) => {
+        const input = $(id);
+        const update = () => {
+            const value = input.type === 'checkbox' ? input.checked : Number(input.value);
+            $(`v-${id}`) && ($(`v-${id}`).textContent = format(value));
+            memoji.set(apply(value));
+        };
+        input.addEventListener('input', update);
+        return update;
+    };
+
+    bind('offset', (v) => `${v.toFixed(1)}°`, (v) => ({ offsetDegrees: v }));
+    bind('ease', (v) => v.toFixed(2), (v) => ({ ease: v }));
+    bind('deadzone', (v) => v.toFixed(2), (v) => ({ deadzone: v }));
+    bind('direction', () => '', (v) => ({ direction: v ? -1 : 1 }));
+
+    $('offset').value = DEFAULTS.offsetDegrees;
+    $('v-offset').textContent = `${DEFAULTS.offsetDegrees.toFixed(1)}°`;
+
+    $('copy').addEventListener('click', async () => {
+        const config = memoji.config;
+        const text = JSON.stringify({
+            offsetDegrees: config.offsetDegrees,
+            direction: config.direction,
+            ease: config.ease,
+            deadzone: config.deadzone,
+        }, null, 2);
+        try {
+            await navigator.clipboard.writeText(text);
+        } catch {
+            $('build').textContent = text; // clipboard blocked; show it instead
+        }
+        $('copied').hidden = false;
+        setTimeout(() => { $('copied').hidden = true; }, 1400);
+    });
+
+    // Live readout -------------------------------------------------------
+    const bytes = manifest.totalBytes;
+    $('r-bytes').textContent = `${(bytes / 1024).toFixed(0)} KB`;
+
+    const degrees = (radians) => (radians * 180) / Math.PI;
+    const point = (element, angleDeg, length) => {
+        const radians = (angleDeg * Math.PI) / 180;
+        element.setAttribute('x2', (Math.cos(radians) * length).toFixed(2));
+        element.setAttribute('y2', (Math.sin(radians) * length).toFixed(2));
+    };
+
+    const dialTarget = $('dial-target');
+    const dialHead = $('dial-head');
+
+    (function report() {
+        const state = memoji.state;
+        $('r-mode').textContent = state.mode;
+        $('r-mode').className = state.mode === 'live' ? 'good' : 'warn';
+        $('r-loaded').textContent = `${state.loaded} / ${state.total}`;
+        $('r-elapsed').textContent = `${state.elapsedMs.toFixed(0)} ms`;
+        $('r-angle').textContent = `${degrees(state.angle).toFixed(1)}°`;
+        $('r-radius').textContent = state.radius.toFixed(3);
+        $('r-target').textContent = state.target.toFixed(1);
+        $('r-current').textContent = state.current.toFixed(2);
+        $('r-shown').textContent = state.displayed;
+
+        point(dialTarget, degrees(state.angle), 46);
+        // Where the head is pointing, derived back from the frame on screen.
+        const headAngle = (state.current / manifest.frameCount) * 360 - memoji.config.offsetDegrees;
+        point(dialHead, headAngle * memoji.config.direction, 38);
+
+        requestAnimationFrame(report);
+    })();
+</script>
+
+</body>
+</html>

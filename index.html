@@ -77,13 +77,17 @@
             </div>
         </div>
 
-        <!-- Photo frame -->
-        <div class="hero-frame">
+        <!-- Memoji: the head follows the cursor. The corner marks are the frame
+             it breaks out of; the head itself is deliberately larger than them.
+             src is left empty on purpose -- memoji.js fills it with the neutral
+             portrait as soon as that has decoded, so there is never a broken
+             image, and phones are never sent the sequence. -->
+        <div class="hero-memoji">
             <div class="hf-cm tl"></div>
             <div class="hf-cm tr"></div>
             <div class="hf-cm bl"></div>
             <div class="hf-cm br"></div>
-            <img src="IMG_7302.jpg" alt="Nathan Serry">
+            <img id="hero-memoji" alt="Nathan Serry">
         </div>
 
         <div class="scroll-hint">
@@ -668,5 +672,19 @@
 </footer>
 
 <script src="main.js"></script>
+<script type="module">
+    // The hero memoji. Skipped outright below 860px, where the whole thing is
+    // display:none anyway -- otherwise phones would still pay for the neutral
+    // portrait to render nothing. Above that, memoji.js decides for itself
+    // whether to load the full sequence or stay a still portrait (coarse
+    // pointer, reduced motion, or a connection too slow to finish in 5s).
+    // Tuned in /memoji/ -- that page is deployed but deliberately unlinked.
+    const mount = document.getElementById('hero-memoji');
+    if (mount && !window.matchMedia('(max-width: 860px)').matches) {
+        const { createMemoji } = await import('./memoji/memoji.js');
+        createMemoji(mount, { basePath: 'memoji/frames/' })
+            .catch((error) => console.warn('memoji failed to start:', error));
+    }
+</script>
 </body>
 </html>
