@@ -1,26 +1,31 @@
-/* ── cursor ── */
-const cring = document.getElementById('cring');
-const cdot  = document.getElementById('cdot');
-let mx = 0, my = 0, rx = 0, ry = 0;
+/* ── cursor ──
+   Desktop only. On a touch device there is no pointer to follow, so the ring
+   and dot are hidden in CSS and the tracking loop below never starts -- an
+   endless requestAnimationFrame that moves nothing is pure battery. */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const cring = document.getElementById('cring');
+  const cdot  = document.getElementById('cdot');
+  let mx = 0, my = 0, rx = 0, ry = 0;
 
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cdot.style.left = mx + 'px';
-  cdot.style.top  = my + 'px';
-});
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cdot.style.left = mx + 'px';
+    cdot.style.top  = my + 'px';
+  });
 
-(function tick() {
-  rx += (mx - rx) * 0.13;
-  ry += (my - ry) * 0.13;
-  cring.style.left = rx + 'px';
-  cring.style.top  = ry + 'px';
-  requestAnimationFrame(tick);
-})();
+  (function tick() {
+    rx += (mx - rx) * 0.13;
+    ry += (my - ry) * 0.13;
+    cring.style.left = rx + 'px';
+    cring.style.top  = ry + 'px';
+    requestAnimationFrame(tick);
+  })();
 
-document.querySelectorAll('a,button,.pers-card,.proj-card,.tl-card,.flow-step').forEach(el => {
-  el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
-  el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
-});
+  document.querySelectorAll('a,button,.pers-card,.proj-card,.tl-card,.flow-step').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+  });
+}
 
 /* ── theme ── */
 const root     = document.documentElement;

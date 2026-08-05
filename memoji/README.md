@@ -123,13 +123,37 @@ turns the wrong way, and press **copy constants**.
 | loop range | frames **870–1062** (192 frames, sweep 361.2°) |
 | why that lap | best of the six: the first and last frame differ by 1.24 mean absolute pixels, against 1.27 for two *consecutive* frames — the seam is no larger than an ordinary frame step |
 | pace | strays 16% from constant — the resampling corrects this |
-| neutral frame | source frame 1211, shipped as `centre.webp` |
+| neutral frame | source frame **1440** (24.0 s), shipped as `centre.webp` — see below |
 | shipped | 160 slots / 141 distinct files, 2.25° per slot |
 | crop | 348×352 at (141, 46) |
 | quality | `cwebp -q 75 -m 6 -sharp_yuv -alpha_q 100` |
-| total | **1.42 MB** (9.1 KB of it is `centre.webp`, the only thing a phone fetches) |
+| total | **1.42 MB** (10.8 KB of it is `centre.webp`, the only thing a phone fetches) |
 
 Tuned constants live in `DEFAULTS` at the top of `memoji.js`.
+
+### The neutral frame is picked by hand
+
+`build_frames.py` chooses it automatically: the frame whose centroid sits
+closest to the centre of the path, i.e. the head pointing straight ahead. That
+is geometrically right and photographically wrong — the head can be square to
+the camera while the *eyes* are still following the previous turn, which is
+exactly what frame 1211 did.
+
+Frame 1440, from the still moment after the last lap, has both: head level and
+eyes on the lens. It is not inside the loop range, so nothing else changes —
+its alpha box (246×290 at 190,55) sits well inside the shared crop, and its
+head is 246 px wide against the loop's 248 px average, so there is no size pop
+when the sequence takes over from it.
+
+Re-running the build will revert this. To restore it by hand:
+
+```sh
+cwebp -quiet -q 75 -m 6 -sharp_yuv -mt -alpha_q 100 -crop 141 46 348 352 \
+  bronnen/.work/raw/frame-01440.png -o memoji/frames/centre.webp
+```
+
+then set `centreSource` in `manifest.json` to the frame number. Everything else
+in the manifest is unaffected.
 
 ---
 
@@ -243,9 +267,10 @@ requests are cancelled and the neutral frame stays. A visitor on a bad
 connection gets an ordinary profile picture, not a broken animation.
 
 **Mobile and reduced motion.** Below 860px, on coarse pointers, or under
-`prefers-reduced-motion`, only `centre.webp` is ever requested — about 13 KB
-instead of 1.5 MB. The hero portrait is hidden below 860px on the live site
-anyway.
+`prefers-reduced-motion`, only `centre.webp` is ever requested — about 11 KB
+instead of 1.5 MB. On the live site the hero below 860px does not run
+`memoji.js` at all: the `<img>` carries `src="memoji/frames/centre.webp"` in
+the markup, so the face is there with no script and no second request.
 
 **Idle.** The render loop stops once the head catches up with the cursor and
 restarts on the next pointer event, so a still cursor costs nothing.

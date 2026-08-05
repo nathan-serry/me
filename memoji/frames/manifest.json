@@ -27,7 +27,7 @@
   "frameCount": 160,
   "degreesPerFrame": 2.25,
   "centreFrame": "centre.webp",
-  "centreSource": 1211,
+  "centreSource": 1440,
   "frames": [
     "frame-000.webp",
     "frame-001.webp",
@@ -514,5 +514,5 @@
     1059,
     1061
   ],
-  "totalBytes": 1491076
+  "totalBytes": 1492808
 }
