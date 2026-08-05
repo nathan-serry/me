@@ -10,3 +10,6 @@ bronnen/*.mov
 # Python bytecode from the build tools
 __pycache__/
 *.pyc
+
+# Local tooling config -- machine-specific, nothing to do with the site
+.claude/

@@ -305,6 +305,39 @@ section + section { border-top: 1px solid var(--border); }
   .hero-memoji { animation: none; opacity: 1; transform: none; }
 }
 
+/* Small *and short*. The hero comes to about 715px, which an iPhone XR (896)
+   has room for and an SE (667) does not -- there `min-height: 100vh` promised
+   a screenful it could not keep and everything read as cramped. So this is
+   gated on height, not width alone: only the screens that genuinely cannot fit
+   the hero get it tightened, and the taller phones keep the roomier layout.
+   750px is the dividing line: above it the hero fits with margin to spare.
+
+   It still ends exactly at the fold. `min-height: 100vh` is what puts the
+   divider rule on the section below flush with the bottom of the landing
+   screen, and dropping it left the line floating mid-screen with a sliver of
+   the next section under it -- which is what actually read as cluttered. The
+   trimming above is what makes the screenful honest; the head then gets the
+   room left over. */
+@media (max-width: 480px) and (max-height: 750px) {
+  #home { padding-top: var(--nav-h); padding-bottom: 2rem; }
+  /* The box is sized for the head's full sweep, so about a sixth of it is
+     empty below the chin. On a phone the head never moves, so that margin is
+     just a hole -- pull the text back up into it. */
+  .hero-memoji { width: min(200px, 52vw); margin: 0 auto -1.5rem; }
+  /* The eyebrow wraps to two lines at this width and lands right on top of
+     the name, which is the line that should be read first. Dropped -- the same
+     three facts are in the About section. */
+  .hero-eyebrow { display: none; }
+  .hero-name { margin-bottom: 1.15rem; }
+  .hero-sub { margin-bottom: 1.75rem; }
+  .hero-ctas { display: grid; gap: 0.6rem; }
+  .hero-ctas .btn { justify-content: center; }
+  /* Scoped to #home so it beats the base .scroll-hint rule further down the
+     file, which would otherwise win on source order. The hint pointed at a
+     fold the hero no longer reaches. */
+  #home .scroll-hint { display: none; }
+}
+
 .hero-memoji img {
   position: absolute;
   inset: 0;
