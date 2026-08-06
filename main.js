@@ -35,26 +35,48 @@ window.addEventListener('orientationchange', () => setTimeout(setHeroHeight, 300
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const cring = document.getElementById('cring');
   const cdot  = document.getElementById('cdot');
-  let mx = 0, my = 0, rx = 0, ry = 0;
+  let mx = 0, my = 0, rx = 0, ry = 0, started = false;
 
   document.addEventListener('mousemove', e => {
     mx = e.clientX; my = e.clientY;
     cdot.style.left = mx + 'px';
     cdot.style.top  = my + 'px';
+    /* First movement: now that the ring and dot are under the pointer instead
+       of at 0,0, the native cursor can be handed over. The ring starts from
+       the same spot so it does not fly in from the corner. */
+    if (!started) {
+      started = true;
+      rx = mx; ry = my;
+      document.body.classList.add('cur-live');
+    }
   });
 
+  /* The ring trails the dot on purpose, but 0.13 let it lag far enough behind
+     to read as a second, separate object. 0.3 keeps the softness while staying
+     with the pointer. Reduced-motion pins it to the dot outright. */
+  const ease = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0.3;
+
   (function tick() {
-    rx += (mx - rx) * 0.13;
-    ry += (my - ry) * 0.13;
+    rx += (mx - rx) * ease;
+    ry += (my - ry) * ease;
     cring.style.left = rx + 'px';
     cring.style.top  = ry + 'px';
     requestAnimationFrame(tick);
   })();
 
-  document.querySelectorAll('a,button,.pers-card,.proj-card,.tl-card,.flow-step').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+  /* Delegated rather than a listener per element. .proj-card holds a nested
+     <a>: with mouseenter/mouseleave per element, stepping off that inner link
+     while still on the card fired mouseleave and shrank the ring even though
+     the pointer had not left anything clickable. closest() asks "am I inside
+     anything clickable", which stays true across nested elements. */
+  const HOT = 'a,button,.pers-card,.proj-card,.tl-card,.flow-step';
+
+  document.addEventListener('mouseover', e => {
+    const hot = e.target instanceof Element && e.target.closest(HOT);
+    document.body.classList.toggle('hovering', !!hot);
   });
+  /* Pointer off the document entirely -- no mouseover follows to reset it. */
+  document.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
 }
 
 /* ── theme ── */

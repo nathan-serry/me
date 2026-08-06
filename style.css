@@ -21,6 +21,13 @@
   --nav-h:       68px;
   --mono:        'JetBrains Mono', monospace;
   --sans:        'Outfit', sans-serif;
+  /* The cursor gets its own colour rather than borrowing --amber. Amber is the
+     site accent, so an amber cursor disappears the moment it crosses a button,
+     a tag or a card border -- exactly the places you are aiming at. The halo is
+     the background colour: a thin rim that separates the cursor from whatever
+     it happens to sit on, including another amber shape. */
+  --cur:         #FFC663;
+  --cur-halo:    rgba(6,16,30,0.85);
 }
 [data-theme="light"] {
   --bg:        #F4EDE0;
@@ -38,6 +45,11 @@
   --amber-glow:rgba(245,166,35,0.25);
   --cyan-dim:  rgba(0,100,140,0.07);
   --shadow:    0 8px 32px rgba(0,0,0,0.12);
+  /* Amber on cream is roughly 1.7:1 -- the reason people lost the cursor. This
+     burnt shade of the same hue reads at ~4.7:1 on the light background while
+     still looking like the site's accent. */
+  --cur:       #A85D00;
+  --cur-halo:  rgba(244,237,224,0.85);
 }
 
 /* ─── RESET ─── */
@@ -53,8 +65,17 @@ body {
 }
 /* The custom cursor replaces the native one only where there is a real
    pointer to replace. A touch device has nothing hovering over the page, so
-   the ring and dot would just sit parked in the top-left corner. */
-@media (hover: hover) and (pointer: fine) { body { cursor: none; } }
+   the ring and dot would just sit parked in the top-left corner.
+   The native cursor is only given up once main.js has seen a mousemove and
+   knows where to draw the replacement. Hiding it on load would leave the page
+   with no cursor at all until the first movement, since the ring and dot are
+   still parked at 0,0.
+   Descendants keep their own cursor on purpose: buttons, .btn, .icon-btn and
+   the browser's rule for <a> all set cursor: pointer, so clickable things keep
+   the native hand on top of the ring. The hand is rendered by the OS, so it
+   never lags and it honours system cursor-size and high-contrast settings --
+   which the drawn ring cannot do. */
+@media (hover: hover) and (pointer: fine) { body.cur-live { cursor: none; } }
 img, svg { display: block; }
 a { color: inherit; text-decoration: none; }
 button { border: none; background: none; cursor: pointer; }
@@ -85,17 +106,28 @@ button { border: none; background: none; cursor: pointer; }
   will-change: transform;
 }
 .cur-ring {
-  width: 30px; height: 30px;
-  border: 1.5px solid var(--amber);
-  opacity: 0.35;
-  transition: width var(--t), height var(--t), opacity var(--t);
+  width: 28px; height: 28px;
+  border: 2px solid var(--cur);
+  opacity: 0.8;
+  /* A halo on both sides of the stroke. Whatever the ring crosses -- dark
+     panel, cream page, an amber button -- one of the three edges contrasts. */
+  box-shadow: 0 0 0 1px var(--cur-halo), inset 0 0 0 1px var(--cur-halo);
+  background: transparent;
+  transition: width var(--t), height var(--t), opacity var(--t),
+              background var(--t);
 }
 .cur-dot {
-  width: 5px; height: 5px;
-  background: var(--amber);
+  width: 6px; height: 6px;
+  background: var(--cur);
+  box-shadow: 0 0 0 1.5px var(--cur-halo);
   transition: transform 0.08s ease;
 }
-body.hovering .cur-ring { width: 46px; height: 46px; opacity: 0.55; }
+/* The ring does more than grow: it fills faintly too, which reads as a state
+   change rather than just a size change. */
+body.hovering .cur-ring {
+  width: 44px; height: 44px; opacity: 1;
+  background: var(--amber-glow);
+}
 body.hovering .cur-dot  { transform: translate(-50%,-50%) scale(1.4); }
 /* Touch: nothing drives them, so they are hidden rather than left in the
    corner. main.js also skips the tracking loop entirely at these widths. */
