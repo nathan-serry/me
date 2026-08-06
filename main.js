@@ -1,3 +1,33 @@
+/* ── hero height ──
+   Pins the landing section to one fixed pixel height on touch devices.
+
+   A mobile browser shrinks its viewport when the address bar appears and grows
+   it again when the bar hides -- measured on an iPhone 16e, 663px against 763.
+   Every CSS viewport unit follows that on Chrome for iOS, `lvh` and `svh`
+   included, even though those two exist precisely to hold still. So a hero
+   sized in CSS breathes with the toolbar, and because its content is vertically
+   centred, everything slides about 50px up and down as you scroll. That is the
+   drift you do not see on sites that size their hero in fixed units.
+
+   Measuring once and writing the result to a custom property takes the browser
+   out of the loop. The height is deliberately *not* refreshed when only the
+   height changes -- that is the toolbar, and reacting to it would reintroduce
+   the very movement this removes. A width change is a real one (rotation, or a
+   resized desktop window), so that does re-measure. */
+const setHeroHeight = () =>
+  document.documentElement.style.setProperty('--hero-h', window.innerHeight + 'px');
+
+setHeroHeight();
+let lastWidth = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === lastWidth) return;
+  lastWidth = window.innerWidth;
+  setHeroHeight();
+});
+/* Rotation reports the new width before the browser has finished settling into
+   it, so the measurement waits for the dust. */
+window.addEventListener('orientationchange', () => setTimeout(setHeroHeight, 300));
+
 /* ── cursor ──
    Desktop only. On a touch device there is no pointer to follow, so the ring
    and dot are hidden in CSS and the tracking loop below never starts -- an

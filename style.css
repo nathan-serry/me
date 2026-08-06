@@ -200,6 +200,14 @@ section + section { border-top: 1px solid var(--border); }
   position: relative; overflow: hidden;
 }
 
+/* Touch devices get a height measured once in JS instead of one the browser
+   keeps revising as its address bar comes and goes -- see the hero-height block
+   in main.js for why no CSS unit can do this. Desktop keeps `100vh`, which is
+   stable there, and the fallback covers the case where the script never runs. */
+@media (hover: none), (pointer: coarse) {
+  #home { min-height: var(--hero-h, 100vh); }
+}
+
 .hero-inner { flex: 1; max-width: 640px; position: relative; z-index: 1; }
 
 .hero-eyebrow {
