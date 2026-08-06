@@ -13,3 +13,7 @@ __pycache__/
 
 # Local tooling config -- machine-specific, nothing to do with the site
 .claude/
+
+# Scratch page for reading viewport metrics off a real phone. Lives here so
+# the local server can reach it, ignored so it never ships with the site.
+diag.html
