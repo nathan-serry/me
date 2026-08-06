@@ -17,3 +17,4 @@ __pycache__/
 # Scratch page for reading viewport metrics off a real phone. Lives here so
 # the local server can reach it, ignored so it never ships with the site.
 diag.html
+serve.py
