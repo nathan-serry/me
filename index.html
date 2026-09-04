@@ -1,17 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-accent="rust" data-marks="y" data-grid="n"
+      data-projects="grid" data-skills="evidence">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nathan Serry — engineering student &amp; software developer, Ghent</title>
     <meta name="description"
-          content="Nathan Serry — Engineering Sciences student at Ghent University. Software developer, problem solver, technology enthusiast.">
-    <title>Nathan Serry — Engineering Portfolio</title>
+          content="Nathan Serry — first-year Engineering Sciences at Ghent University with four years of production software behind it: client SDKs in Java, Python and PHP, Angular front-end, API documentation.">
+    <meta property="og:title" content="Nathan Serry — engineering student &amp; software developer">
+    <meta property="og:description" content="Four years of production software before my first university lecture. Ghent, Belgium.">
+    <meta property="og:image" content="https://nathan.serry.org/memoji/frames/centre.webp">
+    <meta property="og:url" content="https://nathan.serry.org">
+    <meta property="og:type" content="website">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
           rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -20,38 +26,34 @@
 <div class="cur-ring" id="cring"></div>
 <div class="cur-dot" id="cdot"></div>
 
-<!-- background grid -->
+<!-- Drafting grid. Off by default: at full strength it competes with the
+     hairlines that carry the layout. data-grid="y" on <html> turns it on. -->
 <div class="grid-bg"></div>
 
 <!-- ═══ NAV ═══ -->
 <nav id="nav">
     <a href="#home" class="nav-logo">
-        <div class="logo-mark">NS</div>
-        Nathan Serry
+        <span class="bp logo-mark">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>NS
+        </span>
+        <span class="navmark">Nathan Serry</span>
     </a>
 
     <ul class="nav-links" id="navlinks">
-        <li><a href="#about" data-i="01">About</a></li>
-        <li><a href="#experience" data-i="02">Experience</a></li>
-        <li><a href="#projects" data-i="03">Projects</a></li>
-        <li><a href="#skills" data-i="04">Skills</a></li>
-        <li><a href="#mindset" data-i="05">Mindset</a></li>
-        <li><a href="#contact" data-i="06">Contact</a></li>
+        <li><a class="navlink" href="#about"><b>01</b>About</a></li>
+        <li><a class="navlink" href="#experience"><b>02</b>Experience</a></li>
+        <li><a class="navlink" href="#projects"><b>03</b>Projects</a></li>
+        <li><a class="navlink" href="#skills"><b>04</b>Skills</a></li>
+        <li><a class="navlink" href="#thinking"><b>05</b>Approach</a></li>
+        <li><a class="navlink" href="#journey"><b>06</b>Timeline</a></li>
+        <li><a class="navlink" href="#contact"><b>07</b>Contact</a></li>
     </ul>
 
     <div class="nav-right">
-        <button class="icon-btn" id="theme-btn" aria-label="Toggle theme">
-            <svg id="ico-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2" style="display:none">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-            </svg>
-            <svg id="ico-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
+        <button class="dir-btn" id="theme-btn" aria-label="Toggle light and dark">
+            <span id="dir-label">Paper ☾</span>
         </button>
-        <button class="hamburger" id="burger" aria-label="Menu">
+        <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
     </div>
@@ -61,610 +63,438 @@
 
     <!-- ═══ HOME ═══ -->
     <section id="home">
-        <div class="hero-inner">
+        <div class="hero-text">
             <div class="hero-eyebrow">
-                Burgerlijk Ingenieur &nbsp;·&nbsp; Ghent University &nbsp;·&nbsp; Work in progress
+                Engineering Sciences · Ghent University · Open to student jobs &amp; collaborations
             </div>
-            <h1 class="hero-name">
-                <span class="first">Nathan</span>
-                <span class="last">Serry</span>
-            </h1>
-            <p class="hero-sub">
-                <span class="lbl">I'm an</span>
-                <span class="rot-shell"><span class="rot-word" id="rotw">Engineering Student</span></span>
-            </p>
+            <h1 class="hero-name">Nathan<br>Serry</h1>
+
+            <div class="role-line">
+                <span class="role-lbl">Role</span>
+                <span class="bp role-plate">
+                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                    <span class="role-word"><span id="rotw">Engineering student</span><i class="tcaret"></i></span>
+                </span>
+            </div>
+
+            <p class="hero-blurb">Four years of production software before my first university lecture: client SDKs in
+                three languages used by enterprise integrators, an Angular front-end, and the documentation that kept
+                both honest.</p>
+
             <div class="hero-ctas">
-                <a href="#experience" class="btn btn-amber btn-arr">View Experience</a>
-                <a href="#projects" class="btn btn-ghost btn-arr">My Projects</a>
-                <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+                <a href="#experience" class="btn btn-solid">View experience →</a>
+                <a href="#projects" class="btn btn-line">My projects →</a>
+                <a href="#contact" class="btn btn-line">Get in touch</a>
             </div>
         </div>
 
-        <!-- Memoji: the head follows the cursor. The corner marks are the frame
-             it breaks out of; the head itself is deliberately larger than them.
-             The src is the neutral portrait, so the head is there before any
-             script runs and phones -- which never load the sequence -- still
-             get a face. On desktop memoji.js swaps this same, already-cached
-             file in as its own placeholder and then starts the rotation. -->
-        <div class="hero-memoji">
-            <div class="hf-cm tl"></div>
-            <div class="hf-cm tr"></div>
-            <div class="hf-cm bl"></div>
-            <div class="hf-cm br"></div>
-            <img id="hero-memoji" alt="Nathan Serry"
+        <!-- Memoji: the head follows the cursor. The src is the neutral portrait,
+             so the head is there before any script runs and phones -- which never
+             load the sequence -- still get a face. On desktop memoji.js swaps this
+             same, already-cached file in as its own placeholder and then starts the
+             rotation. The blueprint frame's corner marks straddle the edge, so this
+             figure must never get overflow:hidden. -->
+        <figure class="bp hero-memoji">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <img id="hero-memoji" alt="Illustrated portrait of Nathan Serry"
                  src="memoji/frames/centre.webp" width="348" height="352">
-        </div>
-
-        <div class="scroll-hint">
-            <div class="scroll-line"></div>
-            <span class="scroll-txt">Scroll</span>
-        </div>
+        </figure>
     </section>
 
-    <!-- ═══ ABOUT ═══ -->
+    <!-- ═══ 01 PROFILE ═══ -->
     <section id="about">
-        <div class="about-wrap">
-            <div>
-                <div class="sec-header reveal">
-                    <div class="sec-label">Profile</div>
-                    <h2 class="sec-title">More than a student.</h2>
-                    <p class="sec-desc">I don't just study engineering — I practise it. Real projects, real code, real
-                        responsibility.</p>
-                </div>
-                <div class="about-story reveal">
-                    <p>My journey started with <strong>curiosity</strong>. While most people use technology, I've always
-                        wanted to understand how it works — and then improve it.</p>
-                    <p>Long before university I was already writing production-quality code: API integrations, SDK
-                        libraries, customer-facing technical support — real deliverables at a financial technology
-                        company.</p>
-                    <p>Today I'm in my first year of <strong>Engineering Sciences (Burgerlijk Ingenieur)</strong> at
-                        Ghent University, building a rigorous mathematical and physical foundation on top of practical
-                        experience that most students my age don't yet have.</p>
+        <div class="sec">
+            <div class="sec-label"><span class="sec-num">01</span><span>Profile</span></div>
+            <div class="sec-body about-grid">
+                <div class="about-story">
+                    <h2 class="sec-title">I shipped before I studied.</h2>
+                    <p class="lead">What I enjoy most about technology isn't using what already exists. It's seeing how
+                        far I can take an idea myself.</p>
+                    <p>I have always been drawn to experimenting, learning new things and building projects that solve a
+                        problem or make something work a little better. That's also why I rarely stop at "it works": I
+                        keep refining a project until I'm genuinely satisfied with it.</p>
+                    <p>Recently that has led me to explore local AI models in depth, build this website, and develop a
+                        Ufora Planner that extracts announcements from UGent's Ufora platform and turns them into a more
+                        useful, structured workflow. All three started as ideas I wasn't even sure I could realise, and
+                        all three became functioning projects in a surprisingly short time — largely by combining my own
+                        experimentation with AI as a tool for development.</p>
+
+                    <div class="plus-list">
+                        <div class="plus"><span>+</span><span>Four years of production code before my first lecture — client SDKs, front-end, and the documentation that kept both honest.</span></div>
+                        <div class="plus"><span>+</span><span>First year Engineering Sciences at Ghent University: practice first, theory catching up fast.</span></div>
+                    </div>
+
+                    <p>That curiosity is also what drew me towards engineering. I'm fascinated by how much potential is
+                        hidden in the technology we take for granted — the infrastructure behind the internet, the tiny
+                        hardware inside modern computers, the software that lets us make the most of it — while fields
+                        such as AI and quantum computing are still developing fast enough that there's enormous room for
+                        new ideas. I chose civil engineering because engineering is more than being handed a problem and
+                        finding the expected solution: it's questioning the obvious approach, understanding the
+                        constraints and finding a better way forward.</p>
                 </div>
 
-                <div class="lang-block reveal d1">
-                    <div class="sg-title">Languages</div>
-                    <div class="lang-row">
-                        <span class="lang-n">Dutch</span>
-                        <div class="lang-dots">
-                            <div class="ld on"></div>
-                            <div class="ld on"></div>
-                            <div class="ld on"></div>
-                            <div class="ld on"></div>
-                            <div class="ld on"></div>
-                        </div>
-                        <span class="lang-lbl">Native</span>
-                    </div>
-                    <div class="lang-row">
-                        <span class="lang-n">English</span>
-                        <div class="lang-dots">
-                            <div class="ld on"></div>
-                            <div class="ld on"></div>
-                            <div class="ld on"></div>
-                            <div class="ld on"></div>
-                            <div class="ld on"></div>
-                        </div>
-                        <span class="lang-lbl">Fluent</span>
-                    </div>
-                    <div class="lang-row">
-                        <span class="lang-n">French</span>
-                        <div class="lang-dots">
-                            <div class="ld on"></div>
-                            <div class="ld on"></div>
-                            <div class="ld on"></div>
-                            <div class="ld on"></div>
-                            <div class="ld"></div>
-                        </div>
-                        <span class="lang-lbl">Good</span>
-                    </div>
-                    <div class="lang-row">
-                        <span class="lang-n">German</span>
-                        <div class="lang-dots">
-                            <div class="ld on"></div>
-                            <div class="ld"></div>
-                            <div class="ld"></div>
-                            <div class="ld"></div>
-                            <div class="ld"></div>
-                        </div>
-                        <span class="lang-lbl">Beginner</span>
-                    </div>
-                </div>
-            </div>
+                <div class="about-side">
+                    <figure class="bp portrait">
+                        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                        <div class="portrait-crop"><img src="IMG_7302.jpg" alt="Nathan Serry"></div>
+                    </figure>
 
-            <div>
-                <div class="photo-ph reveal d2">
-                    <img src="IMG_7302.jpg" alt="Nathan Serry">
-                    <div class="hf-cm tl"></div>
-                    <div class="hf-cm tr"></div>
-                    <div class="hf-cm bl"></div>
-                    <div class="hf-cm br"></div>
-                </div>
-                <div class="pers-grid">
-                    <div class="pers-card reveal d1">
-                        <div class="pc-ico">⚡</div>
-                        <div class="pc-t">Curious</div>
-                        <div class="pc-d">Always exploring new technologies independently — AI models, embedded systems,
-                            new frameworks.
-                        </div>
-                    </div>
-                    <div class="pers-card reveal d2">
-                        <div class="pc-ico">◈</div>
-                        <div class="pc-t">Analytical</div>
-                        <div class="pc-d">Engineering mindset with strong mathematical foundations and structured
-                            problem decomposition.
-                        </div>
-                    </div>
-                    <div class="pers-card reveal d3">
-                        <div class="pc-ico">◎</div>
-                        <div class="pc-t">Independent</div>
-                        <div class="pc-d">Handled real projects with genuine responsibility — not guided exercises or
-                            toy assignments.
-                        </div>
-                    </div>
-                    <div class="pers-card reveal d4">
-                        <div class="pc-ico">◐</div>
-                        <div class="pc-t">Communicative</div>
-                        <div class="pc-d">From debugging APIs with developers to teaching swimming to 5-year-olds — I
-                            adapt.
-                        </div>
+                    <div class="bp plate">
+                        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                        <div class="plate-row"><span>STUDY</span><span class="v">BSc Engineering Sciences, UGent</span></div>
+                        <div class="plate-row"><span>SINCE</span><span class="v">2025 · first year</span></div>
+                        <div class="plate-row"><span>BASE</span><span class="v">Ghent, Belgium</span></div>
+                        <div class="plate-row rule"><span>NL</span><span class="v">Native</span></div>
+                        <div class="plate-row"><span>EN</span><span class="v">Fluent</span></div>
+                        <div class="plate-row"><span>FR</span><span class="v">Good</span></div>
+                        <div class="plate-row"><span>DE</span><span class="v">Basic</span></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══ EXPERIENCE ═══ -->
+    <!-- ═══ 02 EXPERIENCE ═══ -->
     <section id="experience">
-        <div class="sec-header reveal">
-            <div class="sec-label">Work History</div>
-            <h2 class="sec-title">Where I've contributed.</h2>
-            <p class="sec-desc">Real roles with real deliverables — across software engineering, digital marketing, and
-                education.</p>
-        </div>
+        <div class="sec">
+            <div class="sec-label"><span class="sec-num">02</span><span>Experience</span></div>
+            <div class="sec-body">
+                <h2 class="sec-title">Where I have contributed.</h2>
+                <p class="sec-desc">Four roles, four kinds of responsibility — shipped code, a company's digital
+                    presence, thirty children in a pool, and a summer of service.</p>
 
-        <div class="tl">
-            <div class="tl-item reveal">
-                <div class="tl-card">
-                    <div class="tl-meta">
-                        <span class="tl-co">Dinasport</span>
-                        <span class="tl-dt">2025</span>
-                    </div>
-                    <div class="tl-role">Software Developer &amp; IT Specialist</div>
-                    <p class="tl-desc">Managed the full digital presence for multiple sports brands: social media
-                        strategy, marketing campaigns, website maintenance, and internal tooling. A rare role combining
-                        technical depth with business thinking and creative communication.</p>
-                    <div class="tags">
-                        <span class="tag">Social Media</span><span class="tag">Web</span><span
-                            class="tag">Marketing</span><span class="tag">Digital Strategy</span><span
-                            class="tag">Odoo</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tl-item reveal d1">
-                <div class="tl-card">
-                    <div class="tl-meta">
-                        <span class="tl-co">Twikey</span>
-                        <span class="tl-dt">2022 — 2025</span>
-                    </div>
-                    <div class="tl-role">Financial Technology · Developer &amp; Specialist</div>
-                    <div class="year-tl">
-                        <div class="year-item">
-                            <span class="yr-label">2022–23</span>
-                            <div class="yr-body">
-                                <span class="yr-role">Front-end</span>
-                                <span class="yr-desc">Pricing page HTML &amp; CSS updates; Italian website translation.</span>
-                            </div>
+                <div class="roles">
+                    <article class="role">
+                        <h3 class="role-t">Developer &amp; support specialist</h3>
+                        <div class="role-yr">2022 — 2025</div>
+                        <div class="role-co">Twikey — Financial Technology</div>
+                        <div class="year-rows">
+                            <div class="year-row"><span class="yr-n">2022—23</span><span class="yr-r">Front-end</span><span class="yr-d">Pricing page HTML and CSS; Italian translation of the website.</span></div>
+                            <div class="year-row"><span class="yr-n">2024</span><span class="yr-r">Support &amp; ops</span><span class="yr-d">Developer-facing support, system cleanup, ticketing platform migration.</span></div>
+                            <div class="year-row"><span class="yr-n">2025</span><span class="yr-r">SDK dev</span><span class="yr-d">Maintained and released client SDKs in Java, Python and PHP.</span></div>
                         </div>
-                        <div class="year-item">
-                            <span class="yr-label">2024</span>
-                            <div class="yr-body">
-                                <span class="yr-role">Support &amp; Ops</span>
-                                <span class="yr-desc">Customer support, system cleanup and ticketing platform migration.</span>
-                            </div>
+                        <div class="tags">
+                            <span class="tag">Python</span><span class="tag">PHP</span><span class="tag">Java</span><span
+                                class="tag">Angular</span><span class="tag">REST APIs</span><span class="tag">Documentation</span>
                         </div>
-                        <div class="year-item">
-                            <span class="yr-label">2025</span>
-                            <div class="yr-body">
-                                <span class="yr-role">SDK Dev</span>
-                                <span class="yr-desc">Maintained and updated SDKs in Java, Python and PHP.</span>
-                            </div>
+                    </article>
+
+                    <article class="role">
+                        <h3 class="role-t">Software developer &amp; IT specialist</h3>
+                        <div class="role-yr">2025 — present</div>
+                        <div class="role-co">Dinasport</div>
+                        <p class="role-d">The full digital presence of several sports brands: website maintenance,
+                            internal tooling and Odoo administration, alongside campaigns and social content — technical
+                            work with the business consequences attached.</p>
+                        <div class="tags">
+                            <span class="tag">Odoo</span><span class="tag">Web</span><span class="tag">Digital Strategy</span><span
+                                class="tag">Marketing</span>
                         </div>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Angular</span><span
-                            class="tag">Python</span><span class="tag">PHP</span><span class="tag">Java</span><span
-                            class="tag">SDK Dev</span><span class="tag">Translation</span><span class="tag">Customer Support</span>
-                    </div>
-                </div>
-            </div>
+                    </article>
 
-            <div class="tl-item reveal d2">
-                <div class="tl-card">
-                    <div class="tl-meta">
-                        <span class="tl-co">Swimming Club</span>
-                        <span class="tl-dt">2024 — 2025</span>
-                    </div>
-                    <div class="tl-role">Swimming Instructor</div>
-                    <p class="tl-desc">Responsible for teaching swimming to children aged 5–7. Developed clear, adaptive
-                        explanations tailored to different learning styles, managed group safety, and built trust with
-                        parents and fellow instructors.</p>
-                    <div class="tags">
-                        <span class="tag">Teaching</span><span class="tag">Safety</span><span class="tag">Adaptive Communication</span><span
-                            class="tag">Responsibility</span>
-                    </div>
-                </div>
-            </div>
+                    <article class="role">
+                        <h3 class="role-t">Swimming instructor</h3>
+                        <div class="role-yr">2024 — 2025</div>
+                        <div class="role-co">Swimming club</div>
+                        <p class="role-d">Taught children aged five to seven, adapting the explanation to whoever was in
+                            front of me, and answerable for group safety and parent communication.</p>
+                        <div class="tags">
+                            <span class="tag">Teaching</span><span class="tag">Safety</span><span class="tag">Responsibility</span>
+                        </div>
+                    </article>
 
-            <div class="tl-item reveal d3">
-                <div class="tl-card">
-                    <div class="tl-meta">
-                        <span class="tl-co">Van der Valk Nazareth</span>
-                        <span class="tl-dt">Summer 2022</span>
-                    </div>
-                    <div class="tl-role">Restaurant Team Member</div>
-                    <p class="tl-desc">Fast-paced hospitality environment requiring discipline, precision teamwork, and
-                        the ability to consistently deliver quality service under sustained pressure.</p>
-                    <div class="tags">
-                        <span class="tag">Teamwork</span><span class="tag">Discipline</span><span
-                            class="tag">Pressure</span>
-                    </div>
+                    <article class="role">
+                        <h3 class="role-t">Restaurant team member</h3>
+                        <div class="role-yr">Summer 2022</div>
+                        <div class="role-co">Van der Valk Nazareth</div>
+                        <p class="role-d">A full summer of restaurant service — long shifts, a hundred small things at
+                            once, and no version of the job where you get to be slow.</p>
+                        <div class="tags">
+                            <span class="tag">Teamwork</span><span class="tag">Discipline</span><span class="tag">Pressure</span>
+                        </div>
+                    </article>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══ PROJECTS ═══ -->
+    <!-- ═══ 03 PROJECTS ═══ -->
     <section id="projects">
-        <div class="sec-header reveal">
-            <div class="sec-label">Portfolio</div>
-            <h2 class="sec-title">Things I've built.</h2>
-            <p class="sec-desc">University prototypes, personal experiments, and production contributions — always
-                driven by the same question: "How does this work, and can I make it better?"</p>
-        </div>
+        <div class="sec">
+            <div class="sec-label"><span class="sec-num">03</span><span>Projects</span></div>
+            <div class="sec-body">
+                <h2 class="sec-title">Things I have built.</h2>
+                <p class="sec-desc">University prototypes, personal experiments and production contributions — always
+                    the same question: how does this work, and can I make it better?</p>
+                <div class="hand-note" id="hand-note">Six selected projects</div>
 
-        <div class="deck-track" id="deck-track">
-            <div class="deck-stage" id="deck-stage">
-                <div class="proj-card">
-                    <div class="proj-num">PROJECT / 001</div>
-                    <div class="proj-ico">⬡</div>
-                    <div class="proj-name">Arduino Touchpad</div>
-                    <p class="proj-desc">University engineering project: designed and built a paper-based touchpad using
-                        graphite's conductive properties and an Arduino microcontroller. A physical bridge between
-                        materials science, electronics, and embedded programming.</p>
-                    <div class="tags">
-                        <span class="tag">Arduino</span><span class="tag">Embedded</span><span
-                            class="tag">Electronics</span><span class="tag">Prototyping</span><span
-                            class="tag">C++</span>
+                <div class="deck-track" id="deck-track">
+                <div class="hand deck-stage" id="deck-stage">
+                    <!-- Order is the deal order: the deck lays these left to
+                         right and the last one ends on top of the fan, so the
+                         section builds towards the strongest piece of work. -->
+                    <article class="bp proj">
+                        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                        <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3v3H7z"/></svg><span>Personal tool</span></div>
+                        <h3>Ufora Planner</h3>
+                        <p>Scrapes UGent's Ufora announcements and turns them into a schedule I can actually plan around
+                            — parsing, deduplication and a calendar feed.</p>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">Scraping</span><span
+                                class="tag">ICS</span></div>
+                    </article>
+                    <article class="bp proj">
+                        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                        <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20"/><path d="M9 6h6M9 9h6"/><circle cx="12" cy="17" r="1.7"/></svg><span>Hardware build</span></div>
+                        <h3>Custom Desktop PC Build</h3>
+                        <p>Researched, selected and assembled a complete desktop from individual components — part
+                            selection, thermals and cable routing, and a hands-on feel for how the pieces fit.</p>
+                        <div class="tags"><span class="tag">Hardware</span><span class="tag">Assembly</span></div>
+                    </article>
+                    <article class="bp proj">
+                        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                        <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><span>Prototype</span></div>
+                        <h3>Arduino Graphite Touchpad</h3>
+                        <p>A working paper touchpad built on graphite's conductivity and read by an Arduino — materials,
+                            electronics and embedded code in one prototype.</p>
+                        <div class="tags"><span class="tag">Arduino</span><span class="tag">C++</span><span
+                                class="tag">Electronics</span></div>
+                    </article>
+                    <article class="bp proj">
+                        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                        <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16"/><path d="m6.5 9.5 3.5 3-3.5 3M13 16h5"/></svg><span>Self-directed</span></div>
+                        <h3>Local LLM Exploration</h3>
+                        <p>Self-directed work with local models through Ollama: prompt engineering, model configuration
+                            and small Python automation workflows.</p>
+                        <div class="tags"><span class="tag">Ollama</span><span class="tag">Python</span><span
+                                class="tag">Automation</span></div>
+                    </article>
+                    <article class="bp proj">
+                        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                        <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><path d="M13.5 17.25h7.5M17.25 13.5v7.5"/></svg><span>University project</span></div>
+                        <h3>Modularity in Modern Technology</h3>
+                        <p>University web project on modular design across software and hardware, built as a standalone
+                            site with a clear hierarchy.</p>
+                        <div class="tags"><span class="tag">Web</span><a href="https://nathan-serry.github.io/DOE-BeperktHerstel"
+                               target="_blank" rel="noopener noreferrer" class="tag tag-link">View live ↗</a></div>
+                    </article>
+                    <article class="bp proj">
+                        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                        <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3H8a2.5 2.5 0 0 0-2.5 2.5v4A2.5 2.5 0 0 1 3 12a2.5 2.5 0 0 1 2.5 2.5v4A2.5 2.5 0 0 0 8 21h1.5"/><path d="M14.5 3H16a2.5 2.5 0 0 1 2.5 2.5v4A2.5 2.5 0 0 0 21 12a2.5 2.5 0 0 0-2.5 2.5v4A2.5 2.5 0 0 1 16 21h-1.5"/></svg><span>Professional</span></div>
+                        <h3>Production SDK Contributions</h3>
+                        <p>Library code in Python and PHP shipped to enterprise clients of a payments platform, with
+                            Angular components and API documentation.</p>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">PHP</span><span
+                                class="tag">Angular</span></div>
+                    </article>
+
+                    <div class="deck-hud" aria-hidden="true">
+                        <span class="deck-count"><b id="deck-i">01</b> / <span id="deck-n">06</span></span>
+                        <div class="deck-rail"><div class="deck-rail-fill" id="deck-fill"></div></div>
+                        <span class="deck-hint">Scroll to deal</span>
                     </div>
                 </div>
-
-                <div class="proj-card">
-                    <div class="proj-num">PROJECT / 002</div>
-                    <div class="proj-ico">◈</div>
-                    <div class="proj-name">AI &amp; Local LLM Exploration</div>
-                    <p class="proj-desc">Personal deep-dive into local AI systems using Ollama and open-source models —
-                        prompt engineering, model tinkering, and small automation workflows, driven by wanting to
-                        understand how these things actually work under the hood.</p>
-                    <div class="tags">
-                        <span class="tag">Ollama</span><span class="tag">LLMs</span><span
-                            class="tag">Prompt Engineering</span><span class="tag">Python</span><span class="tag">Automation</span>
-                    </div>
-                </div>
-
-                <div class="proj-card">
-                    <div class="proj-num">PROJECT / 003</div>
-                    <div class="proj-ico">⟐</div>
-                    <div class="proj-name">SDK Development</div>
-                    <p class="proj-desc">Contributed to production-grade SDK libraries in Python and PHP used by
-                        enterprise clients of a financial technology platform. Also built front-end components in
-                        Angular, wrote integration guides, maintained API documentation, and supported developers
-                        integrating the product.</p>
-                    <div class="tags">
-                        <span class="tag">Python</span><span class="tag">PHP</span><span class="tag">Angular</span><span
-                            class="tag">REST APIs</span><span class="tag">Documentation</span><span class="tag">Open Source</span>
-                    </div>
-                </div>
-
-                <div class="proj-card">
-                    <div class="proj-num">PROJECT / 004</div>
-                    <div class="proj-ico">▣</div>
-                    <div class="proj-name">Custom Desktop PC Build</div>
-                    <p class="proj-desc">Researched, selected, and assembled a complete desktop PC from individual
-                        components in 2023. It may not be my most complex project, but it was one of the most enjoyable.
-                        Picking parts, handling thermals, and routing cables gave me a hands-on feel for how the pieces
-                        of a computer actually fit together.</p>
-                    <div class="tags">
-                        <span class="tag">Hardware</span><span class="tag">PC Assembly</span><span class="tag">System Architecture</span><span
-                            class="tag">Research</span>
-                    </div>
-                </div>
-
-                <div class="proj-card">
-                    <div class="proj-num">PROJECT / 005</div>
-                    <div class="proj-ico">◫</div>
-                    <div class="proj-name">Modularity in Modern Technology</div>
-                    <p class="proj-desc">University web project exploring the advantages of modular design across
-                        contemporary technology — from software architecture to hardware systems. Built as a standalone
-                        informational site with clean hierarchy and clear visual structure.</p>
-                    <div class="tags">
-                        <span class="tag">HTML</span><span class="tag">CSS</span><span
-                            class="tag">Web Design</span><span class="tag">Academic</span>
-                    </div>
-                    <a href="https://nathan-serry.github.io/DOE-BeperktHerstel" target="_blank"
-                       rel="noopener noreferrer" class="btn btn-ghost btn-arr">View Live</a>
-                </div>
-
-                <div class="deck-hud" aria-hidden="true">
-                    <span class="deck-count"><b id="deck-i">01</b> / <span id="deck-n">05</span></span>
-                    <div class="deck-rail">
-                        <div class="deck-rail-fill" id="deck-fill"></div>
-                    </div>
-                    <span class="deck-hint">Scroll to deal</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══ SKILLS ═══ -->
+    <!-- ═══ 04 SKILLS ═══ -->
     <section id="skills">
-        <div class="sec-header reveal">
-            <div class="sec-label">Capabilities</div>
-            <h2 class="sec-title">My technical toolkit.</h2>
-            <p class="sec-desc">Built through real use, not just tutorials. Every entry here has been applied in an
-                actual project or professional context.</p>
-        </div>
+        <div class="sec">
+            <div class="sec-label"><span class="sec-num">04</span><span>Skills</span></div>
+            <div class="sec-body">
+                <h2 class="sec-title">My technical toolkit.</h2>
+                <p class="sec-desc">No self-awarded grades — every language below is listed with where I actually used
+                    it.</p>
 
-        <div class="skills-wrap">
-            <div class="reveal">
-                <div class="sg-title">Programming</div>
-                <div class="sb-item">
-                    <div class="sb-hd"><span class="sb-name">Python</span><span class="sb-lv">Advanced</span></div>
-                    <div class="sb-track">
-                        <div class="sb-fill" data-w="90"></div>
-                    </div>
-                </div>
-                <div class="sb-item">
-                    <div class="sb-hd"><span class="sb-name">HTML &amp; CSS</span><span class="sb-lv">Advanced</span>
-                    </div>
-                    <div class="sb-track">
-                        <div class="sb-fill" data-w="90"></div>
-                    </div>
-                </div>
-                <div class="sb-item">
-                    <div class="sb-hd"><span class="sb-name">JavaScript</span><span class="sb-lv">Intermediate</span>
-                    </div>
-                    <div class="sb-track">
-                        <div class="sb-fill" data-w="60"></div>
-                    </div>
-                </div>
-                <div class="sb-item">
-                    <div class="sb-hd"><span class="sb-name">PHP</span><span class="sb-lv">Intermediate</span></div>
-                    <div class="sb-track">
-                        <div class="sb-fill" data-w="60"></div>
-                    </div>
-                </div>
-                <div class="sb-item">
-                    <div class="sb-hd"><span class="sb-name">Angular</span><span class="sb-lv">Intermediate</span></div>
-                    <div class="sb-track">
-                        <div class="sb-fill" data-w="60"></div>
-                    </div>
-                </div>
-                <div class="sb-item">
-                    <div class="sb-hd"><span class="sb-name">Java</span><span class="sb-lv">Familiar</span></div>
-                    <div class="sb-track">
-                        <div class="sb-fill" data-w="35"></div>
-                    </div>
-                </div>
-                <div class="sb-item">
-                    <div class="sb-hd"><span class="sb-name">C++ / Arduino</span><span class="sb-lv">Familiar</span>
-                    </div>
-                    <div class="sb-track">
-                        <div class="sb-fill c" data-w="35"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="reveal d1">
-                <div class="sg-title">Engineering</div>
-                <div class="s-tags">
-                    <span class="s-tag">Mathematics</span><span class="s-tag">Physics</span><span class="s-tag">Electronics</span>
-                    <span class="s-tag">Modelling</span><span class="s-tag">Problem Solving</span><span class="s-tag">Prototyping</span>
-                    <span class="s-tag">Embedded Systems</span><span class="s-tag">Materials</span>
-                </div>
-
-                <div class="sg-title">Tools &amp; Platforms</div>
-                <div class="s-tags">
-                    <span class="s-tag">Git</span><span class="s-tag">VS Code</span><span
-                        class="s-tag">Arduino IDE</span>
-                    <span class="s-tag">Odoo</span><span class="s-tag">Ollama</span><span class="s-tag">Linux</span>
-                    <span class="s-tag">Adobe Creative Suite</span>
-                </div>
-
-                <div class="sg-title">Soft Skills</div>
-                <div class="s-tags">
-                    <span class="s-tag">Teaching</span><span class="s-tag">Technical Writing</span>
-                    <span class="s-tag">Translation</span><span class="s-tag">Customer Support</span>
-                    <span class="s-tag">Independent Learning</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ MINDSET ═══ -->
-    <section id="mindset">
-        <div class="sec-header reveal">
-            <div class="sec-label">Philosophy</div>
-            <h2 class="sec-title">How I think.</h2>
-        </div>
-
-        <div class="mind-wrap">
-            <div class="mind-text reveal">
-                <p>I'm drawn to situations where there's no obvious solution. Breaking a complex problem into smaller,
-                    understandable pieces is what engineering is really about — and it's the part I enjoy most.</p>
-                <p>Whether it's debugging a failing API integration, wiring a circuit prototype, or explaining a concept
-                    to a 6-year-old, my approach stays the same: <strong>understand first, then act.</strong></p>
-                <div class="mind-vals">
-                    <div class="mv">
-                        <div class="mv-dot"></div>
-                        <span class="mv-t">First principles thinking</span></div>
-                    <div class="mv">
-                        <div class="mv-dot"></div>
-                        <span class="mv-t">Build, test, refine</span></div>
-                    <div class="mv">
-                        <div class="mv-dot"></div>
-                        <span class="mv-t">Learn by doing</span></div>
-                    <div class="mv">
-                        <div class="mv-dot"></div>
-                        <span class="mv-t">Question assumptions</span></div>
-                    <div class="mv">
-                        <div class="mv-dot"></div>
-                        <span class="mv-t">Continuous improvement</span></div>
-                    <div class="mv">
-                        <div class="mv-dot"></div>
-                        <span class="mv-t">Communicate clearly</span></div>
-                </div>
-            </div>
-
-            <div class="flow reveal d1">
-                <div class="flow-step">
-                    <div class="fs-num">01</div>
-                    <div class="fs-body">
-                        <div class="fs-t">Understand the Problem</div>
-                        <div class="fs-d">Resist the urge to jump to solutions. Define what's actually broken or
-                            missing.
+                <div class="skills-grid">
+                    <div>
+                        <div class="sg-title">Programming · used in</div>
+                        <div class="ev-list">
+                            <div class="ev-row"><span class="ev-n">Python</span><span class="ev">Twikey SDK · Ufora Planner</span><span class="lv">ADV</span></div>
+                            <div class="ev-row"><span class="ev-n">HTML &amp; CSS</span><span class="ev">Twikey pricing page · this site</span><span class="lv">ADV</span></div>
+                            <div class="ev-row"><span class="ev-n">JavaScript</span><span class="ev">this site · small tooling</span><span class="lv">INT</span></div>
+                            <div class="ev-row"><span class="ev-n">PHP</span><span class="ev">Twikey client SDK</span><span class="lv">INT</span></div>
+                            <div class="ev-row"><span class="ev-n">Angular</span><span class="ev">Twikey front-end components</span><span class="lv">INT</span></div>
+                            <div class="ev-row"><span class="ev-n">Java</span><span class="ev">Twikey SDK releases</span><span class="lv">FAM</span></div>
+                            <div class="ev-row"><span class="ev-n">C++ / Arduino</span><span class="ev">graphite touchpad prototype</span><span class="lv">FAM</span></div>
                         </div>
                     </div>
-                </div>
-                <div class="flow-step">
-                    <div class="fs-num">02</div>
-                    <div class="fs-body">
-                        <div class="fs-t">Decompose</div>
-                        <div class="fs-d">Break complexity into smaller, independently solvable components.</div>
-                    </div>
-                </div>
-                <div class="flow-step">
-                    <div class="fs-num">03</div>
-                    <div class="fs-body">
-                        <div class="fs-t">Design a Solution</div>
-                        <div class="fs-d">Choose the simplest approach that solves the problem correctly.</div>
-                    </div>
-                </div>
-                <div class="flow-step">
-                    <div class="fs-num">04</div>
-                    <div class="fs-body">
-                        <div class="fs-t">Build a Prototype</div>
-                        <div class="fs-d">Ship a working version quickly. Imperfect and running beats perfect and
-                            theoretical.
+
+                    <div class="skills-side">
+                        <div>
+                            <div class="sg-title">Engineering</div>
+                            <div class="tags">
+                                <span class="tag">Mathematics</span><span class="tag">Physics</span><span class="tag">Electronics</span><span
+                                    class="tag">Modelling</span><span class="tag">Prototyping</span><span class="tag">Embedded Systems</span><span
+                                    class="tag">Materials</span>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="flow-step">
-                    <div class="fs-num">05</div>
-                    <div class="fs-body">
-                        <div class="fs-t">Test &amp; Refine</div>
-                        <div class="fs-d">Let reality provide the feedback. Iterate until it's right.</div>
+                        <div>
+                            <div class="sg-title">Tools &amp; platforms</div>
+                            <div class="tags">
+                                <span class="tag">Git</span><span class="tag">Linux</span><span class="tag">Odoo</span><span
+                                    class="tag">Ollama</span><span class="tag">Arduino</span><span class="tag">VS Code</span><span
+                                    class="tag">Adobe CC</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="sg-title">Alongside the code</div>
+                            <div class="tags">
+                                <span class="tag">Technical Writing</span><span class="tag">Developer Support</span><span
+                                    class="tag">Teaching</span><span class="tag">Translation (NL/IT)</span>
+                            </div>
+                        </div>
+                        <div class="bp plate-note">
+                            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                            <p>I'm drawn to problems with no obvious solution — breaking one into pieces small enough to
+                                understand is the part of engineering I enjoy most. Failing API integration, circuit
+                                prototype, or a concept explained to a six-year-old: understand first, then act.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══ JOURNEY ═══ -->
+    <!-- ═══ 05 APPROACH ═══ -->
+    <section id="thinking">
+        <div class="sec">
+            <div class="sec-label"><span class="sec-num">05</span><span>Approach</span></div>
+            <div class="sec-body">
+                <h2 class="sec-title">How I think.</h2>
+                <p class="sec-desc">Four habits that show up in everything above — the reason the projects got finished,
+                    not just started.</p>
+
+                <div class="think">
+                    <div class="think-item">
+                        <span class="think-n">01</span>
+                        <div>
+                            <h3>Understand before acting</h3>
+                            <p>A failing API integration, a circuit that won't read, a concept that has to land with a
+                                six-year-old — same move every time: break it into pieces small enough to actually
+                                understand, then act.</p>
+                        </div>
+                    </div>
+                    <div class="think-item">
+                        <span class="think-n">02</span>
+                        <div>
+                            <h3>Question the obvious route</h3>
+                            <p>The expected solution is usually available and usually not the best one. I'd rather
+                                understand the constraints first and find the better way forward than deliver the answer
+                                that was implied.</p>
+                        </div>
+                    </div>
+                    <div class="think-item">
+                        <span class="think-n">03</span>
+                        <div>
+                            <h3>"It works" is the halfway point</h3>
+                            <p>I keep refining a project until I'm genuinely satisfied with it. In practice that's where
+                                the useful part tends to appear — the version after the one that already worked.</p>
+                        </div>
+                    </div>
+                    <div class="think-item">
+                        <span class="think-n">04</span>
+                        <div>
+                            <h3>Use every tool available</h3>
+                            <p>Ideas I wasn't sure I could realise became working projects in weeks by pairing my own
+                                experimentation with AI as a development tool. Learning fast counts as a skill.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="values">
+                    <span class="tag">First principles thinking</span><span class="tag">Build, test, refine</span><span
+                        class="tag">Learn by doing</span><span class="tag">Question assumptions</span><span
+                        class="tag">Continuous improvement</span><span class="tag">Communicate clearly</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ 06 TIMELINE ═══ -->
     <section id="journey">
-        <div class="sec-header reveal">
-            <div class="sec-label">Timeline</div>
-            <h2 class="sec-title">The journey so far.</h2>
-            <p class="sec-desc">Nine years of building, experimenting, and growing.</p>
-        </div>
+        <div class="sec">
+            <div class="sec-label"><span class="sec-num">06</span><span>Timeline</span></div>
+            <div class="sec-body">
+                <h2 class="sec-title">The journey so far.</h2>
+                <p class="sec-desc">From a first HTML page in 2017 to shipped SDKs and a degree. Select a year — or use
+                    the arrow keys.</p>
 
-        <div class="jrn-wrap reveal d1">
-            <div class="jrn-rail"></div>
-            <div class="jrn-items">
-                <div class="jrn-item">
-                    <div class="jrn-dot on"></div>
-                    <div class="jrn-yr">2017</div>
-                    <div class="jrn-ev">Started teaching myself to code — small web pages and simple tools, like a basic
-                        calculator built in HTML — turning years of general curiosity about tech into actually building
-                        things.
+                <div class="termgrid">
+                    <div class="term bp" data-skin="paper" id="term">
+                        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                        <div class="term-bar">
+                            <span>nathan@serry — ~/career</span>
+                            <span class="dots"><i></i><i></i><i class="on"></i></span>
+                        </div>
+                        <div class="term-prompt">$ history --since 2017 <span>·</span> ↑ ↓ to walk the years</div>
+                        <div id="term-rows">
+                            <button class="termrow" type="button" data-year="2017" aria-pressed="false"><span class="yr">2017</span><span>Self-taught web development begins</span></button>
+                            <button class="termrow" type="button" data-year="2022" aria-pressed="false"><span class="yr">2022</span><span>First professional front-end work · hospitality summer</span></button>
+                            <button class="termrow" type="button" data-year="2023" aria-pressed="false"><span class="yr">2023</span><span>API and SDK work in production</span></button>
+                            <button class="termrow" type="button" data-year="2024" aria-pressed="false"><span class="yr">2024</span><span>Swimming instructor · SDK maintenance</span></button>
+                            <button class="termrow" type="button" data-year="2025" aria-pressed="false"><span class="yr">2025</span><span>Ghent University · Dinasport · local AI systems</span></button>
+                            <button class="termrow" type="button" data-year="2026" aria-pressed="true"><span class="yr">2026</span><span>Ufora Planner · open to what's next</span></button>
+                        </div>
+                        <div class="term-out" aria-live="polite">
+                            <div class="cmd" id="out-cmd"></div>
+                            <div class="head" id="out-head"></div>
+                            <div class="body" id="out-body"></div>
+                            <div class="meta"><span id="out-meta"></span><span class="caret"></span></div>
+                        </div>
                     </div>
-                </div>
-                <div class="jrn-item">
-                    <div class="jrn-dot on"></div>
-                    <div class="jrn-yr">2022</div>
-                    <div class="jrn-ev">First professional software experience. Front-end development and first summer
-                        job.
-                    </div>
-                </div>
-                <div class="jrn-item">
-                    <div class="jrn-dot on"></div>
-                    <div class="jrn-yr">2023</div>
-                    <div class="jrn-ev">Deeper API and SDK development. Python and PHP in production environments.</div>
-                </div>
-                <div class="jrn-item">
-                    <div class="jrn-dot on"></div>
-                    <div class="jrn-yr">2024</div>
-                    <div class="jrn-ev">Became a swimming instructor for children. Continued SDK and support work at
-                        Twikey. Started weekend job at Dinasport
-                    </div>
-                </div>
-                <div class="jrn-item">
-                    <div class="jrn-dot on"></div>
-                    <div class="jrn-yr">2025</div>
-                    <div class="jrn-ev">Enrolled in Engineering Sciences at Ghent University. Started exploring local AI
-                        models.
-                    </div>
-                </div>
-                <div class="jrn-item">
-                    <div class="jrn-dot on"></div>
-                    <div class="jrn-yr">2026 →</div>
-                    <div class="jrn-ev">Continuing to build — in university, in projects, and in everything in
-                        between.
-                    </div>
+
+                    <aside class="spine" aria-hidden="true">
+                        <div class="spine-rail-wrap">
+                            <div class="rail"></div>
+                            <div class="tick" data-year="2017" style="top:0%"><i></i>2017</div>
+                            <div class="tick" data-year="2022" style="top:20%"><i></i>2022</div>
+                            <div class="tick" data-year="2023" style="top:40%"><i></i>2023</div>
+                            <div class="tick" data-year="2024" style="top:60%"><i></i>2024</div>
+                            <div class="tick" data-year="2025" style="top:80%"><i></i>2025</div>
+                            <div class="tick" data-year="2026" style="top:100%"><i></i>2026</div>
+                            <div class="puck" id="spine-puck"></div>
+                            <div class="reach" id="spine-reach"></div>
+                        </div>
+                        <div class="spine-foot">
+                            <div class="spine-yr" id="spine-yr">2026</div>
+                            <div class="spine-cap" id="spine-cap">9 years in</div>
+                        </div>
+                    </aside>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══ CONTACT ═══ -->
+    <!-- ═══ 07 CONTACT ═══ -->
     <section id="contact">
-        <div class="cta-wrap reveal">
-            <div class="cta-label">Get in touch</div>
-            <h2 class="cta-title">Let's work<br>together.</h2>
-            <p class="cta-desc">Open to internships, student jobs, collaborations and interesting conversations. Whether
-                you have a project in mind or just want to connect — reach out.</p>
+        <div class="sec">
+            <div class="sec-label"><span class="sec-num">07</span><span>Contact</span></div>
+            <div class="sec-body contact-grid">
+                <div>
+                    <h2 class="cta-title">Let's build<br>something.</h2>
+                    <p class="sec-desc">I'm open to student jobs, internships and collaborations — technical or
+                        otherwise — and always up for a good conversation about a project. Mail is the fastest way to
+                        reach me.</p>
+                    <div class="hero-ctas">
+                        <a href="mailto:nathan@serry.org" class="btn btn-solid">Email</a>
+                        <a href="https://www.linkedin.com/in/nathan-serry-309478421/" target="_blank"
+                           rel="noopener noreferrer" class="btn btn-line">LinkedIn</a>
+                        <a href="https://github.com/nathan-serry" target="_blank" rel="noopener noreferrer"
+                           class="btn btn-line">GitHub</a>
+                        <a href="https://nathan.serry.org/CV-nathan-serry.pdf" target="_blank" rel="noopener noreferrer"
+                           class="btn btn-line">Download CV</a>
+                    </div>
+                </div>
 
-            <div class="cta-links">
-                <a href="mailto:nathan@serry.org" class="cta-link">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                        <polyline points="22,6 12,13 2,6"/>
-                    </svg>
-                    Email
-                </a>
-                <a href="https://www.linkedin.com/in/nathan-serry-309478421/" class="cta-link" target="_blank"
-                   rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                        <rect x="2" y="9" width="4" height="12"/>
-                        <circle cx="4" cy="4" r="2"/>
-                    </svg>
-                    LinkedIn
-                </a>
-                <a href="https://github.com/nathan-serry" class="cta-link" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                    </svg>
-                    GitHub
-                </a>
-                <a href="/CV-nathan-serry.pdf" class="cta-link" download>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
-                    Download CV
-                </a>
+                <div class="bp plate">
+                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                    <div class="plate-row"><span>LOC</span><span class="v">Ghent, Belgium</span></div>
+                    <div class="plate-row"><span>MAIL</span><a class="v" href="mailto:nathan@serry.org">nathan@serry.org</a></div>
+                    <div class="plate-row"><span>WEB</span><a class="v" href="https://nathan.serry.org">nathan.serry.org</a></div>
+                    <div class="plate-row"><span>GIT</span><a class="v" href="https://github.com/nathan-serry">nathan-serry</a></div>
+                </div>
             </div>
         </div>
     </section>
@@ -672,8 +502,8 @@
 </main>
 
 <footer>
-    <p class="ft-txt">NATHAN SERRY &nbsp;·&nbsp; ENGINEERING PORTFOLIO &nbsp;·&nbsp; GHENT, BELGIUM &nbsp;·&nbsp; <span
-            id="yr"></span></p>
+    <span>Nathan Serry · Engineering portfolio · Ghent, Belgium</span>
+    <span id="yr"></span>
 </footer>
 
 <script src="main.js"></script>
