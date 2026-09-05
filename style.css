@@ -358,15 +358,23 @@ nav {
 /* Photographs get the frame but no accent duotone — the portrait and the memoji
    read better plain. Their only fill is --chip. */
 /* The source is a tall 936x2024 frame, so the frame's shape decides how much of
-   the subject survives the crop. Driven from the height (58vh, capped), with the
-   width following at 3/4: it grows and shrinks with the screen without ever
-   going full-height, and stays portrait-shaped instead of stretching square to
-   the column -- a square frame here shows only 45% of the source, which cannot
-   hold the head and the folded arms at once. Centred, because it is narrower
-   than the plate beneath it. */
+   the subject survives the crop. Driven from the height (58% of the screen,
+   capped), with the width following at 3/4: it grows and shrinks with the
+   screen without ever going full-height, and stays portrait-shaped instead of
+   stretching square to the column -- a square frame here shows only 45% of the
+   source, which cannot hold the head and the folded arms at once. Centred,
+   because it is narrower than the plate beneath it.
+   The 58% is taken from --hero-h, never from `vh`. On a phone every viewport
+   unit tracks the address bar (663px against 763 on the user's handset), so a
+   portrait sized in vh gains 58px the moment the bar hides -- and because this
+   is the tallest thing in the About column, every section below it lurches
+   down by that much, mid-scroll, exactly when you are reading. --hero-h is
+   measured once by main.js and re-measured only on a width change, so this
+   holds still. */
 .portrait {
   margin: 0; background-color: var(--chip); flex: 0 0 auto;
-  height: min(58vh, 560px); aspect-ratio: 3/4; width: auto; max-width: 100%;
+  height: min(calc(var(--hero-h, 100dvh) * .58), 560px);
+  aspect-ratio: 3/4; width: auto; max-width: 100%;
   align-self: center; display: flex;
 }
 .portrait-crop { position: relative; width: 100%; overflow: hidden; }
@@ -443,9 +451,6 @@ nav {
 /* Pinned to the bottom edge, so cards holding different amounts of text still
    line their footers up. */
 .proj .tags { margin-top: auto; padding-top: 12px; }
-a.tag-link { border-color: var(--steel); }
-a.tag-link:hover { background: var(--chip); text-decoration: none; }
-
 /* ─── PROJECTS · scroll-dealt deck (JS-enabled, wide viewports only) ───
    Cards wait offstage below the stage; scroll deals them into an arc one by one
    while the section is pinned. main.js sets the track height from the card
@@ -474,26 +479,32 @@ a.tag-link:hover { background: var(--chip); text-decoration: none; }
   /* Overlapping cards need a ground of their own. background-color, never the
      shorthand -- the shorthand would wipe an inherited grid overlay. */
   background-color: var(--paper);
-  transform-origin: 50% var(--pivot, 875px);
-  transform: rotate(var(--a, 0deg))
-             translateY(calc(var(--ty, 0px) - var(--lift, 0px)))
-             scale(var(--sc, 1));
+  /* Placement and rotation are separated on purpose. The obvious way to fan
+     cards is one rotation about a pivot far below the stage, and that is how
+     this started -- but then straightening a card also slides it to the middle
+     of the fan, and every card's upright position is the same rectangle. So the
+     arc offset is precomputed in main.js and applied as a plain translate, and
+     the rotation happens about the card's own centre. A card can now square up
+     exactly where it lies, and no two cards ever occupy the same box. */
+  transform-origin: 50% 50%;
+  transform: translate(var(--px, 0px), calc(var(--py, 0px) + var(--ty, 0px)))
+             rotate(var(--a, 0deg)) scale(var(--sc, 1));
   opacity: var(--op, 1);
   will-change: transform, opacity;
   box-shadow: 0 18px 44px rgba(0,0,0,.16);
   transition: border-color .28s ease, box-shadow .28s ease;
 }
 [data-theme="dark"] .deck-stage.deck-on .proj { box-shadow: 0 22px 60px rgba(0,0,0,.42); }
-/* Hovering lifts a card 20px. On its own that is a feedback loop: near the
-   bottom edge the lift carries the card out from under the pointer, mouseleave
-   fires, the card drops back onto the pointer, and it oscillates. This holds
-   the resting footprint -- it cancels the lift exactly -- so the hit area is
-   the union of the lifted and resting boxes and can never uncover the pointer
-   that caused the lift. z-index -1 keeps it under the card's own content, so
-   the links inside stay clickable. */
+/* Stepping the rest of the fan back, as a wash of the page ground laid over
+   each card rather than transparency. Turning the cards translucent instead
+   lets the ones behind read straight through the ones in front, and where six
+   sheets overlap that is a smear, not a hierarchy. This keeps every card opaque
+   and simply fades it towards the paper it sits on. The inset reaches past the
+   edge so the frame and its registration marks fade with the card. */
 .deck-stage.deck-on .proj::after {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  transform: translateY(var(--lift, 0px));
+  content: ""; position: absolute; inset: -6px; z-index: 3;
+  pointer-events: none; background: var(--paper);
+  opacity: calc(1 - var(--dim, 1));
 }
 .deck-stage.deck-on .proj.is-cur { border-color: var(--steel); }
 /* On the stage a card is a poster, not a grid tile: bigger title, bigger body
@@ -535,6 +546,299 @@ a.tag-link:hover { background: var(--chip); text-decoration: none; }
   [data-projects="hand"] .hand > *:nth-child(4) { transform: rotate(1.75deg);                   animation-delay: 210ms }
   [data-projects="hand"] .hand > *:nth-child(5) { transform: rotate(5.25deg)  translateY(8px);  animation-delay: 280ms }
   [data-projects="hand"] .hand > *:nth-child(6) { transform: rotate(8.75deg)  translateY(18px); animation-delay: 350ms }
+}
+
+/* ─── PROJECTS · the card is a button ───
+   The whole card opens its dossier, so the hit area is one transparent button
+   laid over the card rather than a link buried in the copy. The card stays an
+   <article>: no interactive element ends up nested inside another. */
+.proj-open { position: absolute; inset: 0; z-index: 2; background: none; }
+/* The label rides in the card's own flow, in the gap the layout already leaves
+   between the last line of copy and the tags pinned to the bottom edge. It is
+   laid out whether or not it is showing, so nothing shifts on hover -- and the
+   two obvious alternatives are both taken: the meta line is right-aligned to
+   the kind, and the bottom right is where a third tag lands. */
+.proj-open-label {
+  align-self: flex-end; margin-top: 12px;
+  font: 400 9.5px var(--mono); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--steel); white-space: nowrap;
+  opacity: 0; transform: translateX(-6px);
+  transition: opacity .2s ease, transform .28s var(--ease);
+}
+.proj-open-label b { font-weight: 500; }
+/* No pointer, no hover: on a touch screen the cue has to be standing there
+   already, or the card looks like a paragraph in a box. It also stops the last
+   card you tapped from keeping the label lit -- a phone leaves the hover state
+   behind on whatever you touched last. */
+@media (hover: none), (pointer: coarse) {
+  /* Not on the dealt fan: there the label belongs to the card you are pointing
+     at, and six of them at once is noise. */
+  .hand:not(.deck-on) .proj-open-label { opacity: 1; transform: none; }
+}
+.proj:hover .proj-open-label,
+.proj:focus-within .proj-open-label { opacity: 1; transform: none; }
+.proj:hover { border-color: var(--steel); }
+.proj-open:focus-visible { outline-offset: -3px; }
+
+/* On the stage :hover is the wrong signal. Pointing at a card squares it up,
+   which moves the paper, which drops :hover and flickers the label even though
+   the rotation itself is driven from JS and stays put. main.js hit-tests the
+   pointer against geometry that does not move and marks the card .is-hot; these
+   two rules hand the stage over to it and take :hover out of the argument. */
+.deck-stage.deck-on .proj:hover { border-color: var(--rule); }
+.deck-stage.deck-on .proj:hover .proj-open-label { opacity: 0; transform: translateX(-6px); }
+.deck-stage.deck-on .proj.is-hot { border-color: var(--steel); }
+.deck-stage.deck-on .proj.is-hot .proj-open-label { opacity: 1; transform: none; }
+/* `overflow: clip`, not `hidden`. A 1px box holding a whole sentence on one
+   line is 300px of overflow, and `hidden` makes that a real scroll container --
+   six of them, one inside the full-card button on every project card, which is
+   the only scrollable thing on the page and sits exactly where a thumb lands.
+   A sideways drag on a card goes into that 1px box instead of the page. `clip`
+   clips identically but creates no scrollport, which is the whole reason it
+   exists. `hidden` stays as the fallback line for anything that predates it. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; overflow: clip;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* The card in flight. It has left .deck-stage behind, so the poster sizing the
+   stage gave it has to be restated here or the type would snap down mid-air. */
+.dsr-flier {
+  position: fixed; z-index: 950; margin: 0;
+  padding: 20px 18px; background-color: var(--paper);
+  box-shadow: 0 18px 44px rgba(0,0,0,.16);
+  will-change: transform;
+}
+[data-theme="dark"] .dsr-flier { box-shadow: 0 22px 60px rgba(0,0,0,.42); }
+.dsr-flier h3 { font-size: 30px; }
+.dsr-flier p  { font-size: 13.5px; line-height: 1.5; }
+/* Parked in the rail the card is the way back out, so it takes a click like the
+   close button does and says so on hover. */
+.dsr-flier.is-parked { position: absolute; inset: 0; width: auto; height: auto; cursor: pointer; }
+.dsr-flier:not(.is-parked) .proj-open-label { visibility: hidden; }
+/* The original has to stay hidden underneath while its copy is in flight --
+   but only while there *is* a copy in flight, which is `.deck-on` and nowhere
+   else. `fly` in main.js and the deck's own `enable()` are gated on the same
+   two queries (wide, and not reduced-motion), so the two can never disagree.
+   Unscoped, this rule also fired on a phone, where nothing flies: the card you
+   opened was set to opacity 0 for the life of the dossier and handed back its
+   opacity by a single line at the end of the close path. That made the one and
+   only way a project card can be invisible on a phone, for no gain at all --
+   the sheet covers the whole screen there and there is nothing to hide. */
+.deck-stage.deck-on .proj.is-flown { opacity: 0; }
+
+/* ─── PROJECT DOSSIER ───
+   Click a card and it flies out of the fan to upright on the left, with the
+   long-form dossier wiping in beside it. The flight is run in JS (main.js) as a
+   FLIP off the card's live transform; everything here is the destination.
+   #dossiers holds the source copy and is never displayed. */
+#dossiers { display: none; }
+
+.dsr-layer { position: fixed; inset: 0; z-index: 900; }
+.dsr-layer[hidden] { display: none; }
+/* A wash of the page ground rather than a black scrim: the dossier reads as a
+   fresh sheet pulled onto the same drafting table, not as a modal over a site. */
+/* Opening overlaps its layers; closing runs them in sequence. On the way in the
+   card flies while the scrim and panel arrive around it, which reads as one
+   gesture assembling. On the way out the same overlap has the card cross a page
+   of text somebody is still reading, so the dossier clears first (180ms) and
+   the card only sets off once it is gone -- main.js delays the flight by the
+   same 180ms. The scrim then holds the page hidden until the card is nearly
+   home, clearing over the last 260ms of the trip.
+
+   Each transition is declared twice: the base rule times the exit, the
+   .is-open / .is-ready rule times the entrance. Declaring it once is what makes
+   a panel that slides in nicely also linger on the way out, delay and all.
+       in:  scrim 0-260   sheet 0-200   panel 100-400 / slide 100-520
+       out: panel 0-180 / slide 0-220   sheet 0-200   scrim 540-800          */
+.dsr-scrim {
+  position: absolute; inset: 0; background: var(--paper); opacity: 0;
+  transition: opacity .26s ease .54s;
+}
+/* Fully opaque, not almost. At .975 the fan behind reads straight through as
+   ghost headings across the dossier -- the scrim is the page ground anyway, so
+   the last 2.5% buys nothing but that. */
+.dsr-layer.is-open .dsr-scrim { opacity: 1; transition: opacity .26s ease; }
+
+.dsr-sheet {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-columns: var(--dsr-cw, 330px) minmax(0, 1fr);
+  column-gap: 56px;
+  padding: 30px 40px 0;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.dsr-layer.is-open .dsr-sheet { opacity: 1; transition: opacity .2s ease; }
+.dsr-sheet:focus { outline: none; }
+
+/* Left rail: the card lands here and then stays put while the dossier scrolls
+   past it. The wrap is sized to the card it received, so the landing is exact. */
+.dsr-rail { position: relative; padding-top: 34px; }
+.dsr-cardwrap {
+  position: relative;
+  width: var(--dsr-cw, 330px); height: var(--dsr-ch, 372px);
+}
+/* The flown card, once it has been handed over to the rail. */
+.dsr-cardwrap > .proj {
+  position: absolute; inset: 0; margin: 0;
+  width: 100%; height: 100%; padding: 20px 18px;
+  background-color: var(--paper);
+  transform: none; opacity: 1; visibility: visible;
+  box-shadow: 0 18px 44px rgba(0,0,0,.16);
+}
+[data-theme="dark"] .dsr-cardwrap > .proj { box-shadow: 0 22px 60px rgba(0,0,0,.42); }
+.dsr-cardwrap > .proj h3 { font-size: 30px; }
+.dsr-cardwrap > .proj p  { font-size: 13.5px; line-height: 1.5; }
+/* No second way in from inside the dossier. */
+.dsr-cardwrap .proj-open { display: none; }
+
+.dsr-rail-idx {
+  position: absolute; top: 0; left: 0;
+  font: 400 9.5px var(--mono); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted);
+}
+.dsr-rail-idx b { color: var(--steel); font-weight: 500; }
+.dsr-rail-title { display: none; }
+
+/* Right column: the dossier itself, the only thing that scrolls. */
+.dsr-panel {
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 34px 20px 90px 0;
+  opacity: 0; transform: translateX(26px);
+  transition: opacity .18s ease, transform .22s var(--ease);
+}
+.dsr-layer.is-ready .dsr-panel {
+  opacity: 1; transform: none;
+  transition: opacity .3s ease .1s, transform .42s var(--ease) .1s;
+}
+.dsr-panel::-webkit-scrollbar { width: 3px; }
+.dsr-panel::-webkit-scrollbar-thumb { background: var(--rule); }
+
+.dsr-close {
+  position: absolute; top: 26px; right: 34px; z-index: 4;
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 12px; border: 1px solid var(--rule);
+  font: 400 9.5px var(--mono); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted); background: var(--paper);
+  transition: border-color .2s ease, color .2s ease;
+}
+.dsr-close:hover { border-color: var(--steel); color: var(--ink); }
+.dsr-close-x { position: relative; width: 9px; height: 9px; flex: 0 0 auto; }
+.dsr-close-x::before, .dsr-close-x::after {
+  content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 1px;
+  background: var(--steel);
+}
+.dsr-close-x::before { transform: rotate(45deg); }
+.dsr-close-x::after  { transform: rotate(-45deg); }
+
+/* ─── dossier contents ─── */
+.dsr-facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0 26px; margin: 0 0 22px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.dsr-facts > div { padding: 7px 0; border-top: 1px solid var(--rule); }
+.dsr-facts dt {
+  font: 400 9.5px var(--mono); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--steel); margin-bottom: 2px;
+}
+.dsr-facts dd { font-size: 13.5px; line-height: 1.4; color: var(--ink); }
+
+.dsr-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+.dsr-link {
+  border: 1px solid var(--steel); padding: 6px 11px;
+  font: 400 10px var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--steel);
+}
+.dsr-link:hover { background: var(--chip); color: var(--ink); text-decoration: none; }
+.dsr-link b { font-weight: 400; }
+
+/* Scoped past .dsr-prose p, which would otherwise win on specificity and drop
+   the lead back to body size. */
+.dsr-prose .dsr-lead {
+  font: 400 19px/1.44 var(--body); color: var(--ink);
+  max-width: 60ch; margin-bottom: 26px; text-wrap: pretty;
+}
+.dsr-prose h3 {
+  font: 600 13px var(--display); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--steel); margin: 34px 0 9px; max-width: 62ch;
+}
+.dsr-prose p {
+  font-size: 15px; line-height: 1.62; color: var(--muted);
+  max-width: 66ch; margin-bottom: 13px; text-wrap: pretty;
+}
+
+/* A dated note for prose that goes stale on its own schedule -- the local-model
+   section is a snapshot, and saying so beats rewriting it every few months. */
+.dsr-prose .dsr-stamp {
+  margin-top: 26px; padding-top: 11px; border-top: 1px solid var(--rule);
+  font: 400 11px/1.5 var(--mono); letter-spacing: .04em; color: var(--muted);
+  max-width: 62ch;
+}
+.dsr-prose strong { color: var(--ink); font-weight: 600; }
+
+/* Plates: the same drawn frame the cards use, holding a photograph. */
+.dsr-plate { margin: 26px 0 30px; padding: 10px 10px 0; max-width: 760px; }
+.dsr-plate img, .dsr-plate video { display: block; width: 100%; height: auto; }
+/* A tall frame in a wide column: cap the height and centre it, or a portrait
+   photo runs to a thousand pixels and pushes the caption off the screen. */
+.dsr-plate .is-portrait { width: auto; max-height: 560px; margin: 0 auto; }
+.dsr-plate figcaption {
+  padding: 10px 4px 11px; border-top: 1px solid var(--rule); margin-top: 10px;
+  font-size: 12.5px; line-height: 1.45; color: var(--muted); text-wrap: pretty;
+}
+.dsr-plate.is-fig { background: var(--chip); }
+.dsr-svg {
+  width: 100%; height: auto;
+  fill: none; stroke: currentColor; color: var(--ink);
+  stroke-width: 1; stroke-linecap: square; stroke-linejoin: miter;
+}
+.dsr-svg .d-box rect, .dsr-svg .d-next rect { stroke: var(--ink); opacity: .55; }
+.dsr-svg .d-arrow path, .dsr-svg .d-next path { stroke: var(--steel); }
+.dsr-svg text {
+  stroke: none; fill: var(--ink); text-anchor: middle;
+  font: 500 10px var(--mono); letter-spacing: .14em;
+}
+.dsr-svg .d-sub { fill: var(--muted); font-size: 9px; letter-spacing: .08em; }
+.dsr-svg .d-acc { fill: var(--steel); }
+.dsr-svg .d-note {
+  text-anchor: start; fill: var(--muted); font-size: 8.5px; letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* ─── dossier · narrow ───
+   No fan to fly out of, so no card in the rail: the dossier opens as a sheet
+   with the project's name at the top and the whole thing scrolling as one. */
+@media (max-width: 1023px), (max-height: 699px) {
+  /* Deliberately transform-free. A translate here would make the sheet the
+     containing block for the fixed close button, which then re-anchors itself
+     the moment the transition lands on `none`. The sheet is also the scroller
+     on narrow, so the button has to stay out of its coordinate space. */
+  .dsr-sheet {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    overflow-y: auto; overscroll-behavior: contain;
+    transform: none; transition: opacity .2s ease;
+  }
+  .dsr-rail { padding: 62px 24px 0; }
+  .dsr-cardwrap { display: none; }
+  /* In the flow now: the rail's padding is the only thing holding the heading
+     off the screen edge, and an absolutely placed index ignores it. */
+  .dsr-rail-idx { position: static; margin-bottom: 6px; }
+  .dsr-rail-title {
+    display: block; font: 600 34px/1.03 var(--display); margin-top: 0;
+    max-width: 18ch;
+  }
+  .dsr-panel {
+    overflow: visible; padding: 22px 24px 70px;
+    opacity: 1; transform: none; transition: none;
+  }
+  .dsr-close { top: 16px; right: 20px; position: fixed; }
+  .dsr-prose .dsr-lead { font-size: 17px; }
+  .dsr-prose p { font-size: 14.5px; }
+  .dsr-plate .is-portrait { max-height: 440px; }
 }
 
 /* ─── SKILLS ─── */
@@ -788,13 +1092,21 @@ footer {
 
 /* Short phones (an SE at 375x667, a 360x640 Android) have ~130px less to work
    with than a modern handset. The head gives up most of it -- it is the one
-   element here that carries no words. */
-@media (max-width: 560px) and (max-height: 700px) {
-  #home { gap: 16px; padding-top: 18px; }
-  .hero-memoji { max-width: 118px; }
-  .hero-name { font-size: clamp(44px, 13vw, 56px); }
-  .hero-blurb { font-size: 13.5px; }
-  .role-word { font-size: 20px; }
+   element here that carries no words.
+
+   The height half of this breakpoint is an attribute, not `(max-height: 700px)`.
+   A media query would re-evaluate every time the address bar moved, and on the
+   handsets this block exists for that is a swing straight across the threshold
+   -- 663px with the bar, 763 without. The block switched itself on and off
+   while you scrolled, the memoji jumped 118px to 178, the hero outgrew its
+   min-height and everything from About down slid 38px. main.js measures the
+   height once and writes the attribute; see setHeroHeight. */
+@media (max-width: 560px) {
+  :root[data-short] #home { gap: 16px; padding-top: 18px; }
+  :root[data-short] .hero-memoji { max-width: 118px; }
+  :root[data-short] .hero-name { font-size: clamp(44px, 13vw, 56px); }
+  :root[data-short] .hero-blurb { font-size: 13.5px; }
+  :root[data-short] .role-word { font-size: 20px; }
 }
 
 /* ─── TERMINAL ON A PHONE ───
@@ -850,9 +1162,16 @@ footer {
   .spine .rail::after { animation: none; display: none; }
   .spine .puck, .spine .reach { transition: none; }
   [data-projects="hand"] .hand > * { animation: none !important; }
+  /* The dossier still opens, it just stops travelling to get there. The delays
+     have to go with the durations: the exit windows that mirror the entrance
+     would otherwise leave a reduced-motion user staring at 420ms of nothing
+     before the layer blinks out. */
+  .dsr-scrim, .dsr-sheet, .dsr-panel { transition-duration: .01ms; transition-delay: 0s; }
+  .dsr-panel { transform: none; }
+  .proj-open-label { transition: none; }
 }
 
 @media print {
   .caret, .tcaret { animation: none; }
-  nav, .cur-ring, .cur-dot, .grid-bg, .spine { display: none; }
+  nav, .cur-ring, .cur-dot, .grid-bg, .spine, .dsr-layer { display: none; }
 }

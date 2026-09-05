@@ -14,14 +14,40 @@
    height changes -- that is the toolbar, and reacting to it would reintroduce
    the very movement this removes. A width change is a real one (rotation, or a
    resized desktop window), so that does re-measure. */
-const setHeroHeight = () =>
-  document.documentElement.style.setProperty('--hero-h', window.innerHeight + 'px');
+/* Both dimensions come off the documentElement, never off `window`, and every
+   other viewport read in this file goes through the two helpers below for the
+   same reason -- an iPad in landscape is 1024x768, wide enough to run the deck,
+   and a pinch there would otherwise resize the whole stage. On iOS
+   `innerWidth` and `innerHeight` are the *visual* viewport -- pinch to zoom and
+   `innerWidth` falls from 390 to whatever slice of the page is on screen, and a
+   resize fires for every step of the gesture. Read through `window`, the width
+   gate below therefore mistakes a pinch for a rotation: it re-measures, writes
+   the zoomed height into --hero-h, flips data-short with it, and the hero
+   collapses by a couple of hundred pixels with the whole page jumping up behind
+   it. `documentElement.clientWidth/clientHeight` are the *layout* viewport.
+   They ignore the pinch completely, and they still follow the address bar --
+   which is fine, because that is exactly what the width gate throws away. */
+const layoutW = () => document.documentElement.clientWidth;
+const layoutH = () => document.documentElement.clientHeight;
+
+const setHeroHeight = () => {
+  const h = layoutH();
+  document.documentElement.style.setProperty('--hero-h', h + 'px');
+  /* The short-phone hero rules used to hang off a `(max-height: 700px)` media
+     query, which is a trap on precisely the devices they are for: 663px with
+     the address bar against 763 without straddles that threshold, so the query
+     switched on and off mid-scroll. The hero grew 38px under the reader's
+     thumb and every section below it moved down with it -- measured, not
+     guessed. The breakpoint is now read off the same single measurement as
+     --hero-h, so it holds still for exactly as long as the height does. */
+  document.documentElement.toggleAttribute('data-short', h <= 700);
+};
 
 setHeroHeight();
-let lastWidth = window.innerWidth;
+let lastWidth = layoutW();
 window.addEventListener('resize', () => {
-  if (window.innerWidth === lastWidth) return;
-  lastWidth = window.innerWidth;
+  if (layoutW() === lastWidth) return;
+  lastWidth = layoutW();
   setHeroHeight();
 });
 /* Rotation reports the new width before the browser has finished settling into
@@ -64,11 +90,12 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     requestAnimationFrame(tick);
   })();
 
-  /* Delegated rather than a listener per element. .proj holds a nested <a>:
-     with mouseenter/mouseleave per element, stepping off that inner link while
-     still on the card fired mouseleave and shrank the ring even though the
-     pointer had not left anything clickable. closest() asks "am I inside
-     anything clickable", which stays true across nested elements. */
+  /* Delegated rather than a listener per element. Cards nest clickable things
+     inside clickable things -- .proj wraps its own open button: with
+     mouseenter/mouseleave per element, stepping between the two fired
+     mouseleave and shrank the ring even though the pointer had not left
+     anything clickable. closest() asks "am I inside anything clickable", which
+     stays true across nested elements. */
   const HOT = 'a,button,.proj,.role,.think-item,.termrow';
 
   document.addEventListener('mouseover', e => {
@@ -231,7 +258,7 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
        0.35 was wrong: on a laptop the panel is readable long before 35% of it is
        on screen, so the keys advertised in the prompt line did nothing. */
     const r = term.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (r.bottom < 0 || r.top > layoutH()) return;
 
     /* Clamps at both ends -- a list that wraps makes the user lose their place. */
     const i = YEARS.indexOf(year);
@@ -253,7 +280,7 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
   const fanned = document.documentElement.getAttribute('data-projects') === 'hand';
   note.textContent = fanned
     ? 'A hand of ' + cards.length + ' — hover to draw one'
-    : cards.length + ' selected projects';
+    : cards.length + ' selected projects — open one for the whole story';
 })();
 
 /* ── projects: fanning deck ──
@@ -294,23 +321,66 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
      distinct beat while cutting the whole section to well under half. */
   const PER_CARD = 0.26;
 
-  let on = false, step = MAX_STEP, cardH = 420, stickyTop = 78, raf = 0;
+  /* How much of the deal is spent on the run-up, before the stage pins. See
+     measure() -- it is a slice of the distance the stage travels from the
+     bottom of the screen to its pinned position. */
+  const RUNUP = 0.72;
+  let on = false, step = MAX_STEP, cardH = 420, stickyTop = 78, pre = 0, raf = 0;
   const hov = cards.map(() => 0);   // eased hover amount per card
 
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const ease  = t => 1 - Math.pow(1 - t, 3);
 
-  cards.forEach((c, i) => {
-    c.style.zIndex = i + 1;
-    /* schedule(), or the lift only animates while you happen to be scrolling:
-       the rAF loop stops itself once nothing is moving, and pointer state alone
-       was not waking it. */
-    c.addEventListener('mouseenter', () => { c._h = 1; schedule(); });
-    c.addEventListener('mouseleave', () => { c._h = 0; schedule(); });
+  cards.forEach((c, i) => { c.style.zIndex = i + 1; });
+
+  /* ── hover, hit-tested against geometry that never moves ──
+     mouseenter/mouseleave on the card itself cannot work here, because hovering
+     is what straightens the card: the rotation carries the paper out from under
+     the pointer, mouseleave fires, the card tilts back onto the pointer, and it
+     oscillates. Same feedback loop the lift used to have.
+
+     So the pointer is tracked on the stage and tested in JS against the union of
+     the card's two resting shapes -- tilted in the fan, and upright under the
+     pointer. Neither depends on whether the card is currently hovered, so the
+     hit area is fixed: entering it straightens the card, and the newly covered
+     ground is already inside the area, so nothing can chase itself. */
+  let px = 0, py = 0, over = false;
+  let box = null;          // the cards' shared untransformed layout box
+
+  stage.addEventListener('pointermove', e => {
+    px = e.clientX; py = e.clientY; over = true; schedule();
   });
+  stage.addEventListener('pointerleave', () => { over = false; schedule(); });
+
+  /* All six cards share one left/top and one set of margins; the arc offset is
+     added on top per card. This is the centre of that shared, unoffset box. */
+  function cardBox() {
+    const sr = stage.getBoundingClientRect();
+    const c0 = cards[0];
+    return {
+      cx: sr.left + stage.clientLeft + c0.offsetLeft + c0.offsetWidth  / 2,
+      cy: sr.top  + stage.clientTop  + c0.offsetTop  + c0.offsetHeight / 2,
+      hw: c0.offsetWidth  / 2,
+      hh: c0.offsetHeight / 2
+    };
+  }
+
+  /* Is the point inside a card of this size, centred at (cx, cy) and turned
+     `ang` degrees? Un-rotate the point rather than the rectangle. */
+  function inQuad(x, y, cx, cy, hw, hh, ang) {
+    const r = -ang * Math.PI / 180;
+    const c = Math.cos(r), s = Math.sin(r);
+    const vx = x - cx, vy = y - cy;
+    return Math.abs(vx * c - vy * s) <= hw && Math.abs(vx * s + vy * c) <= hh;
+  }
+
+  /* Where the arc puts a card turned `ang` degrees: the offset that reproduces
+     a rotation about a pivot RADIUS below the card, as a plain translation. */
+  const arcX = ang => RADIUS * Math.sin(ang * Math.PI / 180);
+  const arcY = ang => RADIUS * (1 - Math.cos(ang * Math.PI / 180));
 
   function measure() {
-    const stageH = Math.min(window.innerHeight - 88, 780);
+    const stageH = Math.min(layoutH() - 88, 780);
 
     /* The deck runs full-bleed so the fan has room to open. The track is not
        centred in the viewport -- it sits to the right of the section's 130px
@@ -342,16 +412,35 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
     stage.style.setProperty('--card-w', CARD_W + 'px');
     stage.style.setProperty('--card-h', cardH + 'px');
     stage.style.setProperty('--shift', (drop / 2 + 10) + 'px');
-    stage.style.setProperty('--pivot', (cardH / 2 + RADIUS) + 'px');
-    track.style.height = (stageH + n * PER_CARD * window.innerHeight) + 'px';
     stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
+
+    /* The deal used to start at the pin, which is the worst possible moment for
+       it: by then the section above has been gone for a screen and a half, the
+       stage is stuck to the top of the window and the one card standing in it
+       reads as the last thing on the page. So part of the deal is spent on the
+       run-up -- the stretch where the stage is still rising from the bottom of
+       the screen towards its pinned position, which is exactly when the section
+       above is leaving. Two cards are already out by the time it pins, which is
+       what tells you the page has not ended.
+       The run-up is taken out of the pinned length rather than added to the
+       front, so the whole section still costs the same amount of scrolling. */
+    pre = Math.max(0, Math.round((layoutH() - stickyTop) * RUNUP));
+    const budget = n * PER_CARD * layoutH();
+    track.style.height = (stageH + Math.max(stageH * 0.5, budget - pre)) + 'px';
   }
 
   function frame() {
     raf = 0;
+    /* The stage is sticky: it stops moving once pinned, but it does move on the
+       way in and out, so the box is re-read every frame rather than cached
+       across scroll. It is one getBoundingClientRect. */
+    box = cardBox();
     const r      = track.getBoundingClientRect();
-    const travel = track.offsetHeight - stage.offsetHeight;
-    const raw    = travel > 0 ? clamp((stickyTop - r.top) / travel, 0, 1) : 0;
+    /* `pre` extends the run backwards past the pin: progress is already moving
+       while the stage climbs the screen, and reaches 1 at the same place it
+       always did, the bottom of the track. */
+    const travel = track.offsetHeight - stage.offsetHeight + pre;
+    const raw    = travel > 0 ? clamp((stickyTop - r.top + pre) / travel, 0, 1) : 0;
     const p      = clamp((raw - LEAD) / (1 - LEAD - TAIL), 0, 1);
 
     // continuous "cards dealt so far"; starts at 1 so card one sits square
@@ -360,24 +449,64 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
     const cur     = clamp(Math.round(active) - 1, 0, n - 1);
     let   moving  = false;
 
+    /* Which card the pointer is on, decided before anything is written this
+       frame, and decided from geometry that hovering does not change: the union
+       of where the card lies in the fan and where it lies squared up. Both
+       shapes share the card's centre, so the area is fixed -- pointing at a
+       card straightens it, and the ground the straightening uncovers is already
+       inside the area, so it can never chase itself off the pointer.
+       Highest index first: that is the top of the fan. A card still being dealt
+       cannot be picked up. */
+    let hot = -1;
+    if (over) {
+      for (let i = n - 1; i >= 0; i--) {
+        if (active - i < 1) continue;
+        const a  = (i - centre) * step;
+        const cx = box.cx + arcX(a), cy = box.cy + arcY(a);
+        if (inQuad(px, py, cx, cy, box.hw, box.hh, a) ||
+            inQuad(px, py, cx, cy, box.hw, box.hh, 0)) { hot = i; break; }
+      }
+    }
+
+    /* Ease every card's hover amount first, because the dimming of the rest of
+       the fan is measured against whichever card is furthest into its hover --
+       reading that mid-write would dim each card against a half-updated total. */
+    let lead = 0;
+    for (let i = 0; i < n; i++) {
+      hov[i] += ((i === hot ? 1 : 0) - hov[i]) * 0.16;
+      if (hov[i] > 0.002 || i === hot) moving = true;
+      if (hov[i] > lead) lead = hov[i];
+    }
+
     cards.forEach((c, i) => {
       const t = clamp(active - i, 0, 1);
       const e = ease(t);
+      const h = i === hot;
 
-      hov[i] += ((c._h ? 1 : 0) - hov[i]) * 0.16;
-      if (hov[i] > 0.002 || c._h) moving = true;
-
-      c.style.setProperty('--a',  ((i - centre) * step + (1 - e) * 14) + 'deg');
+      /* Two angles, not one. `arc` is where the card lies in the fan and never
+         responds to the pointer; only the angle it is drawn at does. Hovering
+         therefore takes the tilt out of the card and nothing else -- no lift,
+         no shift, no growth, because any movement of the paper is movement of
+         the thing being pointed at. */
+      const arc = (i - centre) * step + (1 - e) * 14;
+      c.style.setProperty('--px', arcX(arc).toFixed(2) + 'px');
+      c.style.setProperty('--py', arcY(arc).toFixed(2) + 'px');
+      c.style.setProperty('--a',  (arc * (1 - hov[i])).toFixed(2) + 'deg');
       c.style.setProperty('--ty', ((1 - e) * (cardH * 1.25)) + 'px');
       c.style.setProperty('--sc', (0.94 + 0.06 * e).toFixed(4));
       const op = clamp(t * 2.5, 0, 1);
       c.style.setProperty('--op', op.toFixed(3));
+      /* The rest of the fan steps back so the card under the pointer is the one
+         you are reading. Driven off the same eased amount as the rotation, so
+         the two never disagree, and expressed as a difference from the leading
+         card -- the hovered card's own dim stays exactly 1. */
+      c.style.setProperty('--dim', (1 - 0.55 * clamp(lead - hov[i], 0, 1)).toFixed(3));
       /* An undealt card is transparent but still there: it keeps taking pointer
-         events and keyboard focus, including the link inside one of them.
-         visibility takes it out of both until it is actually on the stage. */
+         events and keyboard focus, including the button inside it. visibility
+         takes it out of both until it is actually on the stage. */
       c.style.visibility = op < 0.05 ? 'hidden' : '';
-      c.style.setProperty('--lift', (hov[i] * 20).toFixed(2) + 'px');
-      c.style.zIndex = c._h ? 100 : i + 1;
+      c.style.zIndex = h ? 100 : i + 1;
+      c.classList.toggle('is-hot', h);
       c.classList.toggle('is-cur', i === cur);
     });
 
@@ -387,7 +516,18 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
     if (moving) schedule();   // keep easing hover after scrolling stops
   }
 
-  function schedule() { if (!raf) raf = requestAnimationFrame(frame); }
+  /* The `on` guard is the whole point of this function having a body. The two
+     pointer listeners below the fan are registered once and never removed --
+     unlike scroll and resize, which enable()/disable() add and take away -- so
+     on a phone, where the deck never runs, a finger landing anywhere on the
+     stage still reached schedule(). One frame() then ran against a track that
+     has no .deck-on: travel comes out at zero, progress at zero, `active` at
+     one, and every card but the first is written `visibility: hidden` and left
+     that way, because disable() had already run and nothing clears it again.
+     That is the phone bug where the project cards under the first disappear
+     when you drag one -- diagnosed 2026-09-05 from a ?diag screenshot reading
+     `deck-on no` beside `2:VIS(inline)`. */
+  function schedule() { if (on && !raf) raf = requestAnimationFrame(frame); }
 
   function enable() {
     if (on) return;
@@ -403,20 +543,24 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
   function disable() {
     if (!on) return;
     on = false;
+    /* A frame already queued would land after the cleanup below and write the
+       fan's transforms and visibility straight back onto cards that are no
+       longer in a fan. */
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
     track.classList.remove('deck-on');
     stage.classList.remove('deck-on');
     track.style.height = '';
     window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', onResize);
     cards.forEach((c, i) => {
-      ['--a', '--ty', '--sc', '--op', '--lift'].forEach(v => c.style.removeProperty(v));
+      ['--a', '--px', '--py', '--ty', '--sc', '--op', '--dim'].forEach(v => c.style.removeProperty(v));
       c.style.visibility = '';
-      c._h = 0; hov[i] = 0;   // or a half-faded hover rides across the breakpoint
-      c.classList.remove('is-cur');
+      hov[i] = 0;   // or a half-faded hover rides across the breakpoint
+      c.classList.remove('is-cur', 'is-hot');
     });
   }
 
-  function onResize() { measure(); schedule(); }
+  function onResize() { measure(); box = null; schedule(); }
   /* The fan does not exist under data-projects="hand" (that is the CSS fan) and
      is skipped outright when reduced motion is asked for. */
   function sync() {
@@ -427,6 +571,316 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
   wide.addEventListener('change', sync);
   calmMQ.addEventListener('change', sync);
   sync();
+})();
+
+/* ── projects: dossier panel ──
+   A card is a door. Clicking one flies it out of the fan to upright on the left
+   and wipes the long-form dossier in beside it.
+
+   The flight is a FLIP off the card's *live* transform, which matters: a card in
+   the fan is rotated about a pivot 900-odd pixels below itself, so the naive
+   rect-to-rect tween swings it through half the viewport. The source matrix is
+   re-expressed about the card's own centre first (see centreMatrix), which turns
+   the same visual start into a plain slide-and-straighten.
+
+   A clone flies, not the card itself: the deck's rAF loop owns the original's
+   transform and would fight anything written on top of it. */
+(function dossier() {
+  const layer = document.getElementById('dsr-layer');
+  const sheet = document.getElementById('dsr-sheet');
+  const panel = document.getElementById('dsr-panel');
+  const wrap  = document.getElementById('dsr-cardwrap');
+  const note  = document.getElementById('dsr-rail-note');
+  const scrim = document.getElementById('dsr-scrim');
+  const shut  = document.getElementById('dsr-close');
+  const store = document.getElementById('dossiers');
+  const cards = [...document.querySelectorAll('.proj[data-dossier]')];
+  if (!layer || !store || !cards.length) return;
+
+  const calmMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const wideMQ = window.matchMedia('(min-width: 1024px) and (min-height: 700px)');
+  const RAIL_ID = 'dsr-rail-heading';
+  /* One duration and one curve for both directions. The exit windows in
+     style.css are measured against this number -- change it here and they have
+     to move with it. */
+  const FLIGHT = 620;
+  const FLIGHT_EASE = 'cubic-bezier(.2,.8,.25,1)';
+  /* On the way out the dossier is cleared first and the card only then starts
+     home. Overlapping the two -- which a strict time-reverse of the opening
+     does -- has the card cross a page of text that is still being read. */
+  const CLEAR = 180;
+
+  let open = null;     // the card whose dossier is showing
+  let flier = null;    // the clone in flight, or parked in the rail
+  let opener = null;   // the button to hand focus back to
+  let anim = null;
+  /* Bumped by every open and every close. Both animations finish
+     asynchronously, so a card clicked while the previous one is still flying
+     home would otherwise be torn down by the outgoing close's callback landing
+     a moment later. Each callback checks that its own generation is still the
+     current one before touching anything. */
+  let gen = 0;
+
+  /* The computed transform is measured about transform-origin; the same visual
+     placement expressed about the element's centre is what we can safely tween
+     to identity. Returns the centre-origin equivalent as its parts. */
+  function centreMatrix(el, w, h) {
+    const cs = getComputedStyle(el);
+    const m  = new DOMMatrixReadOnly(cs.transform === 'none' ? '' : cs.transform);
+    const o  = cs.transformOrigin.split(' ').map(parseFloat);
+    const ox = o[0] || 0, oy = o[1] || 0;
+    const vx = w / 2 - ox, vy = h / 2 - oy;
+    return {
+      dx: ox + (m.a * vx + m.c * vy + m.e) - w / 2,
+      dy: oy + (m.b * vx + m.d * vy + m.f) - h / 2,
+      rot: Math.atan2(m.b, m.a) * 180 / Math.PI,
+      sc: Math.hypot(m.a, m.b) || 1
+    };
+  }
+
+  /* offsetLeft/Top are measured from the offset parent's padding edge, so the
+     untransformed box is recoverable even while the card is mid-rotation --
+     getBoundingClientRect on a rotated card gives its bounding box, not this. */
+  function layoutRect(el) {
+    const op = el.offsetParent || document.body;
+    const r  = op.getBoundingClientRect();
+    return {
+      x: r.left + op.clientLeft + el.offsetLeft,
+      y: r.top  + op.clientTop  + el.offsetTop,
+      w: el.offsetWidth,
+      h: el.offsetHeight
+    };
+  }
+
+  /* The lock goes on <body>, not on <html>, and that is not interchangeable.
+     Overflow on the body still propagates to the viewport and stops the page
+     scrolling -- but hiding it on the root takes the root's scroll container
+     away, and `position: sticky` needs one. The deck stage is sticky. Measured
+     on 2026-09-05: locking the root moved the pinned stage from -47px to
+     -1340px with the scroll offset unchanged, so every reading of where the
+     card belongs came back over a thousand pixels too high and the card flew
+     off the top of the screen instead of home. Locking the body leaves it at
+     -47px.
+
+     Narrow is the other half of the story, and overflow alone is not enough
+     there. A mobile browser whose scroll container stops being scrollable is
+     entitled to clamp its offset, and iOS does: open a dossier four thousand
+     pixels down the page, close it, and the page is back at the top with the
+     projects nowhere in sight. So on narrow the body is pinned outright at
+     minus the current offset -- the standard fix -- and the offset is put back
+     by hand on the way out. That cannot be used on wide: pinning the body
+     moves every layout coordinate the flight is measured against. Narrow does
+     not fly, so the two never meet. */
+  let locked = false, pinned = false, lockY = 0;
+  function lock() {
+    pinned = !wideMQ.matches;
+    if (pinned) {
+      lockY = window.scrollY;
+      document.body.style.position = 'fixed';
+      document.body.style.insetInline = '0';
+      document.body.style.top = -lockY + 'px';
+    }
+    document.body.style.overflow = 'hidden';
+    locked = true;
+  }
+  function unlock() {
+    if (!locked) return;
+    document.body.style.overflow = '';
+    if (pinned) {
+      document.body.style.position = '';
+      document.body.style.insetInline = '';
+      document.body.style.top = '';
+      /* Instantly, and not through the smooth scrolling the rest of the page
+         uses: this is not a journey, it is putting back what was taken. */
+      const behaviour = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, lockY);
+      document.documentElement.style.scrollBehavior = behaviour;
+      pinned = false;
+    }
+    locked = false;
+  }
+
+  function fill(card) {
+    const dossier = store.querySelector('#' + card.dataset.dossier);
+    panel.replaceChildren(dossier ? dossier.cloneNode(true) : document.createTextNode(''));
+    panel.scrollTop = 0;
+
+    const idx  = cards.indexOf(card) + 1;
+    const kind = card.querySelector('.proj-meta span')?.textContent || '';
+    const name = card.querySelector('h3')?.textContent || '';
+    note.replaceChildren();
+    const meta = document.createElement('div');
+    meta.className = 'dsr-rail-idx';
+    meta.innerHTML = '<b>' + String(idx).padStart(2, '0') + '</b> / '
+                   + String(cards.length).padStart(2, '0');
+    const title = document.createElement('h2');
+    title.className = 'dsr-rail-title';
+    title.id = RAIL_ID;
+    title.textContent = name;
+    note.append(meta, title);
+    sheet.setAttribute('aria-labelledby', RAIL_ID);
+    // The kind is already on the card in the rail; on narrow the card is gone,
+    // so it rides along with the heading instead.
+    meta.append(document.createTextNode('  ·  ' + kind));
+  }
+
+  function openCard(card) {
+    if (open) return;
+    const g = ++gen;
+    open = card;
+    opener = card.querySelector('.proj-open');
+
+    // A close still in flight leaves its clone on the layer; clear it before
+    // adding another, or the two stack up.
+    if (anim) { anim.cancel(); anim = null; }
+    layer.querySelectorAll('.dsr-flier').forEach(f => f.remove());
+    cards.forEach(c => c.classList.remove('is-flown'));
+
+    /* Lock first, then measure. Taking the scrollbar away nudges the viewport
+       width, so a rect read before the lock and a rect read after it disagree
+       by half a scrollbar -- and the flight would start half a scrollbar off
+       the card it is supposed to be lifting. */
+    lock();
+    const from = layoutRect(card);
+    const src  = centreMatrix(card, from.w, from.h);
+    const fly  = wideMQ.matches && !calmMQ.matches;
+
+    layer.style.setProperty('--dsr-cw', from.w + 'px');
+    layer.style.setProperty('--dsr-ch', from.h + 'px');
+
+    fill(card);
+    layer.hidden = false;
+    card.classList.add('is-flown');
+
+    if (fly) {
+      const to = wrap.getBoundingClientRect();
+      flier = makeFlier(card);
+      flier.style.cssText = 'left:' + from.x + 'px;top:' + from.y + 'px;'
+                          + 'width:' + from.w + 'px;height:' + from.h + 'px;';
+      layer.append(flier);
+      anim = flier.animate([
+        { transform: 'translate(' + src.dx + 'px,' + src.dy + 'px) rotate('
+                   + src.rot + 'deg) scale(' + src.sc + ')' },
+        { transform: 'translate(' + (to.left - from.x) + 'px,'
+                   + (to.top - from.y) + 'px)' }
+      ], { duration: FLIGHT, easing: FLIGHT_EASE, fill: 'both' });
+      anim.finished.then(() => { if (g === gen) park(); }).catch(() => {});
+    } else {
+      flier = makeFlier(card);
+      park();
+    }
+
+    requestAnimationFrame(() => {
+      layer.classList.add('is-open');
+      layer.classList.add('is-ready');
+    });
+
+    sheet.focus({ preventScroll: true });
+    document.addEventListener('keydown', onKey, true);
+  }
+
+  /* The clone that flies. Its hover label is rewritten on the way out: parked in
+     the rail the card is the way back, not a second way in. */
+  function makeFlier(card) {
+    const f = card.cloneNode(true);
+    f.classList.add('dsr-flier');
+    f.removeAttribute('id');
+    const label = f.querySelector('.proj-open-label');
+    if (label) label.innerHTML = '<b>\u2190</b> Close';
+    return f;
+  }
+
+  /* Hand the flown card over to the rail: from here it is laid out by the sheet,
+     so a resize while the dossier is open just works. */
+  function park() {
+    if (!flier) return;
+    if (anim) { anim.cancel(); anim = null; }
+    flier.style.cssText = '';
+    flier.classList.add('is-parked');
+    wrap.replaceChildren(flier);
+  }
+
+  function closeCard() {
+    if (!open) return;
+    const card = open;
+    const g = ++gen;
+    open = null;
+    document.removeEventListener('keydown', onKey, true);
+    /* An outbound flight still in the air would otherwise keep running
+       alongside the return one -- two animations on the same clone, the older
+       of them winning. Closing within the 620ms it takes to open is an easy
+       thing for a visitor to do. */
+    if (anim) { anim.cancel(); anim = null; }
+
+    /* !pinned as well: a rotation from narrow to wide with the dossier open
+       would otherwise fly the card home against a body that is still pinned,
+       and every coordinate it lands on would be off by the scroll offset. */
+    const fly = wideMQ.matches && !calmMQ.matches && !pinned && flier && flier.isConnected;
+    const done = () => {
+      if (g !== gen) return;   // a new dossier opened while this one flew home
+      unlock();                // before the layer goes, never after
+      layer.hidden = true;
+      layer.classList.remove('is-open', 'is-ready');
+      wrap.replaceChildren();
+      panel.replaceChildren();
+      if (flier) { flier.remove(); flier = null; }
+      card.classList.remove('is-flown');
+      if (opener) opener.focus({ preventScroll: true });
+      opener = null;
+    };
+
+    if (!fly) return done();
+
+    // Back the way it came: read the card's live position again, because the
+    // fan may have been re-measured (a resize) while the dossier was open.
+    const to  = layoutRect(card);
+    const dst = centreMatrix(card, to.w, to.h);
+    const now = flier.getBoundingClientRect();
+    flier.style.cssText = 'left:' + now.left + 'px;top:' + now.top + 'px;'
+                        + 'width:' + to.w + 'px;height:' + to.h + 'px;';
+    flier.classList.remove('is-parked');
+    layer.append(flier);
+
+    /* Both classes drop at once and the dossier clears over CLEAR ms; the card's
+       animation is delayed by the same amount, so it only sets off once there
+       is nothing left for it to fly across. Same duration and curve as the
+       outbound flight -- a time-reversed easing would be the literal inverse
+       but would have the card accelerate into the fan and stop dead, which
+       reads as a crash rather than a landing. */
+    layer.classList.remove('is-ready', 'is-open');
+
+    anim = flier.animate([
+      { transform: 'none' },
+      { transform: 'translate(' + (to.x + dst.dx - now.left) + 'px,'
+                 + (to.y + dst.dy - now.top) + 'px) rotate('
+                 + dst.rot + 'deg) scale(' + dst.sc + ')' }
+    ], { duration: FLIGHT, delay: CLEAR, easing: FLIGHT_EASE, fill: 'both' });
+    anim.finished.then(done).catch(done);
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeCard(); return; }
+    if (e.key !== 'Tab') return;
+    const focusable = sheet.querySelectorAll(
+      'a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])');
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === sheet)) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
+  }
+
+  cards.forEach(card => {
+    const btn = card.querySelector('.proj-open');
+    if (btn) btn.addEventListener('click', () => openCard(card));
+  });
+  shut.addEventListener('click', closeCard);
+  scrim.addEventListener('click', closeCard);
+  /* The card in the rail is the door you came through, so it closes too. */
+  wrap.addEventListener('click', closeCard);
 })();
 
 /* ── nav scroll state ── */
