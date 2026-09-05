@@ -20,6 +20,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
           rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <!-- Before first paint, or the page lands in light and blinks to dark. -->
+    <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 </head>
 <body>
 <!-- cursor -->
@@ -244,7 +246,7 @@
                     <!-- Order is the deal order: the deck lays these left to
                          right and the last one ends on top of the fan, so the
                          section builds towards the strongest piece of work. -->
-                    <article class="bp proj" id="proj-ufora" data-dossier="dsr-ufora">
+                    <article class="bp proj" id="proj-ufora" data-href="/projects/ufora-planner/">
                         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
                         <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3v3H7z"/></svg><span>Personal tool</span></div>
                         <h3>Ufora Planner</h3>
@@ -253,11 +255,11 @@
                         <span class="proj-open-label" aria-hidden="true">Read in full <b>→</b></span>
                         <div class="tags"><span class="tag">Python</span><span class="tag">Ufora API</span><span
                                 class="tag">Notion API</span></div>
-                        <button class="proj-open" type="button" aria-haspopup="dialog">
+                        <a class="proj-open" href="/projects/ufora-planner/">
                             <span class="sr-only">Read in full: Ufora Planner</span>
-                        </button>
+                        </a>
                     </article>
-                    <article class="bp proj" id="proj-pc" data-dossier="dsr-pc">
+                    <article class="bp proj" id="proj-pc" data-href="/projects/desktop-pc-build/">
                         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
                         <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20"/><path d="M9 6h6M9 9h6"/><circle cx="12" cy="17" r="1.7"/></svg><span>Hardware build</span></div>
                         <h3>Custom Desktop PC Build</h3>
@@ -266,11 +268,11 @@
                         <span class="proj-open-label" aria-hidden="true">Read in full <b>→</b></span>
                         <div class="tags"><span class="tag">Hardware</span><span class="tag">Assembly</span><span
                                 class="tag">Ryzen · RTX</span></div>
-                        <button class="proj-open" type="button" aria-haspopup="dialog">
+                        <a class="proj-open" href="/projects/desktop-pc-build/">
                             <span class="sr-only">Read in full: Custom Desktop PC Build</span>
-                        </button>
+                        </a>
                     </article>
-                    <article class="bp proj" id="proj-pad" data-dossier="dsr-pad">
+                    <article class="bp proj" id="proj-pad" data-href="/projects/graphite-touchpad/">
                         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
                         <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><span>Prototype</span></div>
                         <h3>Arduino Graphite Touchpad</h3>
@@ -279,11 +281,11 @@
                         <span class="proj-open-label" aria-hidden="true">Read in full <b>→</b></span>
                         <div class="tags"><span class="tag">Arduino</span><span class="tag">C++</span><span
                                 class="tag">Electronics</span></div>
-                        <button class="proj-open" type="button" aria-haspopup="dialog">
+                        <a class="proj-open" href="/projects/graphite-touchpad/">
                             <span class="sr-only">Read in full: Arduino Graphite Touchpad</span>
-                        </button>
+                        </a>
                     </article>
-                    <article class="bp proj" id="proj-llm" data-dossier="dsr-llm">
+                    <article class="bp proj" id="proj-llm" data-href="/projects/local-llm/">
                         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
                         <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16"/><path d="m6.5 9.5 3.5 3-3.5 3M13 16h5"/></svg><span>Self-directed</span></div>
                         <h3>Local LLM Exploration</h3>
@@ -292,11 +294,11 @@
                         <span class="proj-open-label" aria-hidden="true">Read in full <b>→</b></span>
                         <div class="tags"><span class="tag">Quantization</span><span class="tag">GPU offload</span><span
                                 class="tag">Agents</span></div>
-                        <button class="proj-open" type="button" aria-haspopup="dialog">
+                        <a class="proj-open" href="/projects/local-llm/">
                             <span class="sr-only">Read in full: Local LLM Exploration</span>
-                        </button>
+                        </a>
                     </article>
-                    <article class="bp proj" id="proj-mod" data-dossier="dsr-mod">
+                    <article class="bp proj" id="proj-mod" data-href="/projects/modularity/">
                         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
                         <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><path d="M13.5 17.25h7.5M17.25 13.5v7.5"/></svg><span>University project</span></div>
                         <h3>Modularity in Modern Technology</h3>
@@ -305,11 +307,11 @@
                         <span class="proj-open-label" aria-hidden="true">Read in full <b>→</b></span>
                         <div class="tags"><span class="tag">Web</span><span class="tag">Research</span><span
                                 class="tag">Presentation</span></div>
-                        <button class="proj-open" type="button" aria-haspopup="dialog">
+                        <a class="proj-open" href="/projects/modularity/">
                             <span class="sr-only">Read in full: Modularity in Modern Technology</span>
-                        </button>
+                        </a>
                     </article>
-                    <article class="bp proj" id="proj-sdk" data-dossier="dsr-sdk">
+                    <article class="bp proj" id="proj-sdk" data-href="/projects/twikey-sdk/">
                         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
                         <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3H8a2.5 2.5 0 0 0-2.5 2.5v4A2.5 2.5 0 0 1 3 12a2.5 2.5 0 0 1 2.5 2.5v4A2.5 2.5 0 0 0 8 21h1.5"/><path d="M14.5 3H16a2.5 2.5 0 0 1 2.5 2.5v4A2.5 2.5 0 0 0 21 12a2.5 2.5 0 0 0-2.5 2.5v4A2.5 2.5 0 0 1 16 21h-1.5"/></svg><span>Professional</span></div>
                         <h3>Twikey SDK Contributions</h3>
@@ -318,9 +320,9 @@
                         <span class="proj-open-label" aria-hidden="true">Read in full <b>→</b></span>
                         <div class="tags"><span class="tag">Node.js</span><span class="tag">Java</span><span
                                 class="tag">Python</span></div>
-                        <button class="proj-open" type="button" aria-haspopup="dialog">
+                        <a class="proj-open" href="/projects/twikey-sdk/">
                             <span class="sr-only">Read in full: Twikey SDK Contributions</span>
-                        </button>
+                        </a>
                     </article>
 
                     <div class="deck-hud" aria-hidden="true">
@@ -334,415 +336,10 @@
         </div>
     </section>
 
-    <!-- ═══ 03a PROJECT DOSSIERS ═══
-         The long-form source for the dossier panel. It lives in the document
-         rather than in a JS object so it is crawlable and readable with the
-         stylesheet stripped; main.js clones the block matching the card that
-         was opened into the panel. -->
-    <div id="dossiers" hidden>
-
-        <article class="dsr" id="dsr-ufora">
-            <h2 class="sr-only">Ufora Planner</h2>
-            <dl class="dsr-facts">
-                <div><dt>Role</dt><dd>Solo, extending an existing base</dd></div>
-                <div><dt>Stack</dt><dd>Python · Ufora API · Notion API</dd></div>
-                <div><dt>Status</dt><dd>Announcements working · planner in progress</dd></div>
-                <div><dt>Source</dt><dd>Private repository while it is unfinished</dd></div>
-            </dl>
-            <div class="dsr-prose">
-                <p class="dsr-lead">Ufora is where nearly all course information at UGent lands, and it lands scattered
-                    across every course separately. This pulls the announcements out through the Ufora API and gathers
-                    them in one place — the first working piece of a study planner I am still building towards.</p>
-
-                <h3>Where it started</h3>
-                <p>I did not start this one from an empty folder. A fellow student had built a system I was given the
-                    chance to test and experiment with, and rather than use it the way it was meant to be used I started
-                    looking at what else it could do: which parts could be extended, and what would have to be true for
-                    it to be genuinely worth something to other students.</p>
-
-                <h3>The problem it solves first</h3>
-                <p>Announcements about lectures, changes, deadlines and practical arrangements come in constantly, but
-                    they sit behind six or seven separate course pages. Keeping track of what is new and what actually
-                    matters means opening all of them, one after another, and hoping you did not miss one. I wanted that
-                    collapsed into a single view.</p>
-
-                <h3>How it works</h3>
-                <p>Announcements are fetched from the Ufora API, normalised, and written through the Notion API into one
-                    overview tab. That part is largely finished and does what it was meant to do. Getting the data out
-                    was only half the job — the harder half was deciding how to present it, because a single tab is only
-                    an improvement if it is genuinely faster to read than the pages it replaces.</p>
-
-                <figure class="dsr-plate bp is-fig">
-                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-                    <svg class="dsr-svg" viewBox="0 0 720 250" role="img" aria-label="Diagram: announcements are fetched from the Ufora API, normalised, and written to a Notion tab; a planned AI planner branch reads course load, deadlines and a study profile.">
-                        <g class="d-box">
-                            <rect x="8" y="34" width="132" height="54"/>
-                            <rect x="212" y="34" width="132" height="54"/>
-                            <rect x="416" y="34" width="132" height="54"/>
-                            <rect x="600" y="34" width="112" height="54"/>
-                        </g>
-                        <g class="d-lbl">
-                            <text x="74" y="58">UFORA API</text><text x="74" y="72" class="d-sub">announcements</text>
-                            <text x="278" y="58">NORMALISE</text><text x="278" y="72" class="d-sub">parse · dedupe</text>
-                            <text x="482" y="58">NOTION API</text><text x="482" y="72" class="d-sub">write</text>
-                            <text x="656" y="58">ONE TAB</text><text x="656" y="72" class="d-sub">read it once</text>
-                        </g>
-                        <g class="d-arrow">
-                            <path d="M140 61h64"/><path d="M196 55l8 6-8 6"/>
-                            <path d="M344 61h64"/><path d="M400 55l8 6-8 6"/>
-                            <path d="M548 61h44"/><path d="M584 55l8 6-8 6"/>
-                        </g>
-                        <g class="d-next">
-                            <path d="M278 88v46h204v22" stroke-dasharray="4 4"/>
-                            <path d="M474 150l8 8 8-8" />
-                            <rect x="352" y="178" width="260" height="54"/>
-                            <rect x="108" y="178" width="212" height="54" stroke-dasharray="4 4"/>
-                            <path d="M320 205h24" stroke-dasharray="4 4"/>
-                        </g>
-                        <g class="d-lbl">
-                            <text x="482" y="202" class="d-acc">AI PLANNER</text><text x="482" y="216" class="d-sub">what to study today</text>
-                            <text x="214" y="197" class="d-sub">course load · exams</text>
-                            <text x="214" y="211" class="d-sub">deadlines · calendar</text>
-                            <text x="214" y="225" class="d-sub">study profile</text>
-                        </g>
-                        <text x="8" y="246" class="d-note">solid — built · dashed — next</text>
-                    </svg>
-                    <figcaption>Where it is now and where it is going. The announcements path is built; the planner is
-                        the reason it exists.</figcaption>
-                </figure>
-
-                <h3>Where it is going</h3>
-                <p>The announcements are a building block, not the point. What I want is a system that does not hand you
-                    a list of deadlines but works out what is worth doing today to be as ready as possible for what is
-                    coming. That needs more than a calendar: which courses you take, how much material each one carries,
-                    when the exams fall, what is already booked, and a profile of how you personally study. Not everyone
-                    learns the same way or has the same hours free. Deciding what to cover first, when to revise, and
-                    how long something will realistically take is the part I am building towards.</p>
-
-                <h3>Why I keep at it</h3>
-                <p>It sits exactly where my interests overlap: API integration, automation, personal productivity and
-                    AI. I find it more interesting to make several sources of information work together and then build
-                    something on top that can make a useful decision on its own, than to write one more standalone
-                    application.</p>
-            </div>
-        </article>
-
-        <article class="dsr" id="dsr-pc">
-            <h2 class="sr-only">Custom Desktop PC Build</h2>
-            <dl class="dsr-facts">
-                <div><dt>Role</dt><dd>Solo build, 2023</dd></div>
-                <div><dt>CPU · GPU</dt><dd>Ryzen 5 5600X · RTX 3060 Ti</dd></div>
-                <div><dt>Board</dt><dd>ASUS TUF Gaming B550-PLUS WIFI II</dd></div>
-                <div><dt>Memory · Storage</dt><dd>32 GB DDR4 · 1 TB NVMe</dd></div>
-            </dl>
-            <div class="dsr-prose">
-                <p class="dsr-lead">Instead of buying a finished machine I picked every component myself and assembled
-                    it. The result matches how I actually use it — but the part that stuck was learning how much the
-                    pieces depend on one another.</p>
-
-                <figure class="dsr-plate bp">
-                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-                    <img src="media/pc-parts.webp" alt="Boxed PC components laid out on a desk: Corsair 4000D Airflow case, MSI RTX graphics card, ASUS TUF Gaming B550 motherboard, Ryzen 5 5600X, RM750x power supply and memory."
-                         width="1400" height="659" loading="lazy" decoding="async">
-                    <figcaption>Everything on the desk before a single screw went in. Choosing the parts is most of the
-                        project; the assembly is the short part.</figcaption>
-                </figure>
-
-                <h3>What compatibility actually means</h3>
-                <p>Building a computer is not putting parts in a box. The socket and the chipset have to match, the
-                    board needs the right PCIe slots and has to support the memory you bought, the power supply needs
-                    headroom for the card, the cooler has to clear the side panel, and the case has to physically take
-                    the length of the GPU. Even cable routing is not cosmetic — it decides how air moves through the
-                    case once everything is closed up.</p>
-
-                <figure class="dsr-plate bp">
-                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-                    <img src="media/pc-open.webp" alt="Motherboard assembled outside the case on top of its own box, with CPU cooler, graphics card and memory installed, next to a monitor."
-                         width="1400" height="1050" loading="lazy" decoding="async">
-                    <figcaption>Assembled on the motherboard box first. Booting it outside the case means a bad part is
-                        found while it can still be swapped in two minutes.</figcaption>
-                </figure>
-
-                <h3>First POST</h3>
-                <figure class="dsr-plate bp">
-                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-                    <img src="media/pc-post.webp" alt="BIOS screen showing ASUS TUF Gaming B550-PLUS WIFI II, AMD Ryzen 5 5600X at 3700 MHz, 32768 MB of memory and a Samsung 970 EVO Plus 1 TB NVMe drive detected."
-                         width="1400" height="1050" loading="lazy" decoding="async">
-                    <figcaption>The screen that tells you it worked: CPU, all 32 GB, and the NVMe drive all detected on
-                        the first boot.</figcaption>
-                </figure>
-
-                <h3>What it turned into</h3>
-                <p>The machine stopped being the end product fairly quickly. It is the platform I test things on, and it
-                    is tied directly to my work with local language models — the GPU, the VRAM and the system memory are
-                    what decide which models and which software I can run at all. Having chosen every part myself means
-                    those limits are legible to me rather than mysterious, which is exactly why that project and this
-                    one keep feeding each other.</p>
-            </div>
-        </article>
-
-        <article class="dsr" id="dsr-pad">
-            <h2 class="sr-only">Arduino Graphite Touchpad</h2>
-            <dl class="dsr-facts">
-                <div><dt>Context</dt><dd>University group project</dd></div>
-                <div><dt>Team</dt><dd>Four students</dd></div>
-                <div><dt>My part</dt><dd>Signal processing · a large share of the circuit</dd></div>
-                <div><dt>Stack</dt><dd>Arduino · C++ · analog electronics</dd></div>
-            </dl>
-            <div class="dsr-prose">
-                <p class="dsr-lead">We were allowed to pick our own project and were grouped by interest into teams of
-                    four. Ours set out to build a working touchpad — not to wire up a commercial one, but to work out
-                    from scratch how you detect a touch and turn it into input a computer will accept.</p>
-
-                <figure class="dsr-plate bp">
-                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-                    <img src="media/pad-layers.webp" alt="Pencil sketch on graph paper showing five stacked layers of the touchpad in exploded view, with the outer layers highlighted in orange."
-                         width="825" height="1100" loading="lazy" decoding="async" class="is-portrait">
-                    <figcaption>Working the stack out on graph paper before building it: the conductive layer, the
-                        spacer between, and the contacts along the edges.</figcaption>
-                </figure>
-
-                <h3>My part in it</h3>
-                <p>I was responsible for the software side: taking the measurements coming off the hardware and turning
-                    those signals into something the computer could actually act on. I also did a substantial share of
-                    the electrical circuits, so my contribution was not purely software — it left me with a much better
-                    feel for the whole chain, from the circuit and the sensors through the Arduino to the code reading
-                    it.</p>
-
-                <figure class="dsr-plate bp">
-                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-                    <img src="media/pad-bench.webp" alt="The hand-drawn graphite touchpad on a lab bench with copper tape contacts, crocodile clips, a breadboard and a multimeter attached."
-                         width="566" height="1000" loading="lazy" decoding="async" class="is-portrait">
-                    <figcaption>On the bench with probes attached. Graphite laid down by hand does not give you an even
-                        surface, which is most of the problem.</figcaption>
-                </figure>
-
-                <h3>Constant experimenting</h3>
-                <p>A pad you draw yourself does not behave like a product. We had to find out how the signal changed
-                    when different parts of the surface were touched, and how to read that reliably enough to trust it.
-                    That meant the hardware and the software were being tuned against each other continuously — a change
-                    on one side almost always needed an answer on the other.</p>
-
-                <h3>It actually worked</h3>
-                <figure class="dsr-plate bp is-video">
-                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-                    <video class="is-portrait" controls playsinline preload="none" poster="media/pad-demo-poster.webp"
-                           width="480" height="848">
-                        <source src="media/pad-demo.mp4" type="video/mp4">
-                        Your browser cannot play this clip. It shows the touchpad moving the cursor on a laptop.
-                    </video>
-                    <figcaption>Seventeen seconds of the first functioning pad driving the cursor on a laptop, live at the
-                        bench.</figcaption>
-                </figure>
-                <p>The result we were proudest of was ending up able to play Clash Royale on it. That mattered more than
-                    it sounds: it proved the thing was not just producing plausible-looking measurements in a lab, but
-                    that the hardware and the software together genuinely functioned as an input device.</p>
-
-                <h3>Presenting it</h3>
-                <p>Alongside the technical work I gave my part of the weekly presentations and helped make the videos and graphic
-                    material we used to show the pad off, with a teammate working on that with me.</p>
-
-                <h3>What it taught me</h3>
-                <p>How tightly hardware, electronics and software are bound together. A fault in a system like this can
-                    sit in the electrical circuit, in how the signal is processed, or in how the input is finally
-                    interpreted — and the symptom rarely tells you which. It was good practice in experimenting,
-                    debugging, and working through a multidisciplinary problem as a team.</p>
-            </div>
-        </article>
-
-        <article class="dsr" id="dsr-llm">
-            <h2 class="sr-only">Local LLM Exploration</h2>
-            <dl class="dsr-facts">
-                <div><dt>Focus</dt><dd>Quantization · hardware limits · runners · agents</dd></div>
-                <div><dt>Hardware</dt><dd>My own build</dd></div>
-                <div><dt>Status</dt><dd>Ongoing</dd></div>
-                <div><dt>Written</dt><dd><time datetime="2026-09">September 2026</time></dd></div>
-            </dl>
-            <div class="dsr-prose">
-                <p class="dsr-lead">Less one bounded project than a running deep dive. What drew me in is the question
-                    of how capable an AI system can be when you are not renting it from a cloud service but running it
-                    yourself, on hardware you own and understand.</p>
-
-                <h3>Quantization</h3>
-                <p>Large models carry an enormous number of parameters, and at full precision an enormous memory
-                    requirement along with them. Quantizing to lower bit depths cuts that down sharply. That is what
-                    makes it possible to run something originally built for a datacentre on a machine under a desk — in
-                    a heavily compressed form, and with the trade-offs that implies.</p>
-
-                <h3>What the hardware really decides</h3>
-                <p>GPU memory, system RAM, memory bandwidth and CPU all matter, and it does not reduce to "more GPU is
-                    better". Plenty of models simply will not fit in a consumer card's VRAM. At that point the question
-                    becomes offloading: which part of the model runs on the GPU, which part runs out of system memory,
-                    and what that costs you in speed.</p>
-
-                <figure class="dsr-plate bp is-fig">
-                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-                    <svg class="dsr-svg" viewBox="0 0 720 250" role="img" aria-label="Diagram: an open-weight model is quantized, loaded by a runner, and split between GPU VRAM and system RAM, then exposed to an agent that writes code, edits files and calls tools.">
-                        <g class="d-box">
-                            <rect x="8" y="30" width="126" height="52"/>
-                            <rect x="186" y="30" width="112" height="52"/>
-                            <rect x="350" y="30" width="126" height="52"/>
-                        </g>
-                        <g class="d-lbl">
-                            <text x="71" y="52">OPEN WEIGHTS</text><text x="71" y="67" class="d-sub">full precision</text>
-                            <text x="242" y="52">QUANTIZE</text><text x="242" y="67" class="d-sub">lower bit depth</text>
-                            <text x="413" y="52">RUNNER</text><text x="413" y="67" class="d-sub">server · harness</text>
-                        </g>
-                        <g class="d-arrow">
-                            <path d="M134 56h44"/><path d="M170 50l8 6-8 6"/>
-                            <path d="M298 56h44"/><path d="M334 50l8 6-8 6"/>
-                        </g>
-                        <g class="d-box">
-                            <rect x="528" y="18" width="184" height="38"/>
-                            <rect x="528" y="56" width="184" height="38"/>
-                        </g>
-                        <g class="d-lbl">
-                            <text x="620" y="34" class="d-acc">GPU · VRAM</text><text x="620" y="47" class="d-sub">as much as fits</text>
-                            <text x="620" y="72">SYSTEM RAM</text><text x="620" y="85" class="d-sub">the offloaded rest</text>
-                        </g>
-                        <g class="d-arrow"><path d="M476 56h44"/><path d="M512 50l8 6-8 6"/></g>
-                        <g class="d-next">
-                            <path d="M413 82v56h0"/><path d="M405 130l8 8 8-8"/>
-                            <rect x="255" y="152" width="316" height="56"/>
-                        </g>
-                        <g class="d-lbl">
-                            <text x="413" y="176" class="d-acc">AGENT</text>
-                            <text x="413" y="192" class="d-sub">writes code · edits files · calls tools</text>
-                        </g>
-                        <text x="8" y="240" class="d-note">the interesting question is not size — it is what still fits, and still behaves</text>
-                    </svg>
-                    <figcaption>Where a local model actually lives, and why the runner matters as much as the model.</figcaption>
-                </figure>
-
-                <h3>The software layer</h3>
-                <p>The runners, servers and harnesses turned out to be as interesting as the models. Loading a model is
-                    one thing; making it reachable by other software is another, and that is the part that matters if
-                    you want more than a chatbot — a model sitting inside an agentic system that writes code, changes
-                    files and calls tools.</p>
-
-                <h3>Comparing models honestly</h3>
-                <p>I do not compare on parameter count alone. Quantization, context length, speed, memory use and how a
-                    model actually behaves in practice all count for more. For coding agents especially, the interesting
-                    question is not which model scores best in the abstract but which one still performs inside the
-                    limits of the hardware in front of me.</p>
-
-                <h3>Keeping up</h3>
-                <p>It moves quickly enough that following it is part of the work. I read what the local AI community
-                    publishes about new releases, quantizations, inference techniques and hardware. The clearest recent
-                    example is <strong>Qwen 3.8 27B</strong>: a couple of months old as I write this, reported to have
-                    blown past everything it was measured against, and small enough to actually sit on hardware I own.
-                    I am still experimenting with it. That combination is exactly the line moving — between what only
-                    runs in a datacentre and what runs, in adapted form, on a desk at home.</p>
-
-                <h3>Why this subject</h3>
-                <p>It pulls several fields into the same problem: machine learning, computer architecture, GPUs, memory
-                    management, software engineering, networking and AI agents. That is precisely why there is always
-                    something left to learn in it.</p>
-                <p class="dsr-stamp">This section describes where local models stood in September 2026. In this
-                    field that dates faster than the rest of this site — read it as a snapshot, not a standing claim.</p>
-            </div>
-        </article>
-
-        <article class="dsr" id="dsr-mod">
-            <h2 class="sr-only">Modularity in Modern Technology</h2>
-            <dl class="dsr-facts">
-                <div><dt>Context</dt><dd>University project</dd></div>
-                <div><dt>Role</dt><dd>Research · site · presentation</dd></div>
-                <div><dt>Stack</dt><dd>HTML · CSS · JavaScript</dd></div>
-            </dl>
-            <div class="dsr-links">
-                <a class="dsr-link" href="https://nathan.serry.org/DOE-BeperktHerstel/" target="_blank" rel="noopener noreferrer">Live site <b>↗</b></a>
-            </div>
-            <div class="dsr-prose">
-                <p class="dsr-lead">A follow-up project in the same university track as the touchpad, but pointed the
-                    other way. The subject still had to be handled properly; this time the weight was on explaining and
-                    presenting it rather than on building a device.</p>
-
-                <figure class="dsr-plate bp">
-                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-                    <img src="media/renew-site.webp" alt="The RENEW website: a heading reading 'Waarom modulair ontwerp de toekomst is', an exploded view of a laptop, and three numbered steps."
-                         width="1400" height="829" loading="lazy" decoding="async">
-                    <figcaption>The site as it stands — the case for modular hardware in three steps, with the exploded
-                        laptop carrying the argument.</figcaption>
-                </figure>
-
-                <h3>The site</h3>
-                <p>I built a website that set out the core of the subject in a clear structure. It served as digital
-                    backing for the project and as a way to present the content in an ordered way rather than as a wall
-                    of slides.</p>
-
-                <h3>Why the technical part was worth adding anyway</h3>
-                <p>The presentation mattered more than the site in the end, but I still wanted a technical component in
-                    it. A website forces you past merely understanding the material: you have to decide how to structure
-                    it, and think about how someone who has never seen the subject will move through it.</p>
-
-                <h3>What I took from it</h3>
-                <p>That a technical project is not only about building a technical system. Explaining a concept
-                    correctly, and translating something complicated into a clear structure, are skills of at least the
-                    same order as making the thing work.</p>
-            </div>
-        </article>
-
-        <article class="dsr" id="dsr-sdk">
-            <h2 class="sr-only">Twikey SDK Contributions</h2>
-            <dl class="dsr-facts">
-                <div><dt>Company</dt><dd>Twikey — payments platform</dd></div>
-                <div><dt>Role</dt><dd>SDK development · documentation</dd></div>
-                <div><dt>Languages</dt><dd>Node.js · Java · Python · part of PHP</dd></div>
-            </dl>
-            <div class="dsr-links">
-                <a class="dsr-link" href="https://github.com/twikey/twikey-api-node" target="_blank" rel="noopener noreferrer">SDK · Node.js <b>↗</b></a>
-                <a class="dsr-link" href="https://github.com/twikey/twikey-api-java" target="_blank" rel="noopener noreferrer">SDK · Java <b>↗</b></a>
-                <a class="dsr-link" href="https://github.com/twikey/twikey-api-python" target="_blank" rel="noopener noreferrer">SDK · Python <b>↗</b></a>
-                <a class="dsr-link" href="https://github.com/twikey/twikey-api-php" target="_blank" rel="noopener noreferrer">SDK · PHP <b>↗</b></a>
-                <a class="dsr-link" href="https://www.twikey.com/api/" target="_blank" rel="noopener noreferrer">API docs <b>↗</b></a>
-            </div>
-            <div class="dsr-prose">
-                <p class="dsr-lead">Twikey's API is reachable from client SDKs in several languages. The base was there
-                    and the most-used calls were implemented — my work was finding what was missing between the API and
-                    each SDK, and closing that gap in four languages without letting them drift apart.</p>
-
-                <h3>What was already there</h3>
-                <p>A large part of the most important and most frequently used API functions had been implemented
-                    already. Working with the SDKs, though, I kept running into a considerable number of functions that
-                    were missing. They were often the less commonly used ones — but they are real parts of the API, and
-                    they tend to be exactly what a specific integration turns out to need.</p>
-
-                <h3>Closing the gaps</h3>
-                <p>So most of the work was filling those in. I went through what the API offered, what each SDK already
-                    exposed, and what was missing between the two, then implemented the difference — each time in the
-                    way an SDK in that particular language is actually built, rather than transliterating one
-                    implementation into four.</p>
-
-                <h3>Consistency across four languages</h3>
-                <p>That consistency was the whole point. An API should offer as close to the same surface as possible
-                    whichever language you reach it from. A developer working with the Python SDK should not run into a
-                    capability that only exists in Node.js when the underlying API supports it perfectly well
-                    everywhere.</p>
-
-                <h3>Documentation, and why it matters more now</h3>
-                <p>Beyond implementing functions I put real work into documentation: what a function is for, which
-                    parameters it expects, how the API is meant to be used. That pays off twice. It helps the next
-                    developer, and it is the groundwork for MCP integration — once an API has to be usable by an AI
-                    agent or another automated system, clear and structured information about the available actions
-                    stops being a nicety. A well-documented API is not only easier for people; it is a far better base
-                    for a system that has to work out for itself which actions exist.</p>
-
-                <h3>Working in someone else's codebase</h3>
-                <p>The main thing this gave me is experience working on an existing codebase instead of building
-                    something from nothing. It asks for a different way of working: you have to understand the
-                    conventions already in place, account for what has been implemented, and make sure new code sits
-                    naturally alongside it. Along the way it taught me a lot about API design, SDK development,
-                    documentation, software architecture and integration across languages — and it connects directly to
-                    my interest in agents, because well-designed APIs and clear tool interfaces only get more important
-                    as software has to be usable by AI systems.</p>
-            </div>
-        </article>
-
-    </div>
-
-    <!-- Dossier panel. Empty until a card is opened; main.js fills the right
-         column from #dossiers and flies the clicked card into the left rail. -->
+    <!-- Dossier panel. Empty until a card is opened; main.js fetches the
+         dossier from the project's own page at /projects/<slug>/, drops it into
+         the right column and flies the clicked card into the left rail. The
+         long form lives only on that page -- this document holds none of it. -->
     <div class="dsr-layer" id="dsr-layer" hidden>
         <div class="dsr-scrim" id="dsr-scrim"></div>
         <div class="dsr-sheet" id="dsr-sheet" role="dialog" aria-modal="true" tabindex="-1">

@@ -119,9 +119,15 @@ const paintDir = () => {
 };
 paintDir();
 
+/* Remembered, because the site is more than one document now: pick dark on the
+   homepage, open a project, and an unremembered choice would be back to light
+   on arrival. The matching boot script in every <head> applies it before the
+   first paint -- setting it from here would show a frame of the wrong palette. */
 themeBtn.addEventListener('click', () => {
   const dark = root.getAttribute('data-theme') === 'dark';
-  root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  const next = dark ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch (err) { /* private mode */ }
   paintDir();
 });
 
@@ -584,7 +590,15 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
    the same visual start into a plain slide-and-straighten.
 
    A clone flies, not the card itself: the deck's rAF loop owns the original's
-   transform and would fight anything written on top of it. */
+   transform and would fight anything written on top of it.
+
+   The long form is not in this document. Each project is a real page at
+   /projects/<slug>/ -- its own title, its own meta, indexable and shareable --
+   and the card's full-card link points straight at it, so a middle click, a
+   cmd-click and a visitor without JavaScript all get that page. A plain left
+   click is intercepted instead: the dossier article is fetched out of that same
+   page, the URL is pushed, and the overlay opens exactly as it always did. One
+   copy of the text, two ways to read it. */
 (function dossier() {
   const layer = document.getElementById('dsr-layer');
   const sheet = document.getElementById('dsr-sheet');
@@ -593,9 +607,8 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
   const note  = document.getElementById('dsr-rail-note');
   const scrim = document.getElementById('dsr-scrim');
   const shut  = document.getElementById('dsr-close');
-  const store = document.getElementById('dossiers');
-  const cards = [...document.querySelectorAll('.proj[data-dossier]')];
-  if (!layer || !store || !cards.length) return;
+  const cards = [...document.querySelectorAll('.proj[data-href]')];
+  if (!layer || !cards.length) return;
 
   const calmMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   const wideMQ = window.matchMedia('(min-width: 1024px) and (min-height: 700px)');
@@ -620,6 +633,37 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
      a moment later. Each callback checks that its own generation is still the
      current one before touching anything. */
   let gen = 0;
+  /* Whether the history entry we are sitting on is a dossier entry. Set when we
+     push one and when a forward navigation lands us back on one; it decides
+     whether closing walks history back or just takes the panel down. */
+  let atDossier = false;
+  const baseTitle = document.title;
+  /* The page does not move while a dossier is open -- it is behind a scrim, at
+     the offset the reader left it at -- so the browser must not restore a
+     scroll position when we walk that history entry back. It otherwise does,
+     and it restores the entry's *recorded* offset: measured on 2026-09-05,
+     closing from the fan at 3631 put the page back at 2692, a 939px jump on a
+     page that never scrolled. Manual only for as long as a dossier is open;
+     everywhere else the browser's own restoration is what you want. */
+  const restore = 'scrollRestoration' in history ? history.scrollRestoration : null;
+
+  /* One fetch per project for the life of the page. The parsed article is kept,
+     not the text: the parse is the expensive half and it only has to happen
+     once. A failed fetch drops its entry so the next attempt is a real one
+     rather than a cached refusal. */
+  const dossiers = new Map();
+  function load(url) {
+    let job = dossiers.get(url);
+    if (!job) {
+      job = fetch(url, { credentials: 'same-origin' })
+        .then(r => { if (!r.ok) throw new Error(url + ': ' + r.status); return r.text(); })
+        .then(t => new DOMParser().parseFromString(t, 'text/html').querySelector('.dsr'))
+        .then(a => { if (!a) throw new Error(url + ': no .dsr in that page'); return a; })
+        .catch(err => { dossiers.delete(url); throw err; });
+      dossiers.set(url, job);
+    }
+    return job;
+  }
 
   /* The computed transform is measured about transform-origin; the same visual
      placement expressed about the element's centre is what we can safely tween
@@ -701,10 +745,32 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
     locked = false;
   }
 
-  function fill(card) {
-    const dossier = store.querySelector('#' + card.dataset.dossier);
-    panel.replaceChildren(dossier ? dossier.cloneNode(true) : document.createTextNode(''));
+  /* The rail is built from the card and is up before the first frame; the panel
+     waits on the network. In practice it is already there -- the fetch is warmed
+     on hover, on focus and on pointerdown, all of which beat the click -- and
+     when it is not, the flight is not held up for it. `g` is the generation the
+     open belongs to: a response that lands after another dossier has opened, or
+     after this one has closed, writes nothing. */
+  function fill(card, g) {
+    const url = card.dataset.href;
+    panel.replaceChildren();
     panel.scrollTop = 0;
+    load(url).then(article => {
+      if (g !== gen) return;
+      panel.replaceChildren(document.importNode(article, true));
+      panel.scrollTop = 0;
+    }).catch(err => {
+      console.warn('dossier failed to load:', err);
+      if (g !== gen) return;
+      const p = document.createElement('p');
+      p.className = 'dsr-lead';
+      p.append('This one did not load. ');
+      const a = document.createElement('a');
+      a.href = url;
+      a.textContent = 'Open it as its own page';
+      p.append(a, '.');
+      panel.replaceChildren(p);
+    });
 
     const idx  = cards.indexOf(card) + 1;
     const kind = card.querySelector('.proj-meta span')?.textContent || '';
@@ -723,13 +789,30 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
     // The kind is already on the card in the rail; on narrow the card is gone,
     // so it rides along with the heading instead.
     meta.append(document.createTextNode('  ·  ' + kind));
+    /* The URL now names a project, so the title has to as well -- a shared or
+       bookmarked link otherwise says "engineering student" and nothing more. */
+    document.title = name + ' — Nathan Serry';
   }
 
-  function openCard(card) {
+  function openCard(card, push = true) {
     if (open) return;
     const g = ++gen;
     open = card;
     opener = card.querySelector('.proj-open');
+
+    /* The dossier gets the URL of the page it was fetched from, so reloading
+       here lands on that page and the back button is the way out. Pushed before
+       anything is measured: it changes no layout and no scroll position. */
+    if (push) {
+      try {
+        if (restore) history.scrollRestoration = 'manual';
+        history.pushState({ dsr: card.dataset.href }, '', card.dataset.href);
+        atDossier = true;
+      } catch (err) { atDossier = false; }   // file://, and nothing else
+    } else {
+      atDossier = true;   // a forward navigation put us back on that entry
+      if (restore) history.scrollRestoration = 'manual';
+    }
 
     // A close still in flight leaves its clone on the layer; clear it before
     // adding another, or the two stack up.
@@ -749,7 +832,7 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
     layer.style.setProperty('--dsr-cw', from.w + 'px');
     layer.style.setProperty('--dsr-ch', from.h + 'px');
 
-    fill(card);
+    fill(card, g);
     layer.hidden = false;
     card.classList.add('is-flown');
 
@@ -786,6 +869,15 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
     const f = card.cloneNode(true);
     f.classList.add('dsr-flier');
     f.removeAttribute('id');
+    /* The door comes off the copy. On the original it is an <a> covering the
+       whole card, and the clone flies at z-index 950 with nothing over it -- so
+       a second click during the 620ms out or the 800ms home would follow the
+       href and navigate away, losing the overlay and the scroll position
+       instead of doing nothing. Parked in the rail the wrap's own handler is
+       what closes, and CSS hides this link there anyway; in flight there is
+       nothing it should ever do. It was a <button type="button"> before the
+       project pages existed, which is why this did not need saying. */
+    f.querySelector('.proj-open')?.remove();
     const label = f.querySelector('.proj-open-label');
     if (label) label.innerHTML = '<b>\u2190</b> Close';
     return f;
@@ -806,6 +898,7 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
     const card = open;
     const g = ++gen;
     open = null;
+    document.title = baseTitle;
     document.removeEventListener('keydown', onKey, true);
     /* An outbound flight still in the air would otherwise keep running
        alongside the return one -- two animations on the same clone, the older
@@ -819,6 +912,7 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
     const fly = wideMQ.matches && !calmMQ.matches && !pinned && flier && flier.isConnected;
     const done = () => {
       if (g !== gen) return;   // a new dossier opened while this one flew home
+      if (restore) history.scrollRestoration = restore;
       unlock();                // before the layer goes, never after
       layer.hidden = true;
       layer.classList.remove('is-open', 'is-ready');
@@ -859,8 +953,28 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
     anim.finished.then(done).catch(done);
   }
 
+  /* Every way out goes through here, and none of them closes the panel itself:
+     they walk the history back and let popstate do it. That is the only way the
+     URL and what is on screen cannot drift apart -- the browser's own back
+     button and the close button then run the identical path. Without a dossier
+     entry behind us (pushState was refused) there is nothing to walk, so close
+     on the spot. */
+  function requestClose() {
+    if (!open) return;
+    if (atDossier) { atDossier = false; history.back(); }
+    else closeCard();
+  }
+
+  window.addEventListener('popstate', e => {
+    const href = e.state && e.state.dsr;
+    const card = href ? cards.find(c => c.dataset.href === href) : null;
+    atDossier = !!card;
+    if (open && open !== card) closeCard();
+    if (card && !open) openCard(card, false);
+  });
+
   function onKey(e) {
-    if (e.key === 'Escape') { e.preventDefault(); closeCard(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); requestClose(); return; }
     if (e.key !== 'Tab') return;
     const focusable = sheet.querySelectorAll(
       'a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])');
@@ -874,13 +988,28 @@ const YEARS = [2017, 2022, 2023, 2024, 2025, 2026];
   }
 
   cards.forEach(card => {
-    const btn = card.querySelector('.proj-open');
-    if (btn) btn.addEventListener('click', () => openCard(card));
+    const link = card.querySelector('.proj-open');
+    if (!link) return;
+    link.addEventListener('click', e => {
+      /* A modified click is a request for a second tab, or a saved page. Let
+         the link be a link; only a plain left click becomes the overlay. */
+      if (e.defaultPrevented || e.button !== 0
+          || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openCard(card);
+    });
+    /* Warm the fetch on the approach rather than on the click. A pointer that
+       reaches the card, or a tab that lands on it, is a few hundred
+       milliseconds of notice -- more than the request needs. */
+    const warm = () => { load(card.dataset.href).catch(() => {}); };
+    card.addEventListener('pointerenter', warm);
+    card.addEventListener('pointerdown', warm);
+    link.addEventListener('focus', warm);
   });
-  shut.addEventListener('click', closeCard);
-  scrim.addEventListener('click', closeCard);
+  shut.addEventListener('click', requestClose);
+  scrim.addEventListener('click', requestClose);
   /* The card in the rail is the door you came through, so it closes too. */
-  wrap.addEventListener('click', closeCard);
+  wrap.addEventListener('click', requestClose);
 })();
 
 /* ── nav scroll state ── */

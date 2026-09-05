@@ -18,3 +18,15 @@ __pycache__/
 # the local server can reach it, ignored so it never ships with the site.
 diag.html
 serve.py
+
+# The rest of the raw source material, for the same reason as the .mov above:
+# original photos and clips of a person, in a repo that is served publicly, and
+# 22 MB of them. `media/` holds the processed copies that actually ship, and
+# `bronnen/` is where they are kept to be rebuilt from. Notes in `bronnen/` are
+# deliberately not covered -- they are text, and worth having in the history.
+bronnen/*.[Hh][Ee][Ii][Cc]
+bronnen/*.[Jj][Pp][Gg]
+bronnen/*.[Jj][Pp][Ee][Gg]
+bronnen/*.[Pp][Nn][Gg]
+bronnen/*.[Mm][Pp]4
+bronnen/memojibronnen/

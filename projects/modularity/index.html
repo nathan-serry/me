@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="rust" data-marks="y" data-grid="n"
+      data-projects="grid" data-skills="evidence">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modularity in Modern Technology — Nathan Serry</title>
+    <meta name="description" content="A project on modular hardware design where explaining it well counted as much as building it — presented weekly, and backed by a site I designed and built for it.">
+    <link rel="canonical" href="https://nathan.serry.org/projects/modularity/">
+    <meta property="og:title" content="Modularity in Modern Technology — Nathan Serry">
+    <meta property="og:description" content="A project on modular hardware design where explaining it well counted as much as building it — presented weekly, and backed by a site I designed and built for it.">
+    <meta property="og:image" content="https://nathan.serry.org/memoji/frames/centre.webp">
+    <meta property="og:url" content="https://nathan.serry.org/projects/modularity/">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <!-- Before first paint, or the page lands in light and blinks to dark. -->
+    <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<!-- cursor -->
+<div class="cur-ring" id="cring"></div>
+<div class="cur-dot" id="cdot"></div>
+
+<div class="grid-bg"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+    <a href="/" class="nav-logo">
+        <span class="bp logo-mark">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>NS
+        </span>
+        <span class="navmark">Nathan Serry</span>
+    </a>
+
+    <ul class="nav-links" id="navlinks">
+        <li><a class="navlink" href="/#about"><b>01</b>About</a></li>
+        <li><a class="navlink" href="/#experience"><b>02</b>Experience</a></li>
+        <li><a class="navlink" href="/#projects"><b>03</b>Projects</a></li>
+        <li><a class="navlink" href="/#skills"><b>04</b>Skills</a></li>
+        <li><a class="navlink" href="/#thinking"><b>05</b>Approach</a></li>
+        <li><a class="navlink" href="/#journey"><b>06</b>Timeline</a></li>
+        <li><a class="navlink" href="/#contact"><b>07</b>Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <button class="dir-btn" id="theme-btn" aria-label="Toggle light and dark">
+            <span id="dir-label">Paper ☾</span>
+        </button>
+        <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══ DOSSIER ═══
+     The same two columns the overlay uses on the homepage -- card in the rail,
+     dossier beside it -- but laid out as a page: no scrim, nothing fixed, and
+     the whole thing scrolls as one. The article below is the single source for
+     this project's long form; main.js fetches it from here into the overlay
+     when a card is opened on the homepage. -->
+<main class="dsr-page">
+    <a class="dsr-back" href="/#projects"><b>←</b><span>Back to projects</span></a>
+
+    <div class="dsr-rail">
+        <div class="dsr-cardwrap">
+            <article class="bp proj">
+                <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><path d="M13.5 17.25h7.5M17.25 13.5v7.5"/></svg><span>University project</span></div>
+                <h3>Modularity in Modern Technology</h3>
+                <p>A project on modular hardware design where explaining it well counted as much as building it
+                    — presented weekly, and backed by a site I designed and built for it.</p>
+                <span class="proj-open-label" aria-hidden="true"><b>&#8592;</b> Back</span>
+                <a class="proj-open" href="/#projects">
+                    <span class="sr-only">Back to projects</span>
+                </a>
+                <div class="tags"><span class="tag">Web</span><span class="tag">Research</span><span
+                        class="tag">Presentation</span></div>
+            </article>
+        </div>
+        <div class="dsr-rail-note">
+            <div class="dsr-rail-idx"><b>05</b> / 06&#160;&#160;·&#160;&#160;University project</div>
+            <h1 class="dsr-rail-title">Modularity in Modern Technology</h1>
+        </div>
+    </div>
+
+    <div class="dsr-panel">
+        <article class="dsr" id="dsr-mod">
+            <h2 class="sr-only">Modularity in Modern Technology</h2>
+            <dl class="dsr-facts">
+                <div><dt>Context</dt><dd>University project</dd></div>
+                <div><dt>Role</dt><dd>Research · site · presentation</dd></div>
+                <div><dt>Stack</dt><dd>HTML · CSS · JavaScript</dd></div>
+            </dl>
+            <div class="dsr-links">
+                <a class="dsr-link" href="https://nathan.serry.org/DOE-BeperktHerstel/" target="_blank" rel="noopener noreferrer">Live site <b>↗</b></a>
+            </div>
+            <div class="dsr-prose">
+                <p class="dsr-lead">A follow-up project in the same university track as the touchpad, but pointed the
+                    other way. The subject still had to be handled properly; this time the weight was on explaining and
+                    presenting it rather than on building a device.</p>
+
+                <figure class="dsr-plate bp">
+                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                    <img src="/media/renew-site.webp" alt="The RENEW website: a heading reading 'Waarom modulair ontwerp de toekomst is', an exploded view of a laptop, and three numbered steps."
+                         width="1400" height="829" loading="lazy" decoding="async">
+                    <figcaption>The site as it stands — the case for modular hardware in three steps, with the exploded
+                        laptop carrying the argument.</figcaption>
+                </figure>
+
+                <h3>The site</h3>
+                <p>I built a website that set out the core of the subject in a clear structure. It served as digital
+                    backing for the project and as a way to present the content in an ordered way rather than as a wall
+                    of slides.</p>
+
+                <h3>Why the technical part was worth adding anyway</h3>
+                <p>The presentation mattered more than the site in the end, but I still wanted a technical component in
+                    it. A website forces you past merely understanding the material: you have to decide how to structure
+                    it, and think about how someone who has never seen the subject will move through it.</p>
+
+                <h3>What I took from it</h3>
+                <p>That a technical project is not only about building a technical system. Explaining a concept
+                    correctly, and translating something complicated into a clear structure, are skills of at least the
+                    same order as making the thing work.</p>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer>
+    <span>Nathan Serry · Engineering portfolio · Ghent, Belgium</span>
+    <span id="yr"></span>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>

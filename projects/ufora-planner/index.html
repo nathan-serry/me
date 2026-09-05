@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="rust" data-marks="y" data-grid="n"
+      data-projects="grid" data-skills="evidence">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ufora Planner — Nathan Serry</title>
+    <meta name="description" content="Pulls UGent's Ufora announcements through the Ufora API and gathers them in one Notion tab — the first working piece of a study planner I am still building out.">
+    <link rel="canonical" href="https://nathan.serry.org/projects/ufora-planner/">
+    <meta property="og:title" content="Ufora Planner — Nathan Serry">
+    <meta property="og:description" content="Pulls UGent's Ufora announcements through the Ufora API and gathers them in one Notion tab — the first working piece of a study planner I am still building out.">
+    <meta property="og:image" content="https://nathan.serry.org/memoji/frames/centre.webp">
+    <meta property="og:url" content="https://nathan.serry.org/projects/ufora-planner/">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <!-- Before first paint, or the page lands in light and blinks to dark. -->
+    <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<!-- cursor -->
+<div class="cur-ring" id="cring"></div>
+<div class="cur-dot" id="cdot"></div>
+
+<div class="grid-bg"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+    <a href="/" class="nav-logo">
+        <span class="bp logo-mark">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>NS
+        </span>
+        <span class="navmark">Nathan Serry</span>
+    </a>
+
+    <ul class="nav-links" id="navlinks">
+        <li><a class="navlink" href="/#about"><b>01</b>About</a></li>
+        <li><a class="navlink" href="/#experience"><b>02</b>Experience</a></li>
+        <li><a class="navlink" href="/#projects"><b>03</b>Projects</a></li>
+        <li><a class="navlink" href="/#skills"><b>04</b>Skills</a></li>
+        <li><a class="navlink" href="/#thinking"><b>05</b>Approach</a></li>
+        <li><a class="navlink" href="/#journey"><b>06</b>Timeline</a></li>
+        <li><a class="navlink" href="/#contact"><b>07</b>Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <button class="dir-btn" id="theme-btn" aria-label="Toggle light and dark">
+            <span id="dir-label">Paper ☾</span>
+        </button>
+        <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══ DOSSIER ═══
+     The same two columns the overlay uses on the homepage -- card in the rail,
+     dossier beside it -- but laid out as a page: no scrim, nothing fixed, and
+     the whole thing scrolls as one. The article below is the single source for
+     this project's long form; main.js fetches it from here into the overlay
+     when a card is opened on the homepage. -->
+<main class="dsr-page">
+    <a class="dsr-back" href="/#projects"><b>←</b><span>Back to projects</span></a>
+
+    <div class="dsr-rail">
+        <div class="dsr-cardwrap">
+            <article class="bp proj">
+                <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3v3H7z"/></svg><span>Personal tool</span></div>
+                <h3>Ufora Planner</h3>
+                <p>Pulls UGent's Ufora announcements through the Ufora API and gathers them in one Notion tab —
+                    the first working piece of a study planner I am still building out.</p>
+                <span class="proj-open-label" aria-hidden="true"><b>&#8592;</b> Back</span>
+                <a class="proj-open" href="/#projects">
+                    <span class="sr-only">Back to projects</span>
+                </a>
+                <div class="tags"><span class="tag">Python</span><span class="tag">Ufora API</span><span
+                        class="tag">Notion API</span></div>
+            </article>
+        </div>
+        <div class="dsr-rail-note">
+            <div class="dsr-rail-idx"><b>01</b> / 06&#160;&#160;·&#160;&#160;Personal tool</div>
+            <h1 class="dsr-rail-title">Ufora Planner</h1>
+        </div>
+    </div>
+
+    <div class="dsr-panel">
+        <article class="dsr" id="dsr-ufora">
+            <h2 class="sr-only">Ufora Planner</h2>
+            <dl class="dsr-facts">
+                <div><dt>Role</dt><dd>Solo, extending an existing base</dd></div>
+                <div><dt>Stack</dt><dd>Python · Ufora API · Notion API</dd></div>
+                <div><dt>Status</dt><dd>Announcements working · planner in progress</dd></div>
+                <div><dt>Source</dt><dd>Private repository while it is unfinished</dd></div>
+            </dl>
+            <div class="dsr-prose">
+                <p class="dsr-lead">Ufora is where nearly all course information at UGent lands, and it lands scattered
+                    across every course separately. This pulls the announcements out through the Ufora API and gathers
+                    them in one place — the first working piece of a study planner I am still building towards.</p>
+
+                <h3>Where it started</h3>
+                <p>I did not start this one from an empty folder. A fellow student had built a system I was given the
+                    chance to test and experiment with, and rather than use it the way it was meant to be used I started
+                    looking at what else it could do: which parts could be extended, and what would have to be true for
+                    it to be genuinely worth something to other students.</p>
+
+                <h3>The problem it solves first</h3>
+                <p>Announcements about lectures, changes, deadlines and practical arrangements come in constantly, but
+                    they sit behind six or seven separate course pages. Keeping track of what is new and what actually
+                    matters means opening all of them, one after another, and hoping you did not miss one. I wanted that
+                    collapsed into a single view.</p>
+
+                <h3>How it works</h3>
+                <p>Announcements are fetched from the Ufora API, normalised, and written through the Notion API into one
+                    overview tab. That part is largely finished and does what it was meant to do. Getting the data out
+                    was only half the job — the harder half was deciding how to present it, because a single tab is only
+                    an improvement if it is genuinely faster to read than the pages it replaces.</p>
+
+                <figure class="dsr-plate bp is-fig">
+                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                    <svg class="dsr-svg" viewBox="0 0 720 250" role="img" aria-label="Diagram: announcements are fetched from the Ufora API, normalised, and written to a Notion tab; a planned AI planner branch reads course load, deadlines and a study profile.">
+                        <g class="d-box">
+                            <rect x="8" y="34" width="132" height="54"/>
+                            <rect x="212" y="34" width="132" height="54"/>
+                            <rect x="416" y="34" width="132" height="54"/>
+                            <rect x="600" y="34" width="112" height="54"/>
+                        </g>
+                        <g class="d-lbl">
+                            <text x="74" y="58">UFORA API</text><text x="74" y="72" class="d-sub">announcements</text>
+                            <text x="278" y="58">NORMALISE</text><text x="278" y="72" class="d-sub">parse · dedupe</text>
+                            <text x="482" y="58">NOTION API</text><text x="482" y="72" class="d-sub">write</text>
+                            <text x="656" y="58">ONE TAB</text><text x="656" y="72" class="d-sub">read it once</text>
+                        </g>
+                        <g class="d-arrow">
+                            <path d="M140 61h64"/><path d="M196 55l8 6-8 6"/>
+                            <path d="M344 61h64"/><path d="M400 55l8 6-8 6"/>
+                            <path d="M548 61h44"/><path d="M584 55l8 6-8 6"/>
+                        </g>
+                        <g class="d-next">
+                            <path d="M278 88v46h204v22" stroke-dasharray="4 4"/>
+                            <path d="M474 150l8 8 8-8" />
+                            <rect x="352" y="178" width="260" height="54"/>
+                            <rect x="108" y="178" width="212" height="54" stroke-dasharray="4 4"/>
+                            <path d="M320 205h24" stroke-dasharray="4 4"/>
+                        </g>
+                        <g class="d-lbl">
+                            <text x="482" y="202" class="d-acc">AI PLANNER</text><text x="482" y="216" class="d-sub">what to study today</text>
+                            <text x="214" y="197" class="d-sub">course load · exams</text>
+                            <text x="214" y="211" class="d-sub">deadlines · calendar</text>
+                            <text x="214" y="225" class="d-sub">study profile</text>
+                        </g>
+                        <text x="8" y="246" class="d-note">solid — built · dashed — next</text>
+                    </svg>
+                    <figcaption>Where it is now and where it is going. The announcements path is built; the planner is
+                        the reason it exists.</figcaption>
+                </figure>
+
+                <h3>Where it is going</h3>
+                <p>The announcements are a building block, not the point. What I want is a system that does not hand you
+                    a list of deadlines but works out what is worth doing today to be as ready as possible for what is
+                    coming. That needs more than a calendar: which courses you take, how much material each one carries,
+                    when the exams fall, what is already booked, and a profile of how you personally study. Not everyone
+                    learns the same way or has the same hours free. Deciding what to cover first, when to revise, and
+                    how long something will realistically take is the part I am building towards.</p>
+
+                <h3>Why I keep at it</h3>
+                <p>It sits exactly where my interests overlap: API integration, automation, personal productivity and
+                    AI. I find it more interesting to make several sources of information work together and then build
+                    something on top that can make a useful decision on its own, than to write one more standalone
+                    application.</p>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer>
+    <span>Nathan Serry · Engineering portfolio · Ghent, Belgium</span>
+    <span id="yr"></span>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>

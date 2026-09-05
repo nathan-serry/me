@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="rust" data-marks="y" data-grid="n"
+      data-projects="grid" data-skills="evidence">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local LLM Exploration — Nathan Serry</title>
+    <meta name="description" content="An ongoing deep dive into running models on my own hardware: quantization, GPU offloading, and which runner still holds up once a model has to drive an agent.">
+    <link rel="canonical" href="https://nathan.serry.org/projects/local-llm/">
+    <meta property="og:title" content="Local LLM Exploration — Nathan Serry">
+    <meta property="og:description" content="An ongoing deep dive into running models on my own hardware: quantization, GPU offloading, and which runner still holds up once a model has to drive an agent.">
+    <meta property="og:image" content="https://nathan.serry.org/memoji/frames/centre.webp">
+    <meta property="og:url" content="https://nathan.serry.org/projects/local-llm/">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <!-- Before first paint, or the page lands in light and blinks to dark. -->
+    <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<!-- cursor -->
+<div class="cur-ring" id="cring"></div>
+<div class="cur-dot" id="cdot"></div>
+
+<div class="grid-bg"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+    <a href="/" class="nav-logo">
+        <span class="bp logo-mark">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>NS
+        </span>
+        <span class="navmark">Nathan Serry</span>
+    </a>
+
+    <ul class="nav-links" id="navlinks">
+        <li><a class="navlink" href="/#about"><b>01</b>About</a></li>
+        <li><a class="navlink" href="/#experience"><b>02</b>Experience</a></li>
+        <li><a class="navlink" href="/#projects"><b>03</b>Projects</a></li>
+        <li><a class="navlink" href="/#skills"><b>04</b>Skills</a></li>
+        <li><a class="navlink" href="/#thinking"><b>05</b>Approach</a></li>
+        <li><a class="navlink" href="/#journey"><b>06</b>Timeline</a></li>
+        <li><a class="navlink" href="/#contact"><b>07</b>Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <button class="dir-btn" id="theme-btn" aria-label="Toggle light and dark">
+            <span id="dir-label">Paper ☾</span>
+        </button>
+        <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══ DOSSIER ═══
+     The same two columns the overlay uses on the homepage -- card in the rail,
+     dossier beside it -- but laid out as a page: no scrim, nothing fixed, and
+     the whole thing scrolls as one. The article below is the single source for
+     this project's long form; main.js fetches it from here into the overlay
+     when a card is opened on the homepage. -->
+<main class="dsr-page">
+    <a class="dsr-back" href="/#projects"><b>←</b><span>Back to projects</span></a>
+
+    <div class="dsr-rail">
+        <div class="dsr-cardwrap">
+            <article class="bp proj">
+                <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16"/><path d="m6.5 9.5 3.5 3-3.5 3M13 16h5"/></svg><span>Self-directed</span></div>
+                <h3>Local LLM Exploration</h3>
+                <p>An ongoing deep dive into running models on my own hardware: quantization, GPU offloading,
+                    and which runner still holds up once a model has to drive an agent.</p>
+                <span class="proj-open-label" aria-hidden="true"><b>&#8592;</b> Back</span>
+                <a class="proj-open" href="/#projects">
+                    <span class="sr-only">Back to projects</span>
+                </a>
+                <div class="tags"><span class="tag">Quantization</span><span class="tag">GPU offload</span><span
+                        class="tag">Agents</span></div>
+            </article>
+        </div>
+        <div class="dsr-rail-note">
+            <div class="dsr-rail-idx"><b>04</b> / 06&#160;&#160;·&#160;&#160;Self-directed</div>
+            <h1 class="dsr-rail-title">Local LLM Exploration</h1>
+        </div>
+    </div>
+
+    <div class="dsr-panel">
+        <article class="dsr" id="dsr-llm">
+            <h2 class="sr-only">Local LLM Exploration</h2>
+            <dl class="dsr-facts">
+                <div><dt>Focus</dt><dd>Quantization · hardware limits · runners · agents</dd></div>
+                <div><dt>Hardware</dt><dd>My own build</dd></div>
+                <div><dt>Status</dt><dd>Ongoing</dd></div>
+                <div><dt>Written</dt><dd><time datetime="2026-09">September 2026</time></dd></div>
+            </dl>
+            <div class="dsr-prose">
+                <p class="dsr-lead">Less one bounded project than a running deep dive. What drew me in is the question
+                    of how capable an AI system can be when you are not renting it from a cloud service but running it
+                    yourself, on hardware you own and understand.</p>
+
+                <h3>Quantization</h3>
+                <p>Large models carry an enormous number of parameters, and at full precision an enormous memory
+                    requirement along with them. Quantizing to lower bit depths cuts that down sharply. That is what
+                    makes it possible to run something originally built for a datacentre on a machine under a desk — in
+                    a heavily compressed form, and with the trade-offs that implies.</p>
+
+                <h3>What the hardware really decides</h3>
+                <p>GPU memory, system RAM, memory bandwidth and CPU all matter, and it does not reduce to "more GPU is
+                    better". Plenty of models simply will not fit in a consumer card's VRAM. At that point the question
+                    becomes offloading: which part of the model runs on the GPU, which part runs out of system memory,
+                    and what that costs you in speed.</p>
+
+                <figure class="dsr-plate bp is-fig">
+                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                    <svg class="dsr-svg" viewBox="0 0 720 250" role="img" aria-label="Diagram: an open-weight model is quantized, loaded by a runner, and split between GPU VRAM and system RAM, then exposed to an agent that writes code, edits files and calls tools.">
+                        <g class="d-box">
+                            <rect x="8" y="30" width="126" height="52"/>
+                            <rect x="186" y="30" width="112" height="52"/>
+                            <rect x="350" y="30" width="126" height="52"/>
+                        </g>
+                        <g class="d-lbl">
+                            <text x="71" y="52">OPEN WEIGHTS</text><text x="71" y="67" class="d-sub">full precision</text>
+                            <text x="242" y="52">QUANTIZE</text><text x="242" y="67" class="d-sub">lower bit depth</text>
+                            <text x="413" y="52">RUNNER</text><text x="413" y="67" class="d-sub">server · harness</text>
+                        </g>
+                        <g class="d-arrow">
+                            <path d="M134 56h44"/><path d="M170 50l8 6-8 6"/>
+                            <path d="M298 56h44"/><path d="M334 50l8 6-8 6"/>
+                        </g>
+                        <g class="d-box">
+                            <rect x="528" y="18" width="184" height="38"/>
+                            <rect x="528" y="56" width="184" height="38"/>
+                        </g>
+                        <g class="d-lbl">
+                            <text x="620" y="34" class="d-acc">GPU · VRAM</text><text x="620" y="47" class="d-sub">as much as fits</text>
+                            <text x="620" y="72">SYSTEM RAM</text><text x="620" y="85" class="d-sub">the offloaded rest</text>
+                        </g>
+                        <g class="d-arrow"><path d="M476 56h44"/><path d="M512 50l8 6-8 6"/></g>
+                        <g class="d-next">
+                            <path d="M413 82v56h0"/><path d="M405 130l8 8 8-8"/>
+                            <rect x="255" y="152" width="316" height="56"/>
+                        </g>
+                        <g class="d-lbl">
+                            <text x="413" y="176" class="d-acc">AGENT</text>
+                            <text x="413" y="192" class="d-sub">writes code · edits files · calls tools</text>
+                        </g>
+                        <text x="8" y="240" class="d-note">the interesting question is not size — it is what still fits, and still behaves</text>
+                    </svg>
+                    <figcaption>Where a local model actually lives, and why the runner matters as much as the model.</figcaption>
+                </figure>
+
+                <h3>The software layer</h3>
+                <p>The runners, servers and harnesses turned out to be as interesting as the models. Loading a model is
+                    one thing; making it reachable by other software is another, and that is the part that matters if
+                    you want more than a chatbot — a model sitting inside an agentic system that writes code, changes
+                    files and calls tools.</p>
+
+                <h3>Comparing models honestly</h3>
+                <p>I do not compare on parameter count alone. Quantization, context length, speed, memory use and how a
+                    model actually behaves in practice all count for more. For coding agents especially, the interesting
+                    question is not which model scores best in the abstract but which one still performs inside the
+                    limits of the hardware in front of me.</p>
+
+                <h3>Keeping up</h3>
+                <p>It moves quickly enough that following it is part of the work. I read what the local AI community
+                    publishes about new releases, quantizations, inference techniques and hardware. The clearest recent
+                    example is <strong>Qwen 3.8 27B</strong>: a couple of months old as I write this, reported to have
+                    blown past everything it was measured against, and small enough to actually sit on hardware I own.
+                    I am still experimenting with it. That combination is exactly the line moving — between what only
+                    runs in a datacentre and what runs, in adapted form, on a desk at home.</p>
+
+                <h3>Why this subject</h3>
+                <p>It pulls several fields into the same problem: machine learning, computer architecture, GPUs, memory
+                    management, software engineering, networking and AI agents. That is precisely why there is always
+                    something left to learn in it.</p>
+                <p class="dsr-stamp">This section describes where local models stood in September 2026. In this
+                    field that dates faster than the rest of this site — read it as a snapshot, not a standing claim.</p>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer>
+    <span>Nathan Serry · Engineering portfolio · Ghent, Belgium</span>
+    <span id="yr"></span>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>

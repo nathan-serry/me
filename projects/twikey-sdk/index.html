@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="rust" data-marks="y" data-grid="n"
+      data-projects="grid" data-skills="evidence">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twikey SDK Contributions — Nathan Serry</title>
+    <meta name="description" content="Closed the gaps between a payments API and its client SDKs in Node.js, Java and Python — plus the documentation that keeps the API legible to developers and agents alike.">
+    <link rel="canonical" href="https://nathan.serry.org/projects/twikey-sdk/">
+    <meta property="og:title" content="Twikey SDK Contributions — Nathan Serry">
+    <meta property="og:description" content="Closed the gaps between a payments API and its client SDKs in Node.js, Java and Python — plus the documentation that keeps the API legible to developers and agents alike.">
+    <meta property="og:image" content="https://nathan.serry.org/memoji/frames/centre.webp">
+    <meta property="og:url" content="https://nathan.serry.org/projects/twikey-sdk/">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <!-- Before first paint, or the page lands in light and blinks to dark. -->
+    <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<!-- cursor -->
+<div class="cur-ring" id="cring"></div>
+<div class="cur-dot" id="cdot"></div>
+
+<div class="grid-bg"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+    <a href="/" class="nav-logo">
+        <span class="bp logo-mark">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>NS
+        </span>
+        <span class="navmark">Nathan Serry</span>
+    </a>
+
+    <ul class="nav-links" id="navlinks">
+        <li><a class="navlink" href="/#about"><b>01</b>About</a></li>
+        <li><a class="navlink" href="/#experience"><b>02</b>Experience</a></li>
+        <li><a class="navlink" href="/#projects"><b>03</b>Projects</a></li>
+        <li><a class="navlink" href="/#skills"><b>04</b>Skills</a></li>
+        <li><a class="navlink" href="/#thinking"><b>05</b>Approach</a></li>
+        <li><a class="navlink" href="/#journey"><b>06</b>Timeline</a></li>
+        <li><a class="navlink" href="/#contact"><b>07</b>Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <button class="dir-btn" id="theme-btn" aria-label="Toggle light and dark">
+            <span id="dir-label">Paper ☾</span>
+        </button>
+        <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══ DOSSIER ═══
+     The same two columns the overlay uses on the homepage -- card in the rail,
+     dossier beside it -- but laid out as a page: no scrim, nothing fixed, and
+     the whole thing scrolls as one. The article below is the single source for
+     this project's long form; main.js fetches it from here into the overlay
+     when a card is opened on the homepage. -->
+<main class="dsr-page">
+    <a class="dsr-back" href="/#projects"><b>←</b><span>Back to projects</span></a>
+
+    <div class="dsr-rail">
+        <div class="dsr-cardwrap">
+            <article class="bp proj">
+                <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3H8a2.5 2.5 0 0 0-2.5 2.5v4A2.5 2.5 0 0 1 3 12a2.5 2.5 0 0 1 2.5 2.5v4A2.5 2.5 0 0 0 8 21h1.5"/><path d="M14.5 3H16a2.5 2.5 0 0 1 2.5 2.5v4A2.5 2.5 0 0 0 21 12a2.5 2.5 0 0 0-2.5 2.5v4A2.5 2.5 0 0 1 16 21h-1.5"/></svg><span>Professional</span></div>
+                <h3>Twikey SDK Contributions</h3>
+                <p>Closed the gaps between a payments API and its client SDKs in Node.js, Java and Python — plus
+                    the documentation that keeps the API legible to developers and agents alike.</p>
+                <span class="proj-open-label" aria-hidden="true"><b>&#8592;</b> Back</span>
+                <a class="proj-open" href="/#projects">
+                    <span class="sr-only">Back to projects</span>
+                </a>
+                <div class="tags"><span class="tag">Node.js</span><span class="tag">Java</span><span
+                        class="tag">Python</span></div>
+            </article>
+        </div>
+        <div class="dsr-rail-note">
+            <div class="dsr-rail-idx"><b>06</b> / 06&#160;&#160;·&#160;&#160;Professional</div>
+            <h1 class="dsr-rail-title">Twikey SDK Contributions</h1>
+        </div>
+    </div>
+
+    <div class="dsr-panel">
+        <article class="dsr" id="dsr-sdk">
+            <h2 class="sr-only">Twikey SDK Contributions</h2>
+            <dl class="dsr-facts">
+                <div><dt>Company</dt><dd>Twikey — payments platform</dd></div>
+                <div><dt>Role</dt><dd>SDK development · documentation</dd></div>
+                <div><dt>Languages</dt><dd>Node.js · Java · Python · part of PHP</dd></div>
+            </dl>
+            <div class="dsr-links">
+                <a class="dsr-link" href="https://github.com/twikey/twikey-api-node" target="_blank" rel="noopener noreferrer">SDK · Node.js <b>↗</b></a>
+                <a class="dsr-link" href="https://github.com/twikey/twikey-api-java" target="_blank" rel="noopener noreferrer">SDK · Java <b>↗</b></a>
+                <a class="dsr-link" href="https://github.com/twikey/twikey-api-python" target="_blank" rel="noopener noreferrer">SDK · Python <b>↗</b></a>
+                <a class="dsr-link" href="https://github.com/twikey/twikey-api-php" target="_blank" rel="noopener noreferrer">SDK · PHP <b>↗</b></a>
+                <a class="dsr-link" href="https://www.twikey.com/api/" target="_blank" rel="noopener noreferrer">API docs <b>↗</b></a>
+            </div>
+            <div class="dsr-prose">
+                <p class="dsr-lead">Twikey's API is reachable from client SDKs in several languages. The base was there
+                    and the most-used calls were implemented — my work was finding what was missing between the API and
+                    each SDK, and closing that gap in four languages without letting them drift apart.</p>
+
+                <h3>What was already there</h3>
+                <p>A large part of the most important and most frequently used API functions had been implemented
+                    already. Working with the SDKs, though, I kept running into a considerable number of functions that
+                    were missing. They were often the less commonly used ones — but they are real parts of the API, and
+                    they tend to be exactly what a specific integration turns out to need.</p>
+
+                <h3>Closing the gaps</h3>
+                <p>So most of the work was filling those in. I went through what the API offered, what each SDK already
+                    exposed, and what was missing between the two, then implemented the difference — each time in the
+                    way an SDK in that particular language is actually built, rather than transliterating one
+                    implementation into four.</p>
+
+                <h3>Consistency across four languages</h3>
+                <p>That consistency was the whole point. An API should offer as close to the same surface as possible
+                    whichever language you reach it from. A developer working with the Python SDK should not run into a
+                    capability that only exists in Node.js when the underlying API supports it perfectly well
+                    everywhere.</p>
+
+                <h3>Documentation, and why it matters more now</h3>
+                <p>Beyond implementing functions I put real work into documentation: what a function is for, which
+                    parameters it expects, how the API is meant to be used. That pays off twice. It helps the next
+                    developer, and it is the groundwork for MCP integration — once an API has to be usable by an AI
+                    agent or another automated system, clear and structured information about the available actions
+                    stops being a nicety. A well-documented API is not only easier for people; it is a far better base
+                    for a system that has to work out for itself which actions exist.</p>
+
+                <h3>Working in someone else's codebase</h3>
+                <p>The main thing this gave me is experience working on an existing codebase instead of building
+                    something from nothing. It asks for a different way of working: you have to understand the
+                    conventions already in place, account for what has been implemented, and make sure new code sits
+                    naturally alongside it. Along the way it taught me a lot about API design, SDK development,
+                    documentation, software architecture and integration across languages — and it connects directly to
+                    my interest in agents, because well-designed APIs and clear tool interfaces only get more important
+                    as software has to be usable by AI systems.</p>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer>
+    <span>Nathan Serry · Engineering portfolio · Ghent, Belgium</span>
+    <span id="yr"></span>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>

@@ -176,6 +176,41 @@ body.hovering .cur-ring { width: 46px; height: 46px; background: var(--chip); }
   display: flex; align-items: center; gap: 7px;
   font: 600 15px/1 var(--display); text-transform: uppercase; letter-spacing: .14em;
 }
+/* Both columns start their content on the same pixel -- and the type still did
+   not line up, because what the eye reads is the cap line, not the box. Cap
+   height sits a fixed fraction below the top of a line box, so it lands further
+   down the larger the type: measured on 2026-09-05, 8.71px into the 44px title
+   against 5.63px into the 15px label, which the 20.5px row of the number box
+   centres the word inside. The label's caps therefore started 3.07px above the
+   title's, in every section on the page.
+
+   The correction is padding and not a transform. The hairline over each column
+   is that column's own `border-top`, so translating the label takes its half of
+   the shared line 3px down with it and breaks the one alignment that was
+   already right. Padding sits inside the border: the line holds, the content
+   moves. The number box moves with the word, keeping the position it was given
+   relative to it.
+
+   Two columns only: under 720px the label sits above its section rather than
+   beside it, and there is nothing left to line it up with. */
+/* `720.02px`, not `721px`. `.sec` stops being two columns at `(max-width: 720px)`
+   and this correction has to switch at exactly the same place -- but viewport
+   widths are fractional at any browser zoom other than 100% and on a
+   fractional-DPI display, and `721` leaves 720.01 through 720.99 in a gap where
+   the layout is still two columns and the correction is not applied, putting
+   the 3.07px misalignment back. `720.02` is the first width the max-width query
+   does not claim. */
+@media (min-width: 720.02px) {
+  .sec-label { padding-top: 9px; }
+  /* Contact is the one section whose title is not 44px. `.cta-title` is
+     `clamp(48px, 6vw, 84px)`, and the drop to the cap line scales with the type,
+     so a flat 9px under-corrects it -- measured, 4.59px short at 1400 and wider,
+     which is worse than the 3.07px the nudge was added to remove. The same
+     correction expressed against the same clamp: 0.16278 of the title's size
+     less the label's own 0.083px, fitted to the two ends of the range. Worst
+     case across 730-1710px is 0.25px, and the hairline is 0.00 throughout. */
+  #contact .sec-label { padding-top: calc(0.16278 * clamp(48px, 6vw, 84px) - 0.083px); }
+}
 .sec-num {
   font: 400 10px var(--mono); color: var(--steel);
   border: 1px solid var(--rule); padding: 3px 6px;   /* box, not a circle */
@@ -548,11 +583,16 @@ nav {
   [data-projects="hand"] .hand > *:nth-child(6) { transform: rotate(8.75deg)  translateY(18px); animation-delay: 350ms }
 }
 
-/* ─── PROJECTS · the card is a button ───
-   The whole card opens its dossier, so the hit area is one transparent button
-   laid over the card rather than a link buried in the copy. The card stays an
-   <article>: no interactive element ends up nested inside another. */
-.proj-open { position: absolute; inset: 0; z-index: 2; background: none; }
+/* ─── PROJECTS · the card is a door ───
+   The whole card is the hit area: one transparent link laid over it rather than
+   a link buried in the copy. The card stays an <article>, so no interactive
+   element ends up nested inside another. A link and not a button because it
+   points at /projects/<slug>/ -- crawlable, opens in its own tab on a cmd-click,
+   and still works with the script off. main.js intercepts the plain left click
+   and opens the overlay instead. On a project page the same link points the
+   other way, back to the fan. */
+.proj-open { position: absolute; inset: 0; z-index: 2; background: none; text-decoration: none; }
+.proj-open:hover { text-decoration: none; }
 /* The label rides in the card's own flow, in the gap the layout already leaves
    between the last line of copy and the tags pinned to the bottom edge. It is
    laid out whether or not it is showing, so nothing shifts on hover -- and the
@@ -632,8 +672,7 @@ nav {
    Click a card and it flies out of the fan to upright on the left, with the
    long-form dossier wiping in beside it. The flight is run in JS (main.js) as a
    FLIP off the card's live transform; everything here is the destination.
-   #dossiers holds the source copy and is never displayed. */
-#dossiers { display: none; }
+   The dossier itself is fetched out of /projects/<slug>/ -- see main.js. */
 
 .dsr-layer { position: fixed; inset: 0; z-index: 900; }
 .dsr-layer[hidden] { display: none; }
@@ -839,6 +878,125 @@ nav {
   .dsr-prose .dsr-lead { font-size: 17px; }
   .dsr-prose p { font-size: 14.5px; }
   .dsr-plate .is-portrait { max-height: 440px; }
+}
+
+/* ─── dossier · as its own page ───
+   /projects/<slug>/index.html is where each dossier actually lives; the overlay
+   on the homepage fetches it from there. Landing on one directly gets the same
+   two columns the overlay has -- card in the rail, dossier beside it -- but as
+   a page: no scrim, nothing fixed, nothing animating, and the document scrolls
+   as one instead of the panel scrolling inside a sheet.
+
+   Every rule below is flow-based or a width query. No viewport height in any
+   form: this page is read on a phone with a moving address bar like every other
+   one, and the reasons are in CLAUDE.md. */
+.dsr-page {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  column-gap: 56px;
+  padding: 26px 40px 90px;
+}
+/* The rail rides down with the reader, the way it simply stays put in the
+   overlay. align-self keeps it its own height -- a grid item stretched to the
+   row has nothing left to stick within. */
+.dsr-page .dsr-rail {
+  position: sticky; top: calc(var(--nav-h) + 26px);
+  align-self: start;
+  padding-top: 34px;
+}
+/* In the overlay the wrap is sized to the card that flew into it. Here there is
+   no flight and no measurement, so the card sets its own height. */
+.dsr-page .dsr-cardwrap { width: auto; height: auto; }
+.dsr-page .dsr-cardwrap > .proj {
+  position: static; width: auto; height: auto;
+}
+/* The panel is not a scroller on a page, and it is not waiting to be revealed
+   by a class the overlay adds. */
+.dsr-page .dsr-panel {
+  overflow: visible; padding: 34px 0 0;
+  opacity: 1; transform: none; transition: none;
+}
+
+/* The same corner the close button occupies in the overlay, and the same box.
+   Whichever of the two a reader is looking at, the way out is in one place.
+   Sticky rather than absolute: the overlay's close button never leaves the
+   screen, and on a page that is what sticky means. */
+.dsr-back {
+  grid-column: 1 / -1; justify-self: end;
+  /* The overlay's close button sits 26px below the top of its sheet and 34px
+     in from the right. The sheet covers the viewport; this page has a nav above
+     it, so the same two offsets are measured from the bottom of that nav and
+     from the page's own 40px margin -- which is 6px wider than 34, hence the
+     pull. Sticking at exactly the offset it already has in flow means it does
+     not jump the moment the page scrolls. */
+  position: sticky; top: calc(var(--nav-h) + 26px); z-index: 4;
+  margin-right: -6px;
+  display: flex; align-items: center; gap: 9px; margin-bottom: 14px;
+  padding: 7px 12px; border: 1px solid var(--rule);
+  font: 400 9.5px var(--mono); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted); background: var(--paper);
+  transition: border-color .2s ease, color .2s ease;
+}
+.dsr-back:hover { border-color: var(--steel); color: var(--ink); text-decoration: none; }
+.dsr-back b { color: var(--steel); font-weight: 400; }
+
+/* The card in the rail is the door you came through -- clicking it goes back,
+   exactly as the parked card does in the overlay. The overlay hides the
+   full-card link on the card it parks because it has its own handler; here
+   there is no handler, so the link is the mechanism and it stays. */
+.dsr-page .dsr-cardwrap .proj-open { display: block; }
+
+/* The overlay's narrow block above is `(max-width: 1023px), (max-height: 699px)`
+   and it reaches these classes too. Its height half is harmless in a sheet that
+   fills the screen, but on a page it would swap the card for the heading in a
+   short desktop window and leave the rail column standing empty. So the page
+   states its own wide layout, on width alone.
+
+   Every rule that block sets has to be answered here, not just the `display`
+   pair -- a 1400x600 window is an ordinary split screen, not a corner case, and
+   the ones that were missed were visible: the rail took 24px of side padding
+   and drew the card at ~282px in a 330px column, and `.dsr-rail-idx` went from
+   absolutely placed above the card to static below it, because
+   `.dsr-rail-note` follows `.dsr-cardwrap` in the DOM. If another declaration
+   joins that block, add its answer here. */
+@media (min-width: 1024px) {
+  .dsr-page .dsr-cardwrap  { display: block; }
+  .dsr-page .dsr-rail { padding: 34px 0 0; }
+  .dsr-page .dsr-rail-idx { position: absolute; margin-bottom: 0; }
+  .dsr-page .dsr-prose .dsr-lead { font-size: 19px; }
+  .dsr-page .dsr-prose p { font-size: 15px; }
+  .dsr-page .dsr-plate .is-portrait { max-height: 560px; }
+  /* Not `display: none`. This <h1> is the page's only one, and hiding it that
+     way takes it out of the accessibility tree as well as off the screen --
+     leaving a document whose first exposed heading is the card's <h3>, followed
+     by the dossier's own <h2>. Wide, the card carries the title visually and
+     the heading only has to stop taking up room; clipped, it does that and
+     stays a heading. Same technique as `.sr-only`, and the same reason for
+     `overflow: clip` over `hidden`. */
+  .dsr-page .dsr-rail-title {
+    display: block;   /* the base rule is `none`, which is the thing being undone */
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; overflow: clip;
+    clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+}
+
+/* Narrow: one column, and the card gives way to the heading -- the same trade
+   the overlay makes, made by the same rules above. Width only, because the
+   choice may not change while the address bar moves. */
+@media (max-width: 1023px) {
+  .dsr-page { grid-template-columns: minmax(0, 1fr); padding: 16px 24px 70px; }
+  /* Narrow the overlay moves its close button to 16px / 20px. The right offset
+     is the page's 24px margin less 4; the top is simply where the link already
+     sits in flow, because sticky cannot be used here. Under 1000px the nav is
+     `height: auto` and genuinely grows -- `.nav-links.open` wraps into it as a
+     full-width row -- so `--nav-h` is not its height and no fixed offset is
+     right in both states. It is also not needed: a page is not a modal, and the
+     nav, the back button and the phone's back-swipe are all still there once
+     this has scrolled away. */
+  .dsr-back { position: static; margin-right: -4px; }
+  .dsr-page .dsr-rail { position: static; padding: 20px 0 0; }
+  .dsr-page .dsr-panel { padding: 22px 0 0; }
 }
 
 /* ─── SKILLS ─── */

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="rust" data-marks="y" data-grid="n"
+      data-projects="grid" data-skills="evidence">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Desktop PC Build — Nathan Serry</title>
+    <meta name="description" content="Specced and assembled a machine from individual parts — compatibility, power, cooling and clearance — and it now runs everything I test locally.">
+    <link rel="canonical" href="https://nathan.serry.org/projects/desktop-pc-build/">
+    <meta property="og:title" content="Custom Desktop PC Build — Nathan Serry">
+    <meta property="og:description" content="Specced and assembled a machine from individual parts — compatibility, power, cooling and clearance — and it now runs everything I test locally.">
+    <meta property="og:image" content="https://nathan.serry.org/memoji/frames/centre.webp">
+    <meta property="og:url" content="https://nathan.serry.org/projects/desktop-pc-build/">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <!-- Before first paint, or the page lands in light and blinks to dark. -->
+    <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<!-- cursor -->
+<div class="cur-ring" id="cring"></div>
+<div class="cur-dot" id="cdot"></div>
+
+<div class="grid-bg"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+    <a href="/" class="nav-logo">
+        <span class="bp logo-mark">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>NS
+        </span>
+        <span class="navmark">Nathan Serry</span>
+    </a>
+
+    <ul class="nav-links" id="navlinks">
+        <li><a class="navlink" href="/#about"><b>01</b>About</a></li>
+        <li><a class="navlink" href="/#experience"><b>02</b>Experience</a></li>
+        <li><a class="navlink" href="/#projects"><b>03</b>Projects</a></li>
+        <li><a class="navlink" href="/#skills"><b>04</b>Skills</a></li>
+        <li><a class="navlink" href="/#thinking"><b>05</b>Approach</a></li>
+        <li><a class="navlink" href="/#journey"><b>06</b>Timeline</a></li>
+        <li><a class="navlink" href="/#contact"><b>07</b>Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <button class="dir-btn" id="theme-btn" aria-label="Toggle light and dark">
+            <span id="dir-label">Paper ☾</span>
+        </button>
+        <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══ DOSSIER ═══
+     The same two columns the overlay uses on the homepage -- card in the rail,
+     dossier beside it -- but laid out as a page: no scrim, nothing fixed, and
+     the whole thing scrolls as one. The article below is the single source for
+     this project's long form; main.js fetches it from here into the overlay
+     when a card is opened on the homepage. -->
+<main class="dsr-page">
+    <a class="dsr-back" href="/#projects"><b>←</b><span>Back to projects</span></a>
+
+    <div class="dsr-rail">
+        <div class="dsr-cardwrap">
+            <article class="bp proj">
+                <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20"/><path d="M9 6h6M9 9h6"/><circle cx="12" cy="17" r="1.7"/></svg><span>Hardware build</span></div>
+                <h3>Custom Desktop PC Build</h3>
+                <p>Specced and assembled a machine from individual parts — compatibility, power, cooling and
+                    clearance — and it now runs everything I test locally.</p>
+                <span class="proj-open-label" aria-hidden="true"><b>&#8592;</b> Back</span>
+                <a class="proj-open" href="/#projects">
+                    <span class="sr-only">Back to projects</span>
+                </a>
+                <div class="tags"><span class="tag">Hardware</span><span class="tag">Assembly</span><span
+                        class="tag">Ryzen · RTX</span></div>
+            </article>
+        </div>
+        <div class="dsr-rail-note">
+            <div class="dsr-rail-idx"><b>02</b> / 06&#160;&#160;·&#160;&#160;Hardware build</div>
+            <h1 class="dsr-rail-title">Custom Desktop PC Build</h1>
+        </div>
+    </div>
+
+    <div class="dsr-panel">
+        <article class="dsr" id="dsr-pc">
+            <h2 class="sr-only">Custom Desktop PC Build</h2>
+            <dl class="dsr-facts">
+                <div><dt>Role</dt><dd>Solo build, 2023</dd></div>
+                <div><dt>CPU · GPU</dt><dd>Ryzen 5 5600X · RTX 3060 Ti</dd></div>
+                <div><dt>Board</dt><dd>ASUS TUF Gaming B550-PLUS WIFI II</dd></div>
+                <div><dt>Memory · Storage</dt><dd>32 GB DDR4 · 1 TB NVMe</dd></div>
+            </dl>
+            <div class="dsr-prose">
+                <p class="dsr-lead">Instead of buying a finished machine I picked every component myself and assembled
+                    it. The result matches how I actually use it — but the part that stuck was learning how much the
+                    pieces depend on one another.</p>
+
+                <figure class="dsr-plate bp">
+                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                    <img src="/media/pc-parts.webp" alt="Boxed PC components laid out on a desk: Corsair 4000D Airflow case, MSI RTX graphics card, ASUS TUF Gaming B550 motherboard, Ryzen 5 5600X, RM750x power supply and memory."
+                         width="1400" height="659" loading="lazy" decoding="async">
+                    <figcaption>Everything on the desk before a single screw went in. Choosing the parts is most of the
+                        project; the assembly is the short part.</figcaption>
+                </figure>
+
+                <h3>What compatibility actually means</h3>
+                <p>Building a computer is not putting parts in a box. The socket and the chipset have to match, the
+                    board needs the right PCIe slots and has to support the memory you bought, the power supply needs
+                    headroom for the card, the cooler has to clear the side panel, and the case has to physically take
+                    the length of the GPU. Even cable routing is not cosmetic — it decides how air moves through the
+                    case once everything is closed up.</p>
+
+                <figure class="dsr-plate bp">
+                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                    <img src="/media/pc-open.webp" alt="Motherboard assembled outside the case on top of its own box, with CPU cooler, graphics card and memory installed, next to a monitor."
+                         width="1400" height="1050" loading="lazy" decoding="async">
+                    <figcaption>Assembled on the motherboard box first. Booting it outside the case means a bad part is
+                        found while it can still be swapped in two minutes.</figcaption>
+                </figure>
+
+                <h3>First POST</h3>
+                <figure class="dsr-plate bp">
+                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                    <img src="/media/pc-post.webp" alt="BIOS screen showing ASUS TUF Gaming B550-PLUS WIFI II, AMD Ryzen 5 5600X at 3700 MHz, 32768 MB of memory and a Samsung 970 EVO Plus 1 TB NVMe drive detected."
+                         width="1400" height="1050" loading="lazy" decoding="async">
+                    <figcaption>The screen that tells you it worked: CPU, all 32 GB, and the NVMe drive all detected on
+                        the first boot.</figcaption>
+                </figure>
+
+                <h3>What it turned into</h3>
+                <p>The machine stopped being the end product fairly quickly. It is the platform I test things on, and it
+                    is tied directly to my work with local language models — the GPU, the VRAM and the system memory are
+                    what decide which models and which software I can run at all. Having chosen every part myself means
+                    those limits are legible to me rather than mysterious, which is exactly why that project and this
+                    one keep feeding each other.</p>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer>
+    <span>Nathan Serry · Engineering portfolio · Ghent, Belgium</span>
+    <span id="yr"></span>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>

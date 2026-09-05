@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="rust" data-marks="y" data-grid="n"
+      data-projects="grid" data-skills="evidence">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino Graphite Touchpad — Nathan Serry</title>
+    <meta name="description" content="A touchpad drawn in graphite on paper and read by an Arduino. I did the signal processing and a large share of the circuit — we ended up playing Clash Royale on it.">
+    <link rel="canonical" href="https://nathan.serry.org/projects/graphite-touchpad/">
+    <meta property="og:title" content="Arduino Graphite Touchpad — Nathan Serry">
+    <meta property="og:description" content="A touchpad drawn in graphite on paper and read by an Arduino. I did the signal processing and a large share of the circuit — we ended up playing Clash Royale on it.">
+    <meta property="og:image" content="https://nathan.serry.org/memoji/frames/centre.webp">
+    <meta property="og:url" content="https://nathan.serry.org/projects/graphite-touchpad/">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <!-- Before first paint, or the page lands in light and blinks to dark. -->
+    <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<!-- cursor -->
+<div class="cur-ring" id="cring"></div>
+<div class="cur-dot" id="cdot"></div>
+
+<div class="grid-bg"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+    <a href="/" class="nav-logo">
+        <span class="bp logo-mark">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>NS
+        </span>
+        <span class="navmark">Nathan Serry</span>
+    </a>
+
+    <ul class="nav-links" id="navlinks">
+        <li><a class="navlink" href="/#about"><b>01</b>About</a></li>
+        <li><a class="navlink" href="/#experience"><b>02</b>Experience</a></li>
+        <li><a class="navlink" href="/#projects"><b>03</b>Projects</a></li>
+        <li><a class="navlink" href="/#skills"><b>04</b>Skills</a></li>
+        <li><a class="navlink" href="/#thinking"><b>05</b>Approach</a></li>
+        <li><a class="navlink" href="/#journey"><b>06</b>Timeline</a></li>
+        <li><a class="navlink" href="/#contact"><b>07</b>Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <button class="dir-btn" id="theme-btn" aria-label="Toggle light and dark">
+            <span id="dir-label">Paper ☾</span>
+        </button>
+        <button class="hamburger" id="burger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══ DOSSIER ═══
+     The same two columns the overlay uses on the homepage -- card in the rail,
+     dossier beside it -- but laid out as a page: no scrim, nothing fixed, and
+     the whole thing scrolls as one. The article below is the single source for
+     this project's long form; main.js fetches it from here into the overlay
+     when a card is opened on the homepage. -->
+<main class="dsr-page">
+    <a class="dsr-back" href="/#projects"><b>←</b><span>Back to projects</span></a>
+
+    <div class="dsr-rail">
+        <div class="dsr-cardwrap">
+            <article class="bp proj">
+                <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                <div class="proj-meta"><svg class="proj-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><span>Prototype</span></div>
+                <h3>Arduino Graphite Touchpad</h3>
+                <p>A touchpad drawn in graphite on paper and read by an Arduino. I did the signal processing and
+                    a large share of the circuit — we ended up playing Clash Royale on it.</p>
+                <span class="proj-open-label" aria-hidden="true"><b>&#8592;</b> Back</span>
+                <a class="proj-open" href="/#projects">
+                    <span class="sr-only">Back to projects</span>
+                </a>
+                <div class="tags"><span class="tag">Arduino</span><span class="tag">C++</span><span
+                        class="tag">Electronics</span></div>
+            </article>
+        </div>
+        <div class="dsr-rail-note">
+            <div class="dsr-rail-idx"><b>03</b> / 06&#160;&#160;·&#160;&#160;Prototype</div>
+            <h1 class="dsr-rail-title">Arduino Graphite Touchpad</h1>
+        </div>
+    </div>
+
+    <div class="dsr-panel">
+        <article class="dsr" id="dsr-pad">
+            <h2 class="sr-only">Arduino Graphite Touchpad</h2>
+            <dl class="dsr-facts">
+                <div><dt>Context</dt><dd>University group project</dd></div>
+                <div><dt>Team</dt><dd>Four students</dd></div>
+                <div><dt>My part</dt><dd>Signal processing · a large share of the circuit</dd></div>
+                <div><dt>Stack</dt><dd>Arduino · C++ · analog electronics</dd></div>
+            </dl>
+            <div class="dsr-prose">
+                <p class="dsr-lead">We were allowed to pick our own project and were grouped by interest into teams of
+                    four. Ours set out to build a working touchpad — not to wire up a commercial one, but to work out
+                    from scratch how you detect a touch and turn it into input a computer will accept.</p>
+
+                <figure class="dsr-plate bp">
+                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                    <img src="/media/pad-layers.webp" alt="Pencil sketch on graph paper showing five stacked layers of the touchpad in exploded view, with the outer layers highlighted in orange."
+                         width="825" height="1100" loading="lazy" decoding="async" class="is-portrait">
+                    <figcaption>Working the stack out on graph paper before building it: the conductive layer, the
+                        spacer between, and the contacts along the edges.</figcaption>
+                </figure>
+
+                <h3>My part in it</h3>
+                <p>I was responsible for the software side: taking the measurements coming off the hardware and turning
+                    those signals into something the computer could actually act on. I also did a substantial share of
+                    the electrical circuits, so my contribution was not purely software — it left me with a much better
+                    feel for the whole chain, from the circuit and the sensors through the Arduino to the code reading
+                    it.</p>
+
+                <figure class="dsr-plate bp">
+                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                    <img src="/media/pad-bench.webp" alt="The hand-drawn graphite touchpad on a lab bench with copper tape contacts, crocodile clips, a breadboard and a multimeter attached."
+                         width="566" height="1000" loading="lazy" decoding="async" class="is-portrait">
+                    <figcaption>On the bench with probes attached. Graphite laid down by hand does not give you an even
+                        surface, which is most of the problem.</figcaption>
+                </figure>
+
+                <h3>Constant experimenting</h3>
+                <p>A pad you draw yourself does not behave like a product. We had to find out how the signal changed
+                    when different parts of the surface were touched, and how to read that reliably enough to trust it.
+                    That meant the hardware and the software were being tuned against each other continuously — a change
+                    on one side almost always needed an answer on the other.</p>
+
+                <h3>It actually worked</h3>
+                <figure class="dsr-plate bp is-video">
+                    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+                    <video class="is-portrait" controls playsinline preload="none" poster="/media/pad-demo-poster.webp"
+                           width="480" height="848">
+                        <source src="/media/pad-demo.mp4" type="video/mp4">
+                        Your browser cannot play this clip. It shows the touchpad moving the cursor on a laptop.
+                    </video>
+                    <figcaption>Seventeen seconds of the first functioning pad driving the cursor on a laptop, live at the
+                        bench.</figcaption>
+                </figure>
+                <p>The result we were proudest of was ending up able to play Clash Royale on it. That mattered more than
+                    it sounds: it proved the thing was not just producing plausible-looking measurements in a lab, but
+                    that the hardware and the software together genuinely functioned as an input device.</p>
+
+                <h3>Presenting it</h3>
+                <p>Alongside the technical work I gave my part of the weekly presentations and helped make the videos and graphic
+                    material we used to show the pad off, with a teammate working on that with me.</p>
+
+                <h3>What it taught me</h3>
+                <p>How tightly hardware, electronics and software are bound together. A fault in a system like this can
+                    sit in the electrical circuit, in how the signal is processed, or in how the input is finally
+                    interpreted — and the symptom rarely tells you which. It was good practice in experimenting,
+                    debugging, and working through a multidisciplinary problem as a team.</p>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer>
+    <span>Nathan Serry · Engineering portfolio · Ghent, Belgium</span>
+    <span id="yr"></span>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>
