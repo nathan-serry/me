@@ -234,25 +234,63 @@ nav {
    measured once by main.js, because every CSS viewport unit -- lvh and svh
    included -- follows the address bar on Chrome for iOS. */
 #home {
-  padding: 40px 40px 56px;
+  /* Both of these are read back further down, which is why they are variables
+     and not literals: --hero-gap is also exactly how far the role rule has to
+     reach past its own column to land on the memoji frame, and --pad is also
+     the left offset of the scroll marker, which is positioned out of flow and
+     so cannot inherit the padding. */
+  --hero-gap: 56px;
+  --pad: 40px;
+  /* One measure for the prose column -- see .hero-eyebrow. */
+  --measure: 640px;
+  position: relative;
+  padding: var(--pad) var(--pad) 56px;
   min-height: calc(var(--hero-h, 100dvh) - var(--nav-h));
   display: grid; grid-template-columns: minmax(0,1fr) auto;
-  gap: 56px; align-items: center; align-content: center;
+  gap: var(--hero-gap); align-items: center; align-content: center;
 }
 /* No border-bottom here: the About section's own shared rule starts immediately
    below, and the two hairlines together read as a double rule. */
+/* .21em, not .24em: at 10px this string measures 640.0px, which is what makes
+   the eyebrow and the blurb share a right edge instead of ending 75px apart.
+   The max-width is the safety net -- if the line ever grows it wraps inside the
+   measure rather than pushing past it and breaking the spine. */
 .hero-eyebrow {
-  font: 400 10px var(--mono); letter-spacing: .24em; text-transform: uppercase;
-  color: var(--steel); margin-bottom: 16px;
+  font: 400 10px var(--mono); letter-spacing: .21em; text-transform: uppercase;
+  color: var(--steel); margin-bottom: 16px; max-width: var(--measure);
+  /* Only bites below ~1150px, where the column is narrower than the measure and
+     the line has to break: balanced, it splits at the middle separator instead
+     of orphaning "COLLABORATIONS". */
+  text-wrap: balance;
 }
 .hero-name {
   font-family: var(--display); font-weight: 700;
   font-size: clamp(64px, 9vw, 132px); line-height: .88;
   letter-spacing: -.02em; text-transform: uppercase; margin: 0;
 }
+/* One line once the hero is two columns. The break is a real <br> rather than a
+   soft wrap so the stacked form survives on a phone, where the name is the whole
+   screen; above 1000px the column is wide enough to say it in one breath.
+   The measurements, at the display face's -.02em: the line is 5.04x the
+   font-size, and font-size is 9vw capped at 132. Worst case in this range is
+   1001px -- a 90px line needing 454px in a 497px column. It only gets easier
+   from there (665 in 837 at 1440).
+   Deliberately no white-space: nowrap. If Barlow Condensed ever fails to load,
+   the fallback stack is far wider and nowrap would push the name under the
+   memoji; left to wrap, it just falls back to the two lines it has today. */
+@media (min-width: 1001px) {
+  .hn-br { display: none; }
+}
+/* This border is the one line that ties the two halves of the hero together.
+   It used to stop at 640px, which left ~250px of blank sheet between the text
+   column and the head -- two posters sharing a page. The negative margin is
+   exactly the grid gap, so the rule overflows its column and stops dead on the
+   memoji frame's left edge. Contents stay put: this is a flex row and nothing
+   is right-aligned, so widening the box only moves the border. */
 .role-line {
   display: flex; align-items: center; gap: 14px; margin-top: 18px;
-  border-top: 1px solid var(--rule); padding-top: 16px; max-width: 640px;
+  border-top: 1px solid var(--rule); padding-top: 16px;
+  margin-right: calc(-1 * var(--hero-gap));
 }
 .role-lbl {
   font: 400 10px var(--mono); letter-spacing: .2em; text-transform: uppercase;
@@ -268,13 +306,37 @@ nav {
   letter-spacing: .02em; text-transform: uppercase; color: var(--steel);
   white-space: nowrap;
 }
-.hero-blurb { margin: 16px 0 0; max-width: 560px; color: var(--muted); text-wrap: pretty; }
+.hero-blurb { margin: 16px 0 0; max-width: var(--measure); color: var(--muted); text-wrap: pretty; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
+/* The hero is pinned to exactly one viewport, so someone who does not scroll
+   sees this screen and nothing else. The band under the buttons was empty and
+   is the only place that can say otherwise. Out of flow on purpose -- #home
+   centres its content, so an in-flow child here would be pulled up into the
+   block rather than sitting at the foot of the sheet. Static at rest: the role
+   plate is the only thing that moves on this screen and a bouncing arrow would
+   take that away from it. */
+.hero-scroll {
+  position: absolute; left: var(--pad); bottom: 28px;
+  display: flex; align-items: baseline; gap: 8px;
+  font: 400 10px var(--mono); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); transition: color .15s ease;
+}
+.hero-scroll .hs-num { color: var(--steel); }
+.hero-scroll .hs-arr { font-style: normal; transition: transform .2s var(--ease); }
+.hero-scroll:hover { color: var(--ink); text-decoration: none; }
+.hero-scroll:hover .hs-arr { transform: translateY(3px); }
+
+/* Pulled in off the right margin rather than sitting flush against it: the head
+   is the thing the eye lands on, and hard against the page edge it reads as
+   parked rather than placed. The inset scales with the window so the gap does
+   not swallow the text column on a laptop. */
 .hero-memoji {
-  margin: 0; background-color: var(--chip);
+  margin: 0 clamp(0px, calc(11vw - 80px), 140px) 0 0; background-color: var(--chip);
   display: flex; align-items: flex-end; justify-content: center;
-  align-self: center; max-width: 380px;
+  /* An explicit width, because the column is auto and the figure would otherwise
+     shrink-to-fit the image's intrinsic 348px and ignore any max-width above it. */
+  align-self: center; width: clamp(370px, 27vw, 440px); max-width: 100%;
 }
 .hero-memoji img {
   width: 96%; height: auto;
@@ -655,6 +717,7 @@ footer {
   .nav-links { gap: 16px; }
   .navlink { font-size: 13.5px; letter-spacing: .08em; }
   main > section, #home, footer { padding-left: 24px; padding-right: 24px; }
+  #home { --pad: 24px; }
 }
 
 @media (max-width: 1080px) {
@@ -679,7 +742,11 @@ footer {
   }
   .nav-links.open { display: flex; }
   #home { grid-template-columns: minmax(0,1fr); gap: 28px; padding-top: 32px; }
-  .hero-memoji { order: -1; align-self: start; max-width: 220px; }
+  /* One column from here down, so the inset would only push the head off-centre. */
+  .hero-memoji { order: -1; align-self: start; max-width: 220px; margin-right: 0; }
+  /* Nothing to the right of the text any more: the rule would overhang into the
+     page margin. It already spans the full column, which is the spine here. */
+  .role-line { margin-right: 0; }
   .about-grid, .skills-grid, .contact-grid { grid-template-columns: minmax(0,1fr); gap: 32px; }
   .contact-grid .plate { align-self: start; }
 }
@@ -697,11 +764,26 @@ footer {
   .hero-eyebrow { font-size: 9px; letter-spacing: .18em; margin-bottom: 12px; }
   .hero-name { font-size: clamp(52px, 15vw, 72px); }
   .role-line { margin-top: 12px; padding-top: 12px; gap: 8px; }
-  .role-plate { height: 44px; }
+  /* A bordered box that fills the width, with a label beside it and a caret
+     blinking inside, is a text input -- at 390px the plate read as something
+     you were meant to type into. Losing the frame and the corner marks leaves
+     the word and the caret, which is all the plate was ever for. The width can
+     go with them: the fixed 330px existed so the *box* would not resize on
+     every swap, and there is no box now. */
+  .role-plate {
+    height: auto; width: auto; padding: 0;
+    border: 0; overflow: visible;
+  }
+  .role-plate > .corner { display: none; }
   .role-word { font-size: 23px; }
   .hero-blurb { font-size: 14.5px; line-height: 1.45; margin-top: 12px; }
-  .hero-ctas { gap: 8px; margin-top: 18px; }
-  .hero-ctas .btn { padding: 10px 16px; font-size: 12px; letter-spacing: .12em; }
+  /* Three buttons in a flex row wrapped 2+1 with a ragged tail. A two-column
+     grid with the primary across the top gives two even rows and no hole. */
+  .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+  .hero-ctas .btn { padding: 10px 16px; font-size: 12px; letter-spacing: .12em; justify-content: center; }
+  .hero-ctas .btn:first-child { grid-column: 1 / -1; }
+  /* No dead band to fill down here -- the hero is full to the buttons. */
+  .hero-scroll { display: none; }
 }
 
 /* Short phones (an SE at 375x667, a 360x640 Android) have ~130px less to work
@@ -712,7 +794,6 @@ footer {
   .hero-memoji { max-width: 118px; }
   .hero-name { font-size: clamp(44px, 13vw, 56px); }
   .hero-blurb { font-size: 13.5px; }
-  .role-plate { height: 40px; }
   .role-word { font-size: 20px; }
 }
 
@@ -754,8 +835,10 @@ footer {
   .year-row { grid-template-columns: minmax(0,1fr); gap: 2px; }
   .ev-row { flex-direction: column; align-items: flex-start; gap: 2px; }
   .ev { text-align: left; }
-  .role-line { flex-wrap: wrap; }
-  .role-plate { width: 100%; max-width: 330px; }
+  /* .role-line used to wrap here and the plate went 100% wide, which is what
+     made it read as a text input on a phone. It never needed to: at 561px the
+     content box is 513px and the label + 330px plate is 376px. The phone
+     treatment now lives in the 560px block, inline and unframed. */
   footer { flex-direction: column; gap: 8px; }
 }
 
